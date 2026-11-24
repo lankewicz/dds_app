@@ -130,6 +130,10 @@ class CacheStaticFiles(StaticFiles):
 
 app = FastAPI(title=APP_TITLE, lifespan=lifespan)
 
+# Fiscal integrado ao mesmo Cloud Run do DDS.
+from fiscal_dds import install as install_fiscal
+install_fiscal(app)
+
 from fastapi.middleware.gzip import GZipMiddleware
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 

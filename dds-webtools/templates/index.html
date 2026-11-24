@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css?v={{ app_version }}">
   <link rel="stylesheet" href="/static/messaging.css?v={{ app_version }}">
+  <link rel="stylesheet" href="/static/css/team_catalog.css?v={{ app_version }}">
   <link rel="icon" type="image/svg+xml" href="/static/favicon-monitor.svg">
   
   <!-- Firebase SDK -->
@@ -58,6 +59,7 @@
           <a href="/monitor/lixeira" class="viewTab {% if page_mode == 'trash' %}isActive{% endif %}">Lixeira</a>
           <a href="#" id="requestsTab" class="viewTab">Solicitações <span class="badge" id="requestsBadge" hidden>0</span></a>
           <a href="/admin/dds-reports" class="viewTab">Relatórios</a>
+          <button type="button" id="teamCatalogOpen" class="viewTab">Cadastro de equipes</button>
         </nav>
       </div>
     </div>
@@ -804,6 +806,7 @@
   <script src="/static/js/monitor_utils.js?v={{ app_version }}"></script>
   <script src="/static/hosting/orange-events-config.js?v={{ app_version }}"></script>
   <script src="/static/hosting/orange-torre.js?v={{ app_version }}"></script>
+  <script src="/static/hosting/monitor-daily.js?v={{ app_version }}"></script>
   <script src="/static/hosting/monitor-direct.js?v={{ app_version }}"></script>
   <script src="/static/js/monitor_feed.js?v={{ app_version }}"></script>
   <script src="/static/js/monitor_config.js?v={{ app_version }}"></script>
@@ -811,6 +814,10 @@
   <script src="/static/js/monitor_filters.js?v={{ app_version }}"></script>
   <script src="/static/app.js?v={{ app_version }}"></script>
   <script src="/static/team-form.js?v={{ app_version }}"></script>
+  <script src="/static/team-catalog-data.js?v={{ app_version }}"></script>
+  <script src="/static/team-orange-review.js?v={{ app_version }}"></script>
+  <script src="/static/team-catalog-create.js?v={{ app_version }}"></script>
+  <script src="/static/team-catalog.js?v={{ app_version }}"></script>
   <script src="/static/messaging.js?v={{ app_version }}"></script>
   <script src="/static/requests.js?v={{ app_version }}"></script>
 </body>

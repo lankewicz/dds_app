@@ -1379,6 +1379,9 @@ function fillForm(data) {
   formTeamKey.value = team.teamKey || turno.teamKey || openTeamKey || '';
   formEmpresa.value = turno.empresa || data?.empresa || state().getEmpresa?.() || '';
   formDisplayName.value = team.displayName || formTeamKey.value;
+  document.querySelectorAll('[data-team-metadata]').forEach(input => {
+    input.value = team[input.dataset.teamMetadata] || '';
+  });
   if (formTeamType) formTeamType.value = team.teamType || '';
   const container = document.getElementById("membersContainer");
   if (container) {
@@ -1433,6 +1436,7 @@ function collectPayload() {
   const empresa = (formEmpresa.value || state().getEmpresa?.() || '').trim();
   return {
     team: {
+      ...Object.fromEntries(Array.from(document.querySelectorAll('[data-team-metadata]'), input => [input.dataset.teamMetadata, input.value.trim()])),
       teamKey,
       displayName: (formDisplayName.value || teamKey).trim(),
       teamType: formTeamType ? formTeamType.value || null : null,
@@ -1590,6 +1594,7 @@ async function openTeamForm(teamKey) {
   // Limpa campos do formulário imediatamente para não mostrar dados da equipe anterior
   suspendDirtyTracking = true;
   if (formDisplayName) formDisplayName.value = '';
+  document.querySelectorAll('[data-team-metadata]').forEach(input => { input.value = ''; });
   if (formTeamType) formTeamType.value = '';
   const container = document.getElementById("membersContainer");
   if (container) container.innerHTML = '';
@@ -1644,9 +1649,11 @@ async function openTeamForm(teamKey) {
     updateLiveSummary(liveItem);
     loadAndRenderTeamTimeline(teamKey, liveItem);
     teamFormMeta.textContent = `Equipe ${teamKey} pronta para edição`;
+    return true;
   } catch (error) {
     setNotice(error?.message || 'Não foi possível carregar o formulário.', 'error');
     teamFormMeta.textContent = 'Falha ao carregar';
+    return false;
   }
 }
 
@@ -1870,6 +1877,29 @@ ddsHistoryModalCloseBtn?.addEventListener('click', closeDdsHistoryModal);
 ddsHistoryModalBackdrop?.addEventListener('click', closeDdsHistoryModal);
 
 window.teamForm = {
+  async reviewSpreadsheetRow(row, teamKey) {
+    if (!await openTeamForm(teamKey)) return;
+    document.querySelectorAll('[data-team-metadata]').forEach(input => {
+      const value = row[input.dataset.teamMetadata];
+      if (value) input.value = value;
+    });
+    const mappedType = { 'NR-10': 'STC', EP: 'EP', LV: 'LINHA_VIVA' }[row.teamType];
+    if (mappedType) formTeamType.value = mappedType;
+    // Dados incompletos não removem integrantes já cadastrados.
+    if (row.members?.length === 2) {
+      document.getElementById('membersContainer').replaceChildren();
+      row.members.forEach(name => window.addMemberRow(name, false, false));
+    }
+    if (row.tablet || row.tabletPhone) {
+      const tablet = equipmentState.tablet;
+      if (row.tablet) { tablet.identifier = row.tablet; tablet.summary = row.tablet; }
+      if (row.tabletPhone) tablet.phoneNumber = row.tabletPhone;
+      tablet.changeReason = 'Conferência manual da planilha de equipes';
+      renderEquipmentCards();
+    }
+    updateDirtyState();
+    setNotice('Valores da planilha preenchidos para conferência. Revise e clique em Salvar para confirmar. Células vazias foram preservadas.');
+  },
   openTeamForm,
   closeTeamForm,
   refreshOpenTeam,

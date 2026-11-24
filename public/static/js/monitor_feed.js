@@ -2,8 +2,12 @@
 const getLocalFeedCacheKey = empresa => `dds_activity_feed_window_v3_${String(empresa).trim().toLowerCase()}`;
 const FEED_STATUS = {
   DESLOCAMENTO: 'Deslocamento', EXECUCAO: 'Execução', CONCLUSAO: 'Conclusão',
-  TURNO_ABERTO: 'Turno aberto', TURNO_FECHADO: 'Turno fechado',
-  INTERVALO_INICIADO: 'Intervalo iniciado', INTERVALO_ENCERRADO: 'Intervalo encerrado',
+  TURNO_ABERTO: 'Abertura de turno', TURNO_FECHADO: 'Fechamento de turno',
+  INTERVALO_INICIADO: 'Início de intervalo', INTERVALO_ENCERRADO: 'Fim de intervalo',
+};
+const FEED_SHIFT_LABEL = {
+  TURNO_ABERTO: 'Abertura', TURNO_FECHADO: 'Fechamento',
+  INTERVALO_INICIADO: 'Intervalo', INTERVALO_ENCERRADO: 'Intervalo',
 };
 let currentFeedItems = [];
 let latestFeedItems = []; // Per-team counts retain the existing source, independently of events.
@@ -80,6 +84,12 @@ function renderRotatingSummary() {
 }
 
 function refreshVisibleFeed() {
+  const panel = document.getElementById('activityFeedPanel');
+  if (window.monitorState?.getDataMode?.() === 'daily') {
+    if (panel) panel.hidden = true;
+    return;
+  }
+  if (panel) panel.hidden = false;
   selectFeedCompany(getFeedCompany());
   if (window.orangeEventsEnabled) latestFeedItems = feedCountsFromCards();
   const teams = new Set((window.monitorState?.getCurrentItems?.() || [])
@@ -144,11 +154,15 @@ function feedEscape(value) {
 }
 
 function displayFeedProtocol(item) {
-  if (item.status.startsWith('TURNO_') || item.status.startsWith('INTERVALO_')) return '—';
+  if (FEED_SHIFT_LABEL[item.status]) return 'Turno';
   const protocol = item.protocol;
   if (!protocol) return '—';
   // Recognized commercial year prefix; the original value is always retained.
   return item.type === 'C' && /^(?:19|20)\d{12}$/.test(protocol) ? protocol.slice(4) : protocol;
+}
+
+function displayFeedType(item) {
+  return FEED_SHIFT_LABEL[item.status] ? 'T' : item.type || '—';
 }
 
 function renderActivityFeed(items = [], summary = null) {
@@ -173,22 +187,23 @@ function renderActivityFeed(items = [], summary = null) {
   }
   const clock = new Intl.DateTimeFormat('pt-BR', {timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
   const date = new Intl.DateTimeFormat('pt-BR', {timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'medium'});
-  list.innerHTML = warning + '<table class="activityFeedTable"><thead><tr><th>Hora</th><th>Equipe</th><th>Tipo</th><th>Protocolo</th><th>Status</th></tr></thead><tbody>' +
+  list.innerHTML = warning + '<table class="activityFeedTable"><colgroup><col class="activityFeedClockCol"><col class="activityFeedTeamCol"><col class="activityFeedTypeCol"><col class="activityFeedProtocolCol"><col></colgroup><thead><tr><th>Hora</th><th>Equipe</th><th>Tipo</th><th>Protocolo / evento</th><th>Evento</th></tr></thead><tbody>' +
     items.map(item => {
       const stamp = new Date(item.occurredAt);
       const estimated = item.timeSource === 'inferred';
       const source = `${estimated ? 'Horário estimado · ' : ''}timeSource: ${item.timeSource}${item.timeSource === 'consolidated' ? ' · recebido do diário' : ''}`;
-      const type = item.type === 'C' ? 'Comercial' : item.type === 'E' ? 'Emergência' : 'Sem tipo';
+      const type = FEED_SHIFT_LABEL[item.status] ? 'Turno' : item.type === 'C' ? 'Comercial' : item.type === 'E' ? 'Emergência' : 'Sem tipo';
       return `<tr data-event-id="${feedEscape(item.id)}">` +
         `<td class="activityFeedTime" title="${feedEscape(date.format(stamp) + ' · ' + item.occurredAt + ' · ' + source)}">${feedEscape(clock.format(stamp))}${estimated ? '<span class="activityFeedEstimated" aria-label="Horário estimado"> ≈</span>' : ''}</td>` +
-        `<td class="activityFeedTeam">${feedEscape(item.teamKey)}</td>` +
-        `<td title="${type}">${item.type || '—'}</td>` +
-        `<td title="${feedEscape(item.protocol || '—')}">${feedEscape(displayFeedProtocol(item))}</td>` +
-        `<td class="activityFeedStatus status-${feedEscape(item.status)}" title="${feedEscape(source + ' · ocorrência: ' + item.entityId)}">${feedEscape(FEED_STATUS[item.status])}</td></tr>`;
+        `<td class="activityFeedTeam" title="${feedEscape(item.teamKey)}">${feedEscape(item.teamKey)}</td>` +
+        `<td title="${type}">${feedEscape(displayFeedType(item))}</td>` +
+        `<td title="${feedEscape(FEED_SHIFT_LABEL[item.status] ? FEED_STATUS[item.status] : item.protocol || '—')}">${feedEscape(displayFeedProtocol(item))}</td>` +
+        `<td class="activityFeedStatus status-${feedEscape(item.status)}" title="${feedEscape(FEED_STATUS[item.status] + ' · ' + source + ' · ocorrência: ' + item.entityId)}">${feedEscape(FEED_SHIFT_LABEL[item.status] || FEED_STATUS[item.status])}</td></tr>`;
     }).join('') + '</tbody></table>';
 }
 
 async function loadActivityFeed() {
+  if (window.monitorState?.getDataMode?.() === 'daily') { refreshVisibleFeed(); return; }
   const view = window.monitorFilters?.getViewMode || window.monitorState?.getViewMode;
   if (!document.getElementById('activityFeedPanel') || (typeof view === 'function' && view() === 'trash')) return;
   const empresa = getFeedCompany();
@@ -227,4 +242,4 @@ async function loadActivityFeed() {
 }
 
 window.monitorFeed = {refreshVisibleFeed, getLocalFeedCache, saveLocalFeedCache, renderActivityFeed,
-  loadActivityFeed, validateFeedWindow, displayFeedProtocol};
+  loadActivityFeed, validateFeedWindow, displayFeedProtocol, displayFeedType};

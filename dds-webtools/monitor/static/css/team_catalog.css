@@ -1,0 +1,61 @@
+.teamCatalog{width:min(1500px,96vw);max-height:90vh;box-sizing:border-box;background:#101b2e;color:#e5edf8;border:1px solid #3b4b63;border-radius:16px;padding:24px;font:14px Inter,sans-serif}
+.teamCatalog::backdrop{background:#020617b8}
+.teamCatalogHeader,.teamCatalogTools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.teamCatalog h2{margin:0}.teamCatalog p{color:#bdcbe0;line-height:1.6}
+.teamCatalog label{display:flex;gap:8px;flex-direction:column}.teamCatalogTools{justify-content:flex-start;margin:20px 0}
+.teamCatalog input,.teamCatalog select,.teamCatalog textarea{background:#17253b;color:#fff;border:1px solid #4c607c;padding:10px;border-radius:8px;font:inherit}
+.teamCatalog input{width:min(360px,70vw)}.teamCatalog textarea{margin:12px 0;resize:vertical}
+.teamCatalog summary{cursor:pointer;color:#93c5fd}.teamCatalog details{padding:14px;border:1px solid #34465f;border-radius:10px}
+.teamCatalogScroll{overflow:auto;max-height:50vh;margin-top:16px}.teamCatalog table{border-collapse:collapse;width:100%;text-align:left}
+.teamCatalog th,.teamCatalog td{padding:12px;border-bottom:1px solid #30415a;min-width:100px;vertical-align:top}
+.teamCatalog th{position:sticky;top:0;background:#1b2d46;white-space:nowrap}.teamCatalog td:first-child{font-weight:700;color:#93c5fd}
+.teamCatalog button{cursor:pointer}.teamCatalog button:disabled{opacity:.45;cursor:not-allowed}.teamCatalog tbody tr:hover{background:#1a2b43}
+.teamOrangeReview th:nth-child(2),.teamOrangeReview th:nth-child(3){width:40%}
+.teamOrangeReview .orangeCurrentValue{white-space:pre-wrap;color:#dbeafe;font-weight:400}
+.teamOrangeReview input[type=checkbox]{width:20px;height:20px;accent-color:#38bdf8}
+.teamOrangeReview td:first-child label{flex-direction:row;align-items:center}
+.teamOrangeReview td:nth-child(3) input{width:100%;box-sizing:border-box}
+.teamOrangeReview td:nth-child(3) label{margin:8px 0}
+.teamOrangeReview .orangeFieldSource{font-size:11px;overflow-wrap:anywhere;color:#a3b7d2}
+.teamOrangeReview .orangeFieldWarning{color:#fcd34d;font-size:12px}
+.teamCatalog td:last-child button{margin:3px}
+.teamCatalogList th:first-child,.teamCatalogList td:first-child{position:sticky;left:0;min-width:165px;background:#101b2e;z-index:2;box-shadow:2px 0 0 #30415a}
+.teamCatalogList th:first-child{top:0;background:#1b2d46;z-index:4}
+.teamCatalogList td:nth-child(2){font-weight:700;color:#93c5fd}
+.teamCatalogActions button{display:block;margin:0 0 8px;width:100%;white-space:normal}
+.teamCatalogHeaderActions{display:flex;align-items:center;gap:8px}
+.teamCatalogList th,.teamCatalogList td{min-width:74px;padding:12px 10px;font-size:13px;line-height:1.5}
+.teamCatalogList td[data-catalog-column=members]{min-width:210px;max-width:280px}
+.teamCatalogList td[data-catalog-column=members] div+div{margin-top:8px;padding-top:8px;border-top:1px solid #30415a}
+.teamCatalogList th:first-child,.teamCatalogList td:first-child{min-width:155px}
+.teamCatalog.isMaximized[open]{width:calc(100vw - 24px);height:calc(100dvh - 24px);max-width:none;max-height:none;margin:12px;display:flex;flex-direction:column;overflow:hidden}
+.teamCatalog.isMaximized .teamCatalogScroll{flex:1;min-height:0;max-height:none}
+.teamCatalog .teamCatalogHeader{flex-shrink:0}.teamCatalogHeader h2{font-size:21px}
+.teamOrangeReview{width:min(1600px,96vw)}
+.teamOrangeReview .teamCatalogScroll{max-height:56vh}
+.teamOrangeReview th:nth-child(2),.teamOrangeReview th:nth-child(3){width:26%}
+.teamOrangeReview th:nth-child(4){width:32%}
+.teamOrangeReview th:first-child,.teamOrangeReview td:first-child{min-width:150px;width:16%}
+.teamOrangeReview td{padding:16px;line-height:1.6;font-size:14px}
+.teamOrangeReview .orangeReceivedValue{white-space:pre-line;color:#d8ebfb;min-width:190px}
+.teamOrangeReview .orangeFinalValue{min-width:270px;background:#14273d}
+.teamOrangeReview .orangeFinalValue input{width:100%;box-sizing:border-box;min-height:40px;font-size:14px;border-color:#536b89}
+.teamOrangeReview .orangeFinalValue label{margin-top:12px}
+.teamOrangeReview .orangeDifferent td{border-top:1px solid #7c683c;border-bottom:1px solid #7c683c;background:#283040}
+.teamOrangeReview .orangeSelected td{background:#133a42;border-color:#318077}
+.orangeDifferenceBadge{display:inline-block;margin-top:10px;color:#fcd879;font-size:11px;font-weight:500}
+.orangeSelected .orangeDifferenceBadge{color:#9aeadb}
+.orangeValueActions{display:flex;flex-wrap:wrap;gap:6px}
+.orangeValueActions button{font-size:12px;padding:6px 9px}
+.teamOrangeReview .orangeReviewFilters label{flex-direction:row;align-items:center;gap:10px}
+.teamOrangeReview .orangeReviewFilters input{width:18px;height:18px}
+.orangeReviewFooter{margin:12px 0 0;justify-content:space-between}
+.teamOrangeReview .orangeProvenance{padding:8px 12px}
+.teamOrangeReview [data-message]{margin:10px 0 0;font-size:13px}
+.teamOrangeReview .orangeFieldSource{white-space:normal;font-size:11px;line-height:1.5}
+@media(max-width:700px){.teamCatalog{padding:16px}.teamCatalogHeader h2{font-size:18px}.teamCatalogHeaderActions{gap:5px}.teamCatalogTools{gap:12px;margin:12px 0}.teamCatalog.isMaximized[open]{margin:4px;width:calc(100vw - 8px);height:calc(100dvh - 8px)}.teamCatalogActions button{font-size:12px}}
+.teamCatalogCreate{width:min(1150px,96vw)}.manualTeamGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:8px 2px}
+.manualTeamGrid input,.manualTeamGrid select{width:100%;box-sizing:border-box;min-height:42px}.manualTeamGrid label span{font-weight:500;line-height:1.5}
+.teamCatalogCreate.isMaximized form{min-height:0;display:flex;flex-direction:column;flex:1}
+.teamCatalogCreate .teamCatalogScroll{max-height:57vh}.teamCatalogCreate.isMaximized .teamCatalogScroll{max-height:none}
+@media(max-width:850px){.manualTeamGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.manualTeamGrid{grid-template-columns:1fr}}

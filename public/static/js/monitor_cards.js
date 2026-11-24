@@ -538,7 +538,42 @@ function formatStatusWithTime(item, shown, art66Active, art66EndAt) {
   }
 }
 
+function dailyTile(item) {
+  const esc = window.monitorUtils?.escapeHtml || escapeHtml;
+  const daily = item.dailySummary;
+  const number = value => value === null ? '—' : new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 1}).format(value);
+  const reference = window.monitorDaily.dateLabel(daily.referenceDate);
+  const team = item.teamKey || item.equipe;
+  const dds = ddsSequenceHtml(item, {maxItems: 5, showDayLabels: false, showMeta: false, containerClass: 'tileDdsCompact'});
+  return `<article class="tile dailyTile" tabindex="0" role="button" data-team="${esc(team)}" aria-label="Equipe ${esc(item.equipe || team)}, resumo diário de ${esc(reference)}">
+    <div class="tileMain">
+      <div class="equipeCompact">${esc(item.equipe || team)}</div>
+      <div class="dailyTileReference">ROTALOG · ${esc(reference)}</div>
+      <div class="dailyTileMetrics">
+        <div>Serviços <strong>${esc(number(daily.services))}</strong></div>
+        <div>KM informado <strong>${esc(number(daily.kmInformed))}</strong></div>
+        <div>KM autorizado <strong>${esc(number(daily.kmAuthorized))}</strong></div>
+      </div>
+      <div class="dailyTileNote">${daily.services === null ? 'Sem registro para esta equipe no diário.' : 'Resumo histórico; situação atual indisponível.'}</div>
+      ${dds}
+    </div>
+  </article>`;
+}
+
+function renderDailyKpis(items) {
+  const target = document.getElementById('kpis');
+  if (!target) return;
+  const matched = items.filter(item => item.dailySummary?.services !== null);
+  const sum = field => matched.reduce((total, item) => total + (item.dailySummary?.[field] || 0), 0);
+  const number = value => new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 1}).format(value);
+  target.innerHTML = `<div class="kpi">${matched.length} equipes com diário</div>`
+    + `<div class="kpi">${number(sum('services'))} serviços</div>`
+    + `<div class="kpi">${number(sum('kmInformed'))} km informados</div>`
+    + `<div class="kpi">${number(sum('kmAuthorized'))} km autorizados</div>`;
+}
+
 function tile(item) {
+  if (item.dailySummary) return dailyTile(item);
   const esc = window.monitorUtils?.escapeHtml || escapeHtml;
   const dVal = window.monitorUtils?.detailValue || detailValue;
   const isArt66 = window.monitorUtils?.isArt66Active || isArt66Active;
@@ -631,7 +666,7 @@ function tile(item) {
     : '';
   const serviceContactHtml = rotalogService ? `
     <div class="contactServiceDetails">
-      <span class="contactServiceCategory">Tipo: ${esc(rotalogService.category === 'EMERGENCIA' ? 'Emergência' : rotalogService.category === 'COMERCIAL' ? 'Comercial' : rotalogService.category || '-')}</span>
+      <span class="contactServiceCategory contactServiceCategory--${esc((rotalogService.category || '').toLowerCase())}">Tipo: ${esc(rotalogService.category === 'EMERGENCIA' ? 'Emergência' : rotalogService.category === 'COMERCIAL' ? 'Comercial' : rotalogService.category || '-')}</span>
       <span class="contactServiceType">${esc(rotalogService.serviceType)} ${serviceStageHtml}</span>
       <span class="contactServiceProtocol">${rotalogService.conclusionOlderThanTenMinutes ? 'SEM EXECUÇÃO' : rotalogService.protocol ? esc(rotalogService.protocol) : '&nbsp;'}</span>
     </div>` : `
@@ -745,6 +780,7 @@ function getTeamUpdateSignature(item) {
     copelTablet: item?.copelTablet || null,
     copelPersonnel: item?.copelPersonnel || [],
     rotalogSnapshot: item?.rotalogSnapshot || null,
+    dailySummary: item?.dailySummary || null,
     unreadMap: item?.unreadMap || {},
     ddsHistory: item?.ddsHistory || [],
     ddsDays: item?.ddsDays || [],
@@ -935,6 +971,7 @@ document.addEventListener("click", (event) => {
 
 // Registra e expõe
 window.monitorCards = {
+  renderDailyKpis,
   normalizedState,
   stateLabel,
   getOrigemChar,

@@ -125,6 +125,7 @@
     <p>Selecione qual ferramenta você deseja acessar:</p>
 
     <div class="options">
+      {% if has_permission("fiscal") %}<a href="/boletim-cidades" class="card"><div class="card-icon">📑</div><div class="card-title">Fiscal / Boletim Cidades</div><div class="card-desc">Importação de PDF e Excel, conferência e NFS-e</div></a>{% endif %}
       {% if has_permission("admin") %}<a href="/admin" class="card">
         <div class="card-icon">🛠️</div>
         <div class="card-title">Painel Administrativo</div>

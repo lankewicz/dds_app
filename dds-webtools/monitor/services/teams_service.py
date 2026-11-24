@@ -583,7 +583,17 @@ def save_team(
         "coringas": payload.get("coringas") or previous_data.get("coringas") or [],
     }
 
+    for key in ("contract", "agency", "city", "workSchedule", "tracker", "licensePlate", "vehicleBlock", "insurance"):
+        if payload.get(key) is not None:
+            if key == 'workSchedule' and isinstance(payload[key], dict):
+                clean_payload[key] = payload[key]
+            elif key == 'workSchedule' and isinstance(previous_data.get(key), dict):
+                clean_payload['workScheduleNote'] = str(payload[key]).strip()
+            else:
+                clean_payload[key] = str(payload[key]).strip()
+
     team_ref.set(clean_payload, merge=True)
+    clear_teams_cache()
     _write_equipment_history(
         team_ref,
         team_key,

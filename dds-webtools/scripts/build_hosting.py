@@ -12,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 WEBTOOLS = Path(__file__).resolve().parents[1]
 REPOSITORY = WEBTOOLS.parent
 PUBLIC = REPOSITORY / 'public'
-AREAS = {'monitor': 'Monitor de Turnos', 'vexpenses': 'VExpenses',
+AREAS = {'fiscal': 'Fiscal / Boletim Cidades', 'monitor': 'Monitor de Turnos', 'vexpenses': 'VExpenses',
          'produtividade': 'Monitor de Produtividade', 'bdo': 'Boletim x Ponto',
          'controle_projetos': 'Controle de Projetos'}
 ASSET_EXTENSIONS = {'.js', '.css', '.svg', '.png', '.webp', '.jpg', '.jpeg',

@@ -37,7 +37,9 @@ const html = () => elements.activityFeedList.innerHTML;
   assert.ok(html().includes('>00:01</td>'));
   assert.ok(html().includes('19/10/2026'));
   assert.ok(html().includes('title="20265804191700">5804191700'));
-  for (const header of ['Hora', 'Equipe', 'Tipo', 'Protocolo', 'Status']) assert.ok(html().includes(`<th>${header}</th>`));
+  for (const header of ['Hora', 'Equipe', 'Tipo', 'Protocolo / evento', 'Evento']) assert.ok(html().includes(`<th>${header}</th>`));
+  assert.ok(html().indexOf('<th>Tipo</th>') < html().indexOf('<th>Protocolo / evento</th>'));
+  assert.ok(html().indexOf('<th>Protocolo / evento</th>') < html().indexOf('<th>Evento</th>'));
   assert.equal(elements.activityFeedSummary.textContent, 'EXECUÇÃO: 1 Comerciais · 1 Emergências');
   tick();
   assert.equal(elements.activityFeedSummary.textContent, 'FILA: 8 Comerciais · 6 Emergências');
@@ -72,11 +74,23 @@ const html = () => elements.activityFeedList.innerHTML;
   assert.equal(feed.displayFeedProtocol(event('null', {type: null})), '20265804191700');
   assert.equal(feed.displayFeedProtocol(event('badyear', {protocol: '99995804191700'})), '99995804191700');
   assert.equal(feed.displayFeedProtocol(event('short', {protocol: '51063369'})), '51063369');
-  for (const status of ['TURNO_ABERTO', 'TURNO_FECHADO', 'INTERVALO_INICIADO', 'INTERVALO_ENCERRADO']) {
-    assert.equal(feed.displayFeedProtocol(event('shift', {status})), '—');
+  for (const [status, label] of Object.entries({TURNO_ABERTO:'Abertura', TURNO_FECHADO:'Fechamento', INTERVALO_INICIADO:'Intervalo', INTERVALO_ENCERRADO:'Intervalo'})) {
+    assert.equal(feed.displayFeedProtocol(event('shift', {status})), 'Turno');
+    assert.equal(feed.displayFeedType(event('shift', {status})), 'T');
+  }
+  assert.equal(feed.displayFeedType(event('commercial')), 'C');
+  assert.equal(feed.displayFeedType(event('emergency', {type:'E'})), 'E');
+  for (const [status, label] of Object.entries({TURNO_ABERTO:'Abertura', TURNO_FECHADO:'Fechamento',
+    INTERVALO_INICIADO:'Intervalo', INTERVALO_ENCERRADO:'Intervalo'})) {
+    await load(payload([event('shift-description', {status, protocol:null, type:null})]));
+    assert.ok(html().includes(`>${label}</td>`));
+    const row = html().match(/<tr data-event-id="shift-description">([\s\S]*?)<\/tr>/)[1];
+    assert.ok(row.includes('title="Turno">T</td>'));
+    assert.ok(row.includes('>Turno</td>'));
+    assert.ok(row.indexOf('title="Turno">T</td>') < row.indexOf(`>${label}</td>`));
   }
   await load(payload([event('estimated', {timeSource: 'inferred', protocol: '<img src=x onerror="x">', entityId: '"><script>x</script>'}),
-    event('emergency', {type: 'E', protocol: '51063369'}), event('unknown', {type: null, status: 'TURNO_ABERTO'})]));
+    event('emergency', {type: 'E', protocol: '51063369'}), event('unknown-service', {type:null}), event('unknown', {type: null, status: 'TURNO_ABERTO'})]));
   assert.ok(html().includes('Horário estimado') && html().includes('≈'));
   assert.ok(html().includes('timeSource: inferred') && html().includes('recebido do diário'));
   assert.ok(html().includes('>51063369</td>'));

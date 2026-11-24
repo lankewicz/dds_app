@@ -52,7 +52,7 @@ class HostingApiTests(unittest.TestCase):
         cls.client = TestClient(main.app)
 
     def test_anonymous_private_apis_return_401(self):
-        for path in ['/api/portal/session', '/api/access-control/users', '/api/turnos', '/api/torre/access']:
+        for path in ['/api/portal/session', '/api/access-control/users', '/api/turnos', '/api/torre/access', '/api/teams/catalog']:
             response = self.client.get(path, follow_redirects=False)
             self.assertEqual(response.status_code, 401)
             self.assertEqual(response.headers['cache-control'], 'no-store')
@@ -68,6 +68,16 @@ class HostingApiTests(unittest.TestCase):
         self.assertNotIn('token', response.text.lower())
         self.assertEqual(response.headers['cache-control'], 'no-store')
         self.assertEqual(denied.status_code, 403)
+
+    def test_catalog_requires_monitor_and_reader_cannot_save(self):
+        user = {'email': 'reader@example.com', 'role': 'user', 'is_root': False,
+                'permissions': set(), 'write_permissions': set()}
+        with patch.object(self.main, 'authenticate_portal_request', return_value=user):
+            self.assertEqual(self.client.get('/api/teams/catalog').status_code, 403)
+            user['permissions'] = {'monitor'}
+            self.assertEqual(self.client.put('/api/team-form', json={}).status_code, 403)
+            self.assertEqual(self.client.post('/api/teams/orange-review', json={}).status_code, 403)
+            self.assertEqual(self.client.post('/api/teams/catalog', json={}).status_code, 403)
 
     def test_login_and_registration_reject_missing_challenges(self):
         for path, payload in [('/api/login', {'id_token': 'invalid', 'csrf_token': ''}),

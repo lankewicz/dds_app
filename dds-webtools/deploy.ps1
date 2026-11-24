@@ -44,6 +44,10 @@ function Deploy-Admin {
             Write-Host "Credencial Tailscale ausente: o site usará o fallback Firebase." -ForegroundColor Yellow
         }
     }
+    gcloud secrets describe orange-events-signing-key --project=$Project *> $null
+    if ($LASTEXITCODE -eq 0) {
+        $AdminSecrets += ",TORRE_SIGNING_KEY=orange-events-signing-key:latest"
+    }
     gcloud run deploy $AdminService `
         --image=$Image `
         --region=$Region `

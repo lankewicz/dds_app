@@ -40,6 +40,14 @@ class TeamBasePayload(BaseModel):
     teamType: str | None = None
     motorista: str | None = None
     coringas: List[str] = Field(default_factory=list)
+    contract: str | None = Field(default=None, max_length=80)
+    agency: str | None = Field(default=None, max_length=120)
+    city: str | None = Field(default=None, max_length=120)
+    workSchedule: str | dict | None = Field(default=None, max_length=1000)
+    tracker: str | None = Field(default=None, max_length=120)
+    licensePlate: str | None = Field(default=None, max_length=20)
+    vehicleBlock: str | None = Field(default=None, max_length=80)
+    insurance: str | None = Field(default=None, max_length=80)
 
 
 class TeamTurnoPayload(BaseModel):

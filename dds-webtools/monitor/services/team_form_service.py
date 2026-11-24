@@ -14,6 +14,7 @@ from services.turno_equipes_service import get_turno_equipe, save_turno_equipe
 from services.turnos_service import normalize_estado, string_list, to_utc_dt, update_realtime_view, get_team_dds_data
 
 def get_team_form_data(empresa: str, team_key: str) -> dict[str, Any]:
+    from services.team_orange_review import schedule_text
     team_doc = get_team(team_key) or {}
     turno_doc = get_turno_equipe(empresa, team_key) or {}
 
@@ -47,7 +48,9 @@ def get_team_form_data(empresa: str, team_key: str) -> dict[str, Any]:
         "teamType": team_doc.get("teamType"),
         "motorista": team_doc.get("motorista"),
         "coringas": team_doc.get("coringas") or [],
+        **{key: team_doc.get(key) for key in ("contract", "agency", "city", "workSchedule", "tracker", "licensePlate", "vehicleBlock", "insurance")},
     }
+    team_payload['workSchedule'] = team_doc.get('workScheduleNote') or schedule_text(team_doc.get('workSchedule'))
 
     dds_data = get_team_dds_data(empresa, team_key)
 

@@ -107,7 +107,8 @@
         copelTablet: personnelByTeam.get(String(item.teamKey || '').trim().toUpperCase())?.tablet || item.tablet,
         copelPersonnel: personnelByTeam.get(String(item.teamKey || '').trim().toUpperCase())?.electricians || [],
       }));
-    return {...data, items, empresa: data.company, serverTime: data.collectedAt, dataSource: source};
+    const result = {...data, items, empresa: data.company, serverTime: data.collectedAt, dataSource: source};
+    return window.monitorDaily ? window.monitorDaily.adapt(result, company, params.get('refresh') === 'manual') : result;
   }
   window.monitorDirect = {turnos, validate};
 })();

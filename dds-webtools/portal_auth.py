@@ -16,6 +16,7 @@ SESSION_COOKIE_NAME = "__session"
 SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 5
 
 PORTAL_AREAS = {
+    "fiscal": "Fiscal / Boletim Cidades",
     "admin": "Painel Administrativo",
     "monitor": "Monitor de Turnos",
     "vexpenses": "VExpenses",

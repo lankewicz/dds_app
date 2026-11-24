@@ -101,6 +101,7 @@ let unsubActivityFeed = null;
 // Estado global unificado para team-form.js, messaging.js e requests.js
 window.monitorState = {
   getConfig: () => cfg,
+  getDataMode: () => lastData?.monitorMode || 'realtime',
   getEmpresa: () => (window.monitorFilters?.getEmpresaValue?.() || empresaInput?.value || cfg?.defaultEmpresa || '').trim(),
   getViewMode: () => (window.monitorFilters?.getViewMode?.() || 'active'),
   findItem: (teamKey) => currentItems.find((item) => (window.monitorUtils?.detailValue?.(item.teamKey || item.equipe) === teamKey)) || null,
@@ -144,7 +145,7 @@ function syncRealtimeData() {
 
   const filtered = baseFiltered.filter(item => {
     const shown = normState(item.estado);
-    const matchesKpi = !kpiFilter || (
+    const matchesKpi = (lastData?.monitorMode === 'daily' && kpiFilter !== 'DDS_OK') || !kpiFilter || (
       kpiFilter === "ALERTA" ? isAlertActive(item) :
         kpiFilter === "DDS_OK" ? item.ddsToday === "ok" :
           shown === kpiFilter
@@ -245,6 +246,7 @@ async function loadConfig() {
 }
 
 async function loadDdsBackground(forceRefresh = false) {
+  if (lastData?.monitorMode === 'daily') return;
   const empresa = window.monitorState.getEmpresa();
   const active = window.monitorFilters?.getActiveFilterValue?.() || 'all';
   const qs = new URLSearchParams();
@@ -259,7 +261,7 @@ async function loadDdsBackground(forceRefresh = false) {
   try {
     const r = window.orangeMonitorEnabled ? null : await fetch(`/api/turnos/dds?${qs.toString()}`, { cache: 'no-store' });
     const data = window.orangeMonitorEnabled ? await window.monitorDirect.turnos(qs) : await r.json();
-    if ((r && !r.ok) || !Array.isArray(data.items)) return;
+    if ((r && !r.ok) || !Array.isArray(data.items) || lastData?.monitorMode === 'daily') return;
 
     const isNewer = window.monitorUtils?.isIsoNewer || isIsoNewer;
     let merged = false;
@@ -331,7 +333,9 @@ async function load(options = {}) {
     const direct = window.orangeMonitorEnabled && mode !== 'trash';
     const r = direct ? null : await fetch(url, { cache: 'no-store' });
     if (r && !r.ok) throw new Error('Falha na leitura do monitor');
-    const data = direct ? await window.monitorDirect.turnos(qs) : await r.json();
+    let data = direct ? await window.monitorDirect.turnos(qs) : await r.json();
+    if (!direct && mode !== 'trash' && window.monitorDaily && window.orangeTorre)
+      data = await window.monitorDaily.adapt(data, empresa, forceRefresh);
 
     if (mode === 'trash') {
       const teamsMap = data || {};
@@ -347,7 +351,7 @@ async function load(options = {}) {
     lastData = data;
     syncRealtimeData();
 
-    loadDdsBackground();
+    if (data.monitorMode !== 'daily') loadDdsBackground();
     window.monitorFeed?.loadActivityFeed?.();
   } catch (e) {
     console.error('Erro ao carregar monitor:', e);
@@ -370,9 +374,13 @@ function renderData(items, meta, kpiSourceItems) {
   if (grid) grid.classList.remove('hidden');
 
   if (empresaLabel) empresaLabel.textContent = meta.empresa || '-';
-  if (lastSync) lastSync.textContent = `Atualizado: ${(window.monitorUtils?.fmtTimeOnly || fmtTimeOnly)(meta.serverTime)}`
-    + (meta.dataSource ? ` · ${meta.dataSource === 'firebase' ? 'Firebase (backup)' : 'Orange Pi'}` : '')
-    + (meta.stale ? ' · Fonte desatualizada' : '');
+  if (lastSync) {
+    lastSync.hidden = false;
+    lastSync.textContent = window.monitorDaily
+      ? window.monitorDaily.syncLabel(meta, window.monitorUtils?.fmtTimeOnly || fmtTimeOnly)
+      : `Atualizado: ${(window.monitorUtils?.fmtTimeOnly || fmtTimeOnly)(meta.serverTime)}`;
+    lastSync.classList.toggle('chipSyncDaily', meta.monitorMode === 'daily');
+  }
   lastData = meta;
 
   const teamTypeOrder = {
@@ -408,7 +416,8 @@ function renderData(items, meta, kpiSourceItems) {
 
   const mode = window.monitorFilters?.getViewMode?.() || 'active';
   if (mode !== 'trash') {
-    window.monitorFilters?.renderKpis?.(kpiSourceItems || items);
+    if (meta.monitorMode === 'daily') window.monitorCards?.renderDailyKpis?.(kpiSourceItems || items);
+    else window.monitorFilters?.renderKpis?.(kpiSourceItems || items);
     if (kpis) kpis.hidden = false;
   } else {
     if (kpis) kpis.hidden = true;
@@ -694,7 +703,7 @@ function initNavigation() {
   window.monitorConfig?.loadCrashReports?.();
 
   document.querySelectorAll('.viewTab').forEach(tab => {
-    if (tab.id === 'requestsTab') return;
+    if (tab.id === 'requestsTab' || tab.id === 'teamCatalogOpen') return;
 
     tab.addEventListener('click', async (e) => {
       try {
