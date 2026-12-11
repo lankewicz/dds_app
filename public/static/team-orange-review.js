@@ -1,183 +1,327 @@
-/* A comparação não grava dados. Somente a confirmação envia os campos escolhidos. */
+/* Ficha mensal: competência do arquivo, evidência datada e confirmação explícita. */
 (() => {
   const dialog = document.createElement('dialog');
-  dialog.className = 'teamCatalog teamOrangeReview isMaximized';
+  dialog.className = 'teamCatalog teamOrangeReview monthlyTeamReview isMaximized';
   dialog.setAttribute('aria-labelledby', 'orangeReviewTitle');
-  dialog.innerHTML = `<div class="teamCatalogHeader"><h2 id="orangeReviewTitle">Atualizar equipe</h2><div class="teamCatalogHeaderActions"><button type="button" data-maximize class="btnSecondary" aria-pressed="true">Restaurar tamanho</button><button type="button" data-close class="btnSecondary">Fechar</button></div></div>
-    <p>Compare as fontes e defina <strong>Como ficará</strong>. Use o cadastro atual, copie o valor recebido ou digite uma correção manual. Só os campos marcados serão salvos.</p>
-    <details class="orangeProvenance"><summary>Origem e data da coleta</summary><p data-origin></p></details>
-    <div class="teamCatalogTools orangeReviewFilters"><label><input type="checkbox" data-differences checked>Mostrar apenas diferenças</label><button type="button" data-use-received class="btnSecondary" disabled>Preencher diferenças com Orange Pi</button><span data-count></span></div>
-    <div class="teamCatalogScroll"><table><thead><tr><th>Campo / aplicar</th><th>Cadastro atual</th><th>Recebido do Orange Pi</th><th>Como ficará — editável</th></tr></thead><tbody></tbody></table></div>
-    <p data-message role="status" aria-live="polite"></p>
-    <div class="teamCatalogTools orangeReviewFooter"><button type="button" data-refresh class="btnSecondary">Atualizar comparação</button><button type="button" data-save class="btnPrimary" disabled>Salvar campos selecionados no Firebase</button></div>`;
+  dialog.innerHTML = `<header class="teamCatalogHeader"><div><span class="monthlyEyebrow">CONFERÊNCIA MENSAL</span><h2 id="orangeReviewTitle">Conferir equipe</h2><p data-context></p></div><div class="teamCatalogHeaderActions"><button type="button" data-maximize class="btnSecondary" aria-pressed="true">Restaurar tamanho</button><button type="button" data-close class="btnSecondary">Fechar</button></div></header>
+    <div class="monthlyProgress"><span data-progress></span><progress data-progress-bar max="1" value="0" aria-label="Andamento da conferência"></progress></div>
+    <nav class="monthlyTeamNavigation" aria-label="Navegação entre equipes" data-team-navigation hidden>
+      <button type="button" class="btnSecondary" data-previous-team>← Anterior</button>
+      <input type="search" data-team-search list="monthlyTeamCodes" aria-label="Código da equipe" placeholder="Localizar pelo código">
+      <datalist id="monthlyTeamCodes" data-team-codes></datalist>
+      <button type="button" class="btnSecondary" data-find-team>Ir para equipe</button>
+      <button type="button" class="btnSecondary" data-next-team>Próxima →</button>
+    </nav>
+    <section class="monthlyFileGate" data-file-gate hidden><h3>De qual arquivo vamos conferir as equipes?</h3><p>A competência será identificada na planilha. O ROTALOG será consultado somente para esse mês.</p><label>Arquivo de produção BMG<input type="file" accept=".xlsx" data-context-file></label></section>
+    <div class="monthlyReviewBody"><div class="monthlyReviewContent">
+      <div class="monthlyIntro"><h3>Confira os dados que valiam neste mês</h3><span data-count></span></div>
+      <p data-assignment></p><div class="monthlyAlert" data-evidence></div>
+      <div class="monthlyMainFields" data-fields></div><div data-crew></div>
+      <details class="monthlyDetails"><summary>Outros dados da equipe</summary><div class="monthlyOtherFields" data-other></div></details>
+      <details class="monthlyDetails"><summary>Registros do ROTALOG neste mês</summary><div data-history></div><p data-origin></p></details>
+      <details class="monthlyDetails"><summary>Períodos já confirmados</summary><div data-periods></div></details>
+      <details class="monthlyDetails" data-notes><summary>Data da mudança e observações</summary><div class="monthlyDateNote"><label>Dados válidos desde<input type="date" data-effective required></label><label>Observação / motivo da pendência<textarea data-note rows="2" maxlength="2000" placeholder="O que mudou ou o que falta confirmar?"></textarea></label></div><p class="monthlyHint">Se a mudança ocorreu no meio do mês, explique qual vínculo receberá a produção mensal. Os totais da planilha não são divididos automaticamente.</p></details>
+    </div></div><p data-message role="status" aria-live="polite"></p>
+    <footer class="monthlyFooter"><div><button type="button" data-refresh class="btnSecondary">Atualizar comparação</button><button type="button" data-ignore-vehicle class="btnSecondary" hidden>Ignorar neste boletim</button></div><div><button type="button" data-pending class="btnSecondary" disabled>Deixar pendente</button><button type="button" data-save class="btnPrimary" disabled>Confirmar e ir para a próxima →</button></div></footer>`;
   document.body.append(dialog);
   const $ = selector => dialog.querySelector(selector);
-  let teamKey = '', review = null, editors = new Map(), busy = false, generation = 0;
-  const text = value => window.teamCatalogData.display(value) || 'Não informado';
-  function date(value) {
-    if (!value) return 'horário não informado';
-    const parsed = new Date(value);
-    return Number.isNaN(parsed.getTime()) ? String(value) : parsed.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  let teamKey = '', monthKey = '', review = null, busy = false, editors = new Map();
+  let queue = [], queueIndex = 0, onComplete = null, importContext = null, empresa = '', generation = 0;
+  let reviewRequest = null;
+  const display = value => window.teamCatalogData.display(value) || 'Não informado';
+  const same = (field, left, right) => window.teamCatalogData.sameValue(field, left, right);
+  const monthLabel = month => new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(month + '-01T12:00:00Z'));
+  const dayLabel = day => /^\d{4}-\d{2}-\d{2}$/.test(day || '') ? day.split('-').reverse().join('/') : 'data não informada';
+  const peopleText = value => (Array.isArray(value) ? value : []).map(p => `${p.fullName}${p.registration ? ' · matrícula ' + p.registration : ''}`).join('\n') || 'Não informado';
+  const text = (tag, value, className) => { const node = document.createElement(tag); node.textContent = value; if (className) node.className = className; return node; };
+  const status = message => { $('[data-message]').textContent = message; };
+
+  function selected() {
+    return Object.fromEntries([...editors].filter(([key, editor]) => !same(key, editor.read(), review?.current[key])).map(([key, editor]) => [key, editor.read()]));
   }
-  function status(message) { $('[data-message]').textContent = message; }
+  function dirty() { return Boolean(review && (Object.keys(selected()).length || $('[data-note]').value !== ($('[data-note]').dataset.initial || '') || $('[data-effective]').value !== $('[data-effective]').dataset.initial)); }
   function lock(value) {
     busy = value;
-    $('[data-save]').disabled = busy || !review;
-    $('[data-refresh]').disabled = busy;
-    $('[data-close]').disabled = busy;
-    $('[data-use-received]').disabled = busy || !review;
-    $('tbody').querySelectorAll('input, button').forEach(control => { control.disabled = busy || !review || control.dataset.sourceUnavailable === 'true'; });
+    const ignoreButton = $('[data-ignore-vehicle]');
+    ignoreButton.hidden = !(monthKey && importContext?.onIgnoreVehicle);
+    ignoreButton.textContent = 'Ignorar ' + teamKey + ' neste boletim';
+    const canNavigate = Boolean(monthKey && queue.length > 1);
+    $('[data-team-navigation]').hidden = !canNavigate;
+    dialog.querySelectorAll('input, select, textarea, button').forEach(control => {
+      const teamNavigation = control.closest('[data-team-navigation]');
+      const navigation = teamNavigation || control.matches('[data-close], [data-refresh], [data-maximize], [data-context-file], [data-ignore-vehicle]');
+      control.disabled = busy || (!navigation && !review) || control.dataset.unavailable === 'true';
+      if (teamNavigation && !canNavigate) control.disabled = true;
+      if (control.matches('[data-previous-team]') && queueIndex === 0) control.disabled = true;
+      if (control.matches('[data-next-team]') && queueIndex >= queue.length - 1) control.disabled = true;
+      if (control.matches('[data-refresh]') && !monthKey) control.disabled = true;
+    });
+    ignoreButton.disabled = ignoreButton.hidden || (busy && !reviewRequest);
   }
-  function formatPeople(value) {
-    return (Array.isArray(value) ? value : []).map(p => `${p.fullName || 'Nome não informado'}${p.registration ? ' · matrícula ' + p.registration : ''}`).join('\n') || 'Não informado';
+  function setQueue(keys) {
+    queue = [...new Set(keys)];
+    queueIndex = 0;
+    teamKey = queue[0];
+    $('[data-team-search]').value = '';
+    $('[data-team-codes]').replaceChildren(...queue.map(key => {
+      const option = document.createElement('option');
+      option.value = key;
+      return option;
+    }));
   }
-  function updateRows() {
-    let differences = 0, selected = 0;
-    for (const editor of editors.values()) {
-      if (editor.different) differences++;
-      if (editor.checkbox.checked) selected++;
-      editor.row.hidden = $('[data-differences]').checked && !editor.different && !editor.checkbox.checked;
-      editor.row.classList.toggle('orangeSelected', editor.checkbox.checked);
+  function goToTeam(index) {
+    if (busy || !monthKey || index < 0 || index >= queue.length || index === queueIndex) return;
+    if (dirty() && !confirm('Mudar de equipe sem salvar as alterações desta equipe?')) return;
+    queueIndex = index;
+    teamKey = queue[index];
+    return load();
+  }
+  function findTeam() {
+    const search = $('[data-team-search]');
+    const code = search.value.trim().toUpperCase();
+    const index = queue.findIndex(key => key.toUpperCase() === code);
+    if (index < 0) {
+      status(code ? 'Equipe não encontrada nesta conferência.' : 'Informe o código da equipe.');
+      search.focus();
+      return;
     }
-    $('[data-count]').textContent = `${differences} diferença(s) recebida(s) · ${selected} campo(s) selecionado(s)`;
+    if (index === queueIndex) status('Esta equipe já está aberta.');
+    else goToTeam(index);
+  }
+  function update() {
+    let changed = 0, differences = 0;
+    for (const [key, editor] of editors) {
+      const isChanged = !same(key, editor.read(), review.current[key]);
+      changed += Number(isChanged); differences += Number(editor.different);
+      editor.card.classList.toggle('monthlyFieldChanged', isChanged);
+      editor.badge.textContent = isChanged ? 'Alteração preparada' : editor.different ? 'Conferir diferença' : editor.available ? 'Sem diferença' : 'Conferência manual';
+    }
+    $('[data-count]').textContent = `${differences} diferença(s) no mês · ${changed} alteração(ões) preparada(s)`;
+  }
+  function field(key, label) {
+    const observation = review.observation, current = review.current[key];
+    const available = Boolean(observation.available[key]);
+    const received = observation.values[key];
+    const sheetContracts = key === 'contract'
+      ? importContext?.reviewTeams?.find(item => item.teamKey === teamKey)?.sheetContracts || []
+      : [];
+    const different = (available && !same(key, current, received))
+      || (sheetContracts.length > 0 && !sheetContracts.some(contract => same(key, current, contract)));
+    const card = document.createElement('section'); card.className = 'monthlyField';
+    card.setAttribute('aria-label', label);
+    const heading = document.createElement('div'); heading.className = 'monthlyFieldTitle';
+    const badge = text('span', '', 'monthlyFieldBadge'); heading.append(text('h3', label), badge); card.append(heading);
+    const inputs = document.createElement('div'); inputs.className = key === 'electricians' ? 'monthlyPeopleInputs' : 'monthlyInputs';
+    card.append(inputs);
+    function input(title, value, limit) {
+      const labelNode = text('label', title); const control = document.createElement('input');
+      control.value = value || ''; control.maxLength = limit; control.type = 'text';
+      control.addEventListener('input', update); labelNode.append(control); inputs.append(labelNode); return control;
+    }
+    let read, write;
+    if (key === 'electricians') {
+      const crew = Array.isArray(current) ? current : [], receivedCrew = Array.isArray(received) ? received : [];
+      const pairs = [];
+      for (let index = 0; index < Math.max(2, crew.length, receivedCrew.length); index++) {
+        pairs.push([input('Eletricista ' + (index + 1), crew[index]?.fullName, 200), input('Matrícula ' + (index + 1), crew[index]?.registration, 40)]);
+      }
+      read = () => pairs.map(([name, registration]) => ({ fullName: name.value.trim(), registration: registration.value.trim() })).filter(p => p.fullName || p.registration);
+      write = value => pairs.forEach(([name, registration], index) => { name.value = value?.[index]?.fullName || ''; registration.value = value?.[index]?.registration || ''; });
+    } else {
+      let control;
+      if (['insurance', 'vehicleBlock'].includes(key)) {
+        const labelNode = text('label', 'Valor para ' + monthLabel(monthKey));
+        control = window.teamFieldControls.booleanSelect(key, current);
+        control.addEventListener('change', update); labelNode.append(control); inputs.append(labelNode);
+      } else control = input('Valor para ' + monthLabel(monthKey), window.teamCatalogData.display(current), 200);
+      if (key === 'city') window.cityAutocomplete?.attach(control);
+      if (key === 'licensePlate') window.teamFieldControls.attachPlate(control);
+      read = () => control.value.trim(); write = value => { window.teamFieldControls.setValue(control, window.teamCatalogData.display(value)); };
+    }
+    const source = document.createElement('div'); source.className = 'monthlyReceived';
+    if (available) {
+      const meta = observation.provenance[key] || {};
+      source.append(text('span', 'ROTALOG · ' + dayLabel(meta.operationalDate), 'monthlySourceDate'));
+      source.append(text('p', key === 'electricians' ? peopleText(received) : display(received), 'monthlySourceValue'));
+      const use = text('button', key === 'electricians' ? 'Usar esta composição' : 'Usar este valor', 'btnSecondary'); use.type = 'button';
+      use.addEventListener('click', () => { write(received); update(); }); source.append(use);
+    } else source.append(text('p', `Sem ${label.toLowerCase()} no ROTALOG desta competência.`, 'monthlyHint'));
+    card.append(source);
+    if (sheetContracts.length) {
+      const sheet = text('div', '', 'monthlyReceived');
+      sheet.append(text('span', 'Planilha de produção', 'monthlySourceDate'));
+      for (const contract of sheetContracts) {
+        sheet.append(text('p', contract, 'monthlySourceValue'));
+        if (same(key, current, contract)) continue;
+        const use = text('button', 'Usar contrato da planilha', 'btnSecondary');
+        use.type = 'button';
+        use.addEventListener('click', () => { write(contract); update(); });
+        sheet.append(use);
+      }
+      card.append(sheet);
+    }
+    const restore = text('button', 'Restaurar dados de partida', 'monthlyRestore'); restore.type = 'button';
+    restore.addEventListener('click', () => { write(current); update(); }); card.append(restore);
+    editors.set(key, { card, badge, read, write, available, different });
+    return card;
   }
   function render() {
-    editors = new Map(); $('tbody').replaceChildren();
-    const observation = review.observation;
-    $('#orangeReviewTitle').textContent = `Atualizar equipe ${teamKey}`;
-    $('[data-origin]').textContent = `Equipe ${teamKey} · Identidade ${observation.teamId} · ${observation.source === 'orangepi' ? 'Índice lido do Orange Pi' : 'Índice do coletor publicado no Firebase Storage'} · Data operacional ${observation.operationalDate} · Atualização do índice: ${date(observation.observedAt)}. Cada campo indica a data de sua própria observação.`;
+    editors = new Map(); $('[data-fields]').replaceChildren(); $('[data-crew]').replaceChildren(); $('[data-other]').replaceChildren();
+    const observation = review.observation, assignment = review.assignment;
+    $('#orangeReviewTitle').textContent = 'Equipe ' + teamKey;
+    $('[data-context]').textContent = `${monthLabel(monthKey)}${review.importContext?.fileName ? ' · Arquivo: ' + review.importContext.fileName : ''}`;
+    $('[data-progress]').textContent = queue.length ? `Equipe ${queueIndex + 1} de ${queue.length}` : 'Conferência individual';
+    $('[data-progress-bar]').max = queue.length || 1; $('[data-progress-bar]').value = queueIndex;
+    $('[data-pending]').dataset.unavailable = String(Boolean(review.newTeam));
+    $('[data-save]').textContent = review.newTeam ? 'Cadastrar e confirmar →' : 'Confirmar e ir para a próxima →';
+    $('[data-assignment]').textContent = review.newTeam
+      ? 'Equipe nova. Informe a cidade/base, o contrato e a composição para cadastrar e confirmar o mês.'
+      : review.initialRegistryFallback
+      ? 'Primeira conferência: o cadastro atual é apenas o ponto de partida. Confirme os dados que valiam no mês do arquivo.'
+      : `Ponto de partida: ${assignment.status === 'pending' ? 'conferência pendente' : 'dados confirmados'} de ${monthLabel(assignment.monthKey)}.`;
+    const history = observation.history || [], available = Object.values(observation.available).some(Boolean);
+    $('[data-evidence]').textContent = available ? `Comparação com os registros do ROTALOG de ${monthLabel(monthKey)}. Cada campo mostra a data de sua observação.` : 'Sem dados no ROTALOG nesta competência. Confira os dados de partida ou preencha manualmente.';
     for (const [key, label] of Object.entries(review.labels)) {
-      const tr = document.createElement('tr'), heading = document.createElement('td');
-      const selectLabel = document.createElement('label'), checkbox = document.createElement('input');
-      checkbox.type = 'checkbox'; checkbox.setAttribute('aria-label', 'Aplicar ' + label);
-      selectLabel.append(checkbox, document.createTextNode(label)); heading.append(selectLabel);
-      checkbox.addEventListener('change', updateRows);
-      const different = Boolean(observation.available[key]) && !window.teamCatalogData.sameValue(key, review.current[key], observation.values[key]);
-      tr.classList.toggle('orangeDifferent', different);
-      const badge = document.createElement('span'); badge.className = 'orangeDifferenceBadge';
-      badge.textContent = different ? 'Diferença recebida' : observation.available[key] ? 'Sem diferença' : 'Preenchimento manual';
-      heading.append(badge);
-      const current = document.createElement('td'); current.className = 'orangeCurrentValue';
-      current.textContent = key === 'electricians' ? formatPeople(review.current[key]) : text(review.current[key]);
-      const received = document.createElement('td'); received.className = 'orangeReceivedValue';
-      const observedValue = document.createElement('div');
-      observedValue.textContent = key === 'electricians' ? formatPeople(observation.values[key]) : text(observation.values[key]);
-      received.append(observedValue);
-      const proposed = document.createElement('td'); proposed.className = 'orangeFinalValue';
-      const source = document.createElement('p'), provenance = observation.provenance[key] || {};
-      source.className = 'orangeFieldSource';
-      const reference = provenance.reference || '';
-      const sourceLabel = reference.includes('/quilometragem/') ? 'Resumo diário de equipes' : reference.includes('team-registry') ? 'Histórico de atribuições' : reference.includes('/eletricistas/') ? 'Índice diário de eletricistas' : 'Coleta operacional';
-      source.title = reference;
-      source.textContent = observation.values[key] && (key !== 'electricians' || observation.values[key].length)
-        ? `${sourceLabel} · ${provenance.operationalDate || 'data desconhecida'} · ${provenance.observedAt ? date(provenance.observedAt) : 'sem horário informado'}`
-        : 'Não recebido do Orange Pi. Mantenha o cadastro ou preencha uma correção manual.';
-      const controls = document.createElement('div');
-      let read, write;
-      function input(labelText, initial, maxLength = 200) {
-        const wrap = document.createElement('label'), field = document.createElement('input');
-        const span = document.createElement('span'); span.textContent = labelText;
-        field.type = 'text'; field.value = initial || ''; field.maxLength = maxLength;
-        field.placeholder = 'Digite o valor final';
-        field.addEventListener('input', () => { checkbox.checked = true; updateRows(); });
-        wrap.append(span, field); controls.append(wrap); return field;
-      }
-      if (key === 'electricians') {
-        const people = Array.isArray(review.current[key]) ? review.current[key] : [];
-        const pairs = [];
-        for (let i = 0; i < Math.max(2, people.length, (observation.values[key] || []).length); i++) {
-          pairs.push([input('Eletricista ' + (i + 1), people[i]?.fullName), input('Matrícula ' + (i + 1), people[i]?.registration, 40)]);
-        }
-        read = () => pairs.map(([name, registration]) => ({ fullName: name.value.trim(), registration: registration.value.trim() })).filter(p => p.fullName || p.registration);
-        write = values => pairs.forEach(([name, registration], index) => { name.value = values?.[index]?.fullName || ''; registration.value = values?.[index]?.registration || ''; });
-      } else {
-        const field = input(label, window.teamCatalogData.display(review.current[key]), key === 'workSchedule' ? 1000 : 200);
-        read = () => field.value.trim();
-        write = value => { field.value = window.teamCatalogData.display(value); };
-      }
-      if (!observation.available[key]) {
-        const notice = document.createElement('p'); notice.className = 'orangeFieldWarning';
-        notice.textContent = key === 'electricians' ? 'Dados insuficientes: confira os dois nomes e matrículas antes de aplicar.' : 'Sem valor confirmado nesta coleta.';
-        received.append(notice);
-      }
-      const buttons = document.createElement('div'); buttons.className = 'orangeValueActions';
-      const keep = document.createElement('button'), use = document.createElement('button');
-      keep.type = use.type = 'button'; keep.className = use.className = 'btnSecondary';
-      keep.textContent = 'Manter atual'; use.textContent = 'Usar Orange Pi';
-      use.dataset.sourceUnavailable = String(!observation.available[key]);
-      use.disabled = !observation.available[key];
-      keep.addEventListener('click', () => { write(review.current[key]); checkbox.checked = false; updateRows(); });
-      use.addEventListener('click', () => { if (!observation.available[key]) return; write(observation.values[key]); checkbox.checked = different; updateRows(); });
-      buttons.append(keep, use);
-      received.append(source); proposed.append(buttons, controls); tr.append(heading, current, received, proposed); $('tbody').append(tr);
-      editors.set(key, { checkbox, read, write, row: tr, different, available: observation.available[key], received: observation.values[key] });
+      const node = field(key, label);
+      (['city', 'contract'].includes(key) ? $('[data-fields]') : key === 'electricians' ? $('[data-crew]') : $('[data-other]')).append(node);
     }
-    const warnings = observation.warnings || [];
-    const shift = observation.shift || {};
-    status(`Nenhuma alteração foi gravada. ${warnings.join(' ')}${shift.inicio ? ' Turno operacional observado: ' + shift.status + ', início ' + date(shift.inicio) + '. Esse horário não altera a escala prevista.' : ''}`);
-    if (![...editors.values()].some(editor => editor.different)) $('[data-differences]').checked = false;
-    updateRows();
-  }
-  function selected() {
-    return Object.fromEntries([...editors].filter(([, editor]) => editor.checkbox.checked).map(([key, editor]) => [key, editor.read()]));
+    $('[data-history]').replaceChildren();
+    history.forEach(entry => $('[data-history]').append(text('p', `${dayLabel(entry.operationalDate)} · ${entry.label}: ${entry.field === 'electricians' ? peopleText(entry.value) : display(entry.value)}`)));
+    if (!history.length) $('[data-history]').textContent = 'Não há observações disponíveis para este mês.';
+    $('[data-origin]').textContent = `Consulta restrita a ${monthLabel(monthKey)}. ${(observation.warnings || []).join(' ')}`;
+    $('[data-periods]').replaceChildren();
+    const periods = assignment?.monthKey === monthKey ? assignment.periods || [] : [];
+    periods.forEach(period => $('[data-periods]').append(text('p', `Desde ${dayLabel(period.from)}${period.untilExclusive ? ' até antes de ' + dayLabel(period.untilExclusive) : ' até o fim do mês'}: ${period.values.city || 'cidade não informada'} · contrato ${period.values.contract || 'não informado'}`)));
+    if (!periods.length) $('[data-periods]').textContent = 'Nenhum período confirmado neste mês.';
+    const effective = $('[data-effective]');
+    effective.value = assignment?.effectiveFrom?.slice(0, 7) === monthKey ? assignment.effectiveFrom : monthKey + '-01';
+    effective.min = monthKey + '-01'; const [year, month] = monthKey.split('-').map(Number);
+    effective.max = `${monthKey}-${new Date(year, month, 0).getDate()}`; effective.dataset.initial = effective.value;
+    const note = $('[data-note]'); note.value = assignment?.monthKey === monthKey ? assignment.note || '' : ''; note.dataset.initial = note.value;
+    $('[data-notes]').open = effective.value !== monthKey + '-01';
+    status('Confira os valores finais e confirme a equipe para este mês.'); update();
   }
   async function load() {
     if (busy) return;
-    const request = ++generation;
-    review = null; editors.clear(); $('tbody').replaceChildren(); $('[data-origin]').textContent = '';
-    lock(true); status('Lendo cadastro atual e observações publicadas pelo Orange Pi…');
+    const request = ++generation; review = null; editors.clear();
+    reviewRequest = new AbortController();
+    $('[data-team-search]').value = '';
+    $('.monthlyReviewBody').scrollTop = 0;
+    $('#orangeReviewTitle').textContent = 'Equipe ' + teamKey;
+    $('[data-context]').textContent = `${monthLabel(monthKey)}${importContext?.fileName ? ' · Arquivo: ' + importContext.fileName : ''}`;
+    $('[data-progress]').textContent = queue.length ? `Equipe ${queueIndex + 1} de ${queue.length}` : '';
+    $('[data-fields]').replaceChildren(); $('[data-crew]').replaceChildren(); $('[data-other]').replaceChildren();
+    $('[data-history]').replaceChildren(); $('[data-periods]').replaceChildren();
+    $('[data-assignment]').textContent = ''; $('[data-count]').textContent = '';
+    $('[data-origin]').textContent = ''; $('[data-evidence]').textContent = 'Consultando os registros da competência…';
+    $('[data-progress-bar]').max = queue.length || 1; $('[data-progress-bar]').value = queueIndex;
+    lock(true); status('Lendo o cadastro e os registros do ROTALOG da competência…');
     try {
-      const empresa = window.monitorState?.getEmpresa?.() || '';
-      const response = await fetch(`/api/teams/${encodeURIComponent(teamKey)}/orange-review?empresa=${encodeURIComponent(empresa)}`, { cache: 'no-store' });
+      const query = new URLSearchParams({ empresa: empresa || window.monitorState?.getEmpresa?.() || 'ChicoEletro', month: monthKey });
+      if (importContext?.token) query.set('importContext', importContext.token);
+      const response = await fetch(`/api/teams/${encodeURIComponent(teamKey)}/orange-review?${query}`, {
+        cache: 'no-store', signal: reviewRequest.signal
+      });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.detail || 'Falha ao carregar comparação.');
+      if (!response.ok) throw new Error(data.detail || 'Não foi possível carregar a conferência.');
+      if (data.monthKey !== monthKey) throw new Error('A competência da conferência diverge da competência solicitada. Analise o arquivo novamente.');
       if (request !== generation) return;
       review = data; render();
-    } catch (error) { status(error.message + ' Nenhum dado do Firebase foi alterado.'); }
-    finally { lock(false); }
+    } catch (error) {
+      if (request !== generation) return;
+      $('[data-evidence]').textContent = 'Não foi possível carregar a conferência.';
+      status(error.message + ' Nenhuma alteração foi gravada.');
+    }
+    finally {
+      if (request === generation) {
+        reviewRequest = null;
+        lock(false);
+      }
+    }
   }
-  async function save() {
+  async function save(decision = 'confirmed') {
     if (busy || !review) return;
-    const changes = selected(), count = Object.keys(changes).length;
-    if (!count) { status('Marque ao menos um campo para atualizar.'); return; }
-    if (!confirm(`Salvar ${count} campo(s) da equipe ${teamKey} no Firebase? Os campos não selecionados serão preservados.`)) return;
-    lock(true); status('Salvando alterações no Firebase…');
+    const plateInput = dialog.querySelector('[data-brazil-plate]');
+    if (decision === 'confirmed' && plateInput && !plateInput.checkValidity()) {
+      const details = plateInput.closest('details'); if (details) details.open = true;
+      plateInput.reportValidity(); return;
+    }
+    const effective = $('[data-effective]'), note = $('[data-note]');
+    if (!effective.checkValidity() || ((decision === 'pending' || effective.value !== monthKey + '-01') && !note.value.trim())) {
+      $('[data-notes]').open = true;
+      if (!effective.checkValidity()) effective.reportValidity();
+      else { status(decision === 'pending' ? 'Informe o motivo da pendência.' : 'Explique a atribuição da produção mensal na observação.'); note.focus(); }
+      return;
+    }
+    lock(true); status('Registrando a conferência mensal…');
     try {
       const response = await fetch('/api/teams/orange-review', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ reviewToken: review.reviewToken, changes }) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.detail || 'Não foi possível salvar.');
-      review = null;
-      window.dispatchEvent(new Event('team-catalog-saved'));
-      status('Alterações salvas no cadastro do Firebase e registradas no histórico. A coleta original do Orange Pi foi preservada.');
-      $('tbody').querySelectorAll('input').forEach(input => { input.disabled = true; });
-    } catch (error) { status(error.message + ' Confira a mensagem antes de tentar novamente.'); }
+        body: JSON.stringify({ reviewToken: review.reviewToken, changes: decision === 'pending' ? {} : selected(), effectiveFrom: effective.value, note: note.value, decision }) });
+      const data = await response.json(); if (!response.ok) throw new Error(data.detail || 'Não foi possível salvar.');
+      review = null; window.dispatchEvent(new Event('team-catalog-saved'));
+      status(decision === 'pending' ? 'Pendência registrada.' : 'Competência confirmada e salva no histórico.');
+      if (queue.length && queueIndex + 1 < queue.length) { lock(false); await goToTeam(queueIndex + 1); }
+      else if (queue.length) dialog.close();
+    } catch (error) { status(error.message); }
     finally { lock(false); }
   }
-  $('[data-close]').addEventListener('click', () => {
-    if (Object.keys(selected()).length && review && !confirm('Fechar sem salvar os campos selecionados?')) return;
+  $('[data-close]').addEventListener('click', () => { if (!dirty() || confirm('Fechar sem salvar as alterações desta equipe?')) dialog.close(); });
+  $('[data-ignore-vehicle]').addEventListener('click', () => {
+    if ($('[data-ignore-vehicle]').disabled) return;
+    if (!confirm('Ignorar todas as linhas de ' + teamKey + ' neste boletim e voltar à prévia?')) return;
+    if (reviewRequest) {
+      ++generation;
+      reviewRequest.abort();
+      reviewRequest = null;
+      lock(false);
+    }
+    importContext.onIgnoreVehicle(teamKey);
     dialog.close();
   });
-  dialog.addEventListener('cancel', event => {
-    if (busy || (review && Object.keys(selected()).length && !confirm('Fechar sem salvar os campos selecionados?'))) event.preventDefault();
+  dialog.addEventListener('cancel', event => { if (busy || (dirty() && !confirm('Fechar sem salvar as alterações desta equipe?'))) event.preventDefault(); });
+  dialog.addEventListener('close', () => { if (onComplete) { const done = onComplete; onComplete = null; done(); } else window.teamCatalog?.open(teamKey); });
+  $('[data-refresh]').addEventListener('click', () => { if (!dirty() || confirm('Recarregar e descartar as alterações desta equipe?')) load(); });
+  $('[data-previous-team]').addEventListener('click', () => goToTeam(queueIndex - 1));
+  $('[data-next-team]').addEventListener('click', () => goToTeam(queueIndex + 1));
+  $('[data-find-team]').addEventListener('click', findTeam);
+  $('[data-team-search]').addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    findTeam();
   });
-  dialog.addEventListener('close', () => { window.teamCatalog?.open(teamKey); });
-  $('[data-refresh]').addEventListener('click', () => {
-    if (review && Object.keys(selected()).length && !confirm('Recarregar a comparação e descartar os campos selecionados?')) return;
-    load();
+  $('[data-maximize]').addEventListener('click', () => { const expanded = dialog.classList.toggle('isMaximized'); $('[data-maximize]').textContent = expanded ? 'Restaurar tamanho' : 'Maximizar'; $('[data-maximize]').setAttribute('aria-pressed', String(expanded)); });
+  $('[data-save]').addEventListener('click', () => save()); $('[data-pending]').addEventListener('click', () => save('pending'));
+  $('[data-context-file]').addEventListener('change', async event => {
+    const file = event.target.files[0]; if (!file || busy) return;
+    lock(true); status('Identificando a competência e as equipes do arquivo…');
+    try {
+      const payload = new FormData(); payload.append('file', file);
+      const response = await fetch('/api/producao/import/preview', { method: 'POST', body: payload });
+      const data = await response.json(); if (!response.ok) throw new Error(data.detail || 'Não foi possível ler o arquivo.');
+      if (!data.importContext) throw new Error('Analise o arquivo novamente para iniciar a conferência.');
+      const requested = new Set(queue.map(key => key.toUpperCase()));
+      const keys = data.reviewTeams.filter(item => requested.has(item.teamKey.toUpperCase())).map(item => item.teamKey);
+      if (!keys.length) throw new Error('Nenhuma das equipes selecionadas consta neste arquivo. Selecione a planilha correspondente.');
+      setQueue(keys); monthKey = data.detectedCompetencia.monthKey;
+      importContext = { token: data.importContext, fileName: data.fileName, reviewTeams: data.reviewTeams };
+      $('[data-file-gate]').hidden = true; $('.monthlyReviewBody').hidden = false;
+      lock(false); await load();
+    } catch (error) { status(error.message); }
+    finally { lock(false); }
   });
-  $('[data-differences]').addEventListener('change', updateRows);
-  $('[data-use-received]').addEventListener('click', () => {
-    for (const editor of editors.values()) {
-      if (editor.available && editor.different) { editor.write(editor.received); editor.checkbox.checked = true; }
-    }
-    updateRows();
-  });
-  $('[data-maximize]').addEventListener('click', () => {
-    const expanded = dialog.classList.toggle('isMaximized');
-    $('[data-maximize]').textContent = expanded ? 'Restaurar tamanho' : 'Maximizar';
-    $('[data-maximize]').setAttribute('aria-pressed', String(expanded));
-  });
-  $('[data-save]').addEventListener('click', save);
-  window.teamOrangeReview = { open(key) { if (busy) return; teamKey = key; dialog.showModal(); load(); } };
+  function begin(keys, month, done, company, context) {
+    if (busy || !keys.length) return;
+    if (context?.token && !/^\d{4}-\d{2}$/.test(month || '')) throw new Error('A competência não foi identificada no arquivo.');
+    review = null; editors.clear(); setQueue(keys); onComplete = done || null;
+    importContext = context || null; empresa = company || ''; monthKey = context?.token ? month : '';
+    $('[data-file-gate]').hidden = Boolean(monthKey); $('.monthlyReviewBody').hidden = !monthKey;
+    $('[data-context-file]').value = '';
+    $('#orangeReviewTitle').textContent = 'Conferir equipes'; $('[data-context]').textContent = 'Competência definida pelo arquivo de produção';
+    $('[data-progress]').textContent = `${queue.length} equipe(s) selecionada(s)`; status('');
+    dialog.showModal(); lock(false); if (monthKey) load();
+  }
+  window.teamOrangeReview = {
+    open(key) { begin([key]); },
+    openQueue: begin
+  };
 })();

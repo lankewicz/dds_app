@@ -84,10 +84,11 @@ def _detalhes_turno(valor, dia, duracao="") -> dict:
         r"\((\d{2}/\d{2}(?:/\d{2,4})?)\)\s*(\d{2}:\d{2})",
         texto,
     )
+    datas_explicitas = bool(pares)
     if len(pares) < 2:
         referencia = re.search(r"(\d{2}/\d{2}/\d{4})", texto)
         horas = re.findall(r"(?<!\d)(\d{2}:\d{2})(?!\d)", texto)
-        if referencia and len(horas) >= 2:
+        if not pares and referencia and len(horas) >= 2:
             data_referencia = pd.to_datetime(
                 referencia.group(1), format="%d/%m/%Y", errors="coerce"
             )
@@ -101,7 +102,12 @@ def _detalhes_turno(valor, dia, duracao="") -> dict:
         datas.append(pd.to_datetime(
             f"{data_texto} {hora}", dayfirst=True, errors="coerce"
         ))
-    if len(datas) < 2:
+    if len(datas) == 1:
+        if re.search(r"\|\s*[-–—]", texto):
+            datas.insert(0, pd.NaT)
+        else:
+            datas.append(pd.NaT)
+    if not datas:
         return {
             "inicio": None, "fim": None,
             "inicio_exibicao": "-", "fim_exibicao": "-",
@@ -109,7 +115,12 @@ def _detalhes_turno(valor, dia, duracao="") -> dict:
         }
     inicio, fim = datas[0], datas[1]
     if pd.notna(inicio) and pd.notna(fim) and fim < inicio:
-        fim = fim + pd.DateOffset(years=1)
+        if inicio.month == 12 and fim.month == 1 and inicio.year == fim.year:
+            fim += pd.DateOffset(years=1)
+        elif not datas_explicitas:
+            fim += pd.Timedelta(days=1)
+        else:
+            fim = pd.NaT
     return {
         "inicio": inicio.isoformat() if pd.notna(inicio) else None,
         "fim": fim.isoformat() if pd.notna(fim) else None,

@@ -1,0 +1,15 @@
+steps:
+- name: gcr.io/dds-treinamentos/dds-webtools:20261009-103945
+  entrypoint: python
+  args:
+  - -c
+  - |
+    from pathlib import Path
+    lines=Path('/app/main.py').read_text().splitlines()
+    targets=[i for i,l in enumerate(lines) if any(s in l for s in ['def portal_session','def has_permission','def portal_middleware','request.state.portal_user','verify_session_cookie','def auth_middleware'])]
+    positions=set()
+    for i in targets:
+        positions.update(range(max(0,i-12),min(len(lines),i+30)))
+    for i in sorted(positions): print(f'{i+1}: {lines[i]}')
+options:
+  logging: CLOUD_LOGGING_ONLY

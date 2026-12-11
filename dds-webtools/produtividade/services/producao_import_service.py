@@ -17,9 +17,11 @@ import re
 from typing import Any, Iterable
 
 from google.cloud import firestore
+from google.cloud.firestore_v1.base_query import FieldFilter
 import openpyxl
 
 from monitor.services.firestore_client import db
+from monitor.services.team_assignment_history import latest_month, month_values, production_values, SUBCOLLECTION, record_version
 
 
 RAW_HEADER_ROW = 3
@@ -103,6 +105,7 @@ def analyze_import_file(
     commit: bool = False,
     preview_limit: int = 10,
     resolutions: dict[str, str] | None = None,
+    ignored_team_keys: list[str] | None = None,
 ) -> dict[str, Any]:
     if not file_bytes:
         raise ValueError("O arquivo enviado está vazio.")
@@ -113,36 +116,69 @@ def analyze_import_file(
     detected_year, detected_month_abbr = parse_filter_month_year(normalize_text(worksheet["A1"].value))
     detected_month_number = MONTHS[detected_month_abbr]
 
-    month_number = selected_month_number or detected_month_number
-    year = selected_year or detected_year
+    if ((selected_month_number is not None and selected_month_number != detected_month_number)
+            or (selected_year is not None and selected_year != detected_year)):
+        raise ValueError('A competência deve ser a identificada no arquivo. Corrija o arquivo antes de importar outro período.')
+    month_number = detected_month_number
+    year = detected_year
     validate_competencia(month_number=month_number, year=year)
 
     headers = [worksheet.cell(RAW_HEADER_ROW, col).value for col in range(1, worksheet.max_column + 1)]
     records, ignored_summary_rows = extract_records(worksheet, headers)
-    deduped_records, dedup_issues = deduplicate_records(records)
+    if not records:
+        raise ValueError('Nenhuma linha de produção válida foi encontrada no arquivo.')
+    ignored_keys = {key.strip().upper() for key in ignored_team_keys or []}
+    if ignored_keys - {record.team_key for record in records}:
+        raise ValueError('Há veículos ignorados que não constam neste boletim.')
+    included_records = [record for record in records if record.team_key not in ignored_keys]
+    deduped_records, dedup_issues = deduplicate_records(included_records)
     grouped = group_records(deduped_records)
     teams = load_teams_from_firestore()
 
     import_batch_id = f"producao_{year}_{month_number:02d}_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}"
     documents: list[tuple[str, dict[str, Any]]] = []
     issues: list[dict[str, Any]] = list(dedup_issues)
-    team_updates: dict[str, dict[str, Any]] = {}
+    review_teams = []
 
     for team_key, group_rows in sorted(grouped.items()):
+        team_data = teams.get(team_key)
+        team_ref = db.collection(TEAM_COLLECTION).document((team_data or {}).get('_documentId', team_key))
+        assignment = latest_month(team_ref, f'{year:04d}-{month_number:02d}') if team_data else None
+        monthly_values = month_values(assignment, f'{year:04d}-{month_number:02d}', {})
+        if assignment:
+            team_data = {**(team_data or {}), **production_values(monthly_values)}
+        needs_review = not assignment or assignment.get('status') != 'confirmed'
+        if needs_review:
+            issues.append({'id': f'assignment_review:{team_key}', 'teamKey': team_key,
+                           'type': 'assignment_review_required',
+                           'message': f'Equipe {team_key}: confirme cidade, contrato e composição para esta competência.'})
         doc_id, payload, doc_issues = build_document(
             year=year,
             month_number=month_number,
             detected_month_abbr=detected_month_abbr,
             team_key=team_key,
             records=group_rows,
-            team_data=teams.get(team_key),
+            team_data=team_data,
             file_name=file_name,
             import_batch_id=import_batch_id,
             detected_year=detected_year,
             detected_month_number=detected_month_number,
-            resolutions=resolutions,
-            team_updates=team_updates,
+            resolutions=None,
+            team_updates=None,
         )
+        if assignment:
+            payload['assignmentSnapshot'] = {**assignment, 'monthKey': f'{year:04d}-{month_number:02d}',
+                                             'values': monthly_values,
+                                             'inheritedFrom': assignment['monthKey'] if assignment['monthKey'] != f'{year:04d}-{month_number:02d}' else assignment.get('inheritedFrom')}
+            # Periods from a previous month are evidence for that month only.
+            if assignment['monthKey'] != payload['monthKey']:
+                payload['assignmentSnapshot']['periods'] = [{'from': payload['monthKey'] + '-01', 'untilExclusive': None, 'values': monthly_values}]
+                payload['assignmentSnapshot']['effectiveFrom'] = payload['monthKey'] + '-01'
+            payload['assignmentTeamDocumentId'] = (teams.get(team_key) or {}).get('_documentId', team_key)
+            payload['assignmentReadVersion'] = record_version(assignment)
+        review_teams.append({'teamKey': team_key, 'needsReview': needs_review or bool(doc_issues),
+                             'registered': bool(teams.get(team_key)),
+                             'sheetContracts': sorted({r.contract for r in group_rows if r.contract})})
         documents.append((doc_id, payload))
         issues.extend(doc_issues)
 
@@ -170,6 +206,8 @@ def analyze_import_file(
         "summary": {
             "sheetName": worksheet.title,
             "rawDataRows": len(records),
+            "ignoredVehicleRows": len(records) - len(included_records),
+            "ignoredTeamKeys": sorted(ignored_keys),
             "ignoredSummaryRows": ignored_summary_rows,
             "dedupedRows": len(deduped_records),
             "documentsToUpsert": len(documents),
@@ -178,6 +216,8 @@ def analyze_import_file(
         },
         "warningsPreview": warnings_preview,
         "issuesPreview": issues[:20],
+        "reviewTeams": sorted(review_teams, key=lambda item: (not item['needsReview'], item['teamKey'])),
+        "canImport": bool(documents) and not any(i['type'] in ('assignment_review_required', 'city_missing_after_enrichment') for i in issues),
         "documentsPreview": [
             {
                 "docId": doc_id,
@@ -195,12 +235,16 @@ def analyze_import_file(
     if not commit:
         return result
 
+    if not result['canImport']:
+        if not documents:
+            raise ValueError('Inclua pelo menos um veículo do boletim antes de importar.')
+        raise ValueError('Há equipes pendentes. Use Conferir equipes e confirme os dados da competência antes de importar.')
+
     job_id = execute_import(
         documents, 
         result, 
         file_name=file_name, 
         import_batch_id=import_batch_id,
-        team_updates=team_updates,
     )
     result["job"] = get_import_job(job_id)
     return result
@@ -235,7 +279,6 @@ def execute_import(
     *,
     file_name: str,
     import_batch_id: str,
-    team_updates: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     job_ref = db.collection(IMPORT_JOBS_COLLECTION).document()
     selected = analysis_result.get("selectedCompetencia") or {}
@@ -260,40 +303,42 @@ def execute_import(
         }
     )
 
-    for batch_items in chunked(documents, size=400):
-        batch = db.batch()
-        for doc_id, payload in batch_items:
-            doc_ref = db.collection(TARGET_COLLECTION).document(doc_id)
-            batch.set(
-                doc_ref,
-                {
-                    **payload,
-                    "updatedAt": firestore.SERVER_TIMESTAMP,
-                    "updatedByName": "MONITOR WEB",
-                    "updatedByDeviceModel": "DDS_TURNOS_MONITOR",
-                },
-                merge=True,
-            )
-        batch.commit()
-
-    if team_updates:
-        for team_chunk in chunked(list(team_updates.items()), size=400):
-            batch = db.batch()
-            for team_key, update_data in team_chunk:
-                if not update_data:
-                    continue
-                team_ref = db.collection(TEAM_COLLECTION).document(team_key)
-                batch.set(
-                    team_ref,
-                    {
-                        **update_data,
-                        "updatedAt": firestore.SERVER_TIMESTAMP,
-                        "updatedByName": "MONITOR WEB (Importação BMG)",
-                        "updatedByDeviceModel": "DDS_TURNOS_MONITOR",
-                    },
-                    merge=True,
-                )
-            batch.commit()
+    for batch_items in chunked(documents, size=100):
+        @firestore.transactional
+        def write_batch(transaction):
+            freezes = []
+            month = batch_items[0][1]['monthKey']
+            expected_ids = {payload['teamKey']: doc_id for doc_id, payload in batch_items}
+            existing = list(db.collection(TARGET_COLLECTION).where(
+                filter=FieldFilter('monthKey', '==', month)).stream(transaction=transaction))
+            # Every read precedes every write. A concurrent confirmation forces a
+            # new analysis rather than saving production with stale attribution.
+            for _, payload in batch_items:
+                team_ref = db.collection(TEAM_COLLECTION).document(payload['assignmentTeamDocumentId'])
+                current = latest_month(team_ref, payload['monthKey'], transaction=transaction)
+                if record_version(current) != payload['assignmentReadVersion']:
+                    raise ValueError('A conferência mensal mudou durante a importação. Analise o arquivo novamente.')
+                if current['monthKey'] != payload['monthKey']:
+                    freezes.append((team_ref.collection(SUBCOLLECTION).document(payload['monthKey']),
+                                    {**payload['assignmentSnapshot'], 'frozenByImport': import_batch_id}))
+            for monthly_ref, snapshot in freezes:
+                transaction.set(monthly_ref, snapshot)
+            # Contract is part of the legacy document ID. Replacing an attribution
+            # must remove its previous ID, otherwise totals would count it twice.
+            for old in existing:
+                team_key = normalize_team_key((old.to_dict() or {}).get('teamKey'))
+                if team_key in expected_ids and old.id != expected_ids[team_key]:
+                    transaction.delete(old.reference)
+            for doc_id, payload in batch_items:
+                stored = {k: v for k, v in payload.items() if k != 'assignmentReadVersion'}
+                transaction.set(db.collection(TARGET_COLLECTION).document(doc_id),
+                                {**stored, 'updatedAt': firestore.SERVER_TIMESTAMP,
+                                 'updatedByName': 'MONITOR WEB', 'updatedByDeviceModel': 'DDS_TURNOS_MONITOR'}, merge=True)
+        try:
+            write_batch(db.transaction())
+        except Exception:
+            job_ref.set({'status': 'failed', 'completedAt': firestore.SERVER_TIMESTAMP}, merge=True)
+            raise
 
     job_ref.set(
         {
@@ -424,7 +469,7 @@ def build_document(
 
     team_contract = normalize_contract(first_value(team_data, "contract", "Contrato", "contrato"))
     team_plate = normalize_plate(first_value(team_data, "plate", "placa", "PLACA"))
-    city_base = normalize_text(first_value(team_data, "cityBase", "cidadeBase", "Cidade_Base", "Cidade", "cidade"))
+    city_base = normalize_text(first_value(team_data, "city", "cityBase", "cidadeBase", "Cidade_Base", "Cidade", "cidade"))
     team_type = normalize_text(first_value(team_data, "teamType", "tipo", "Tipo"))
     electrician1 = normalize_text(first_value(team_data, "electrician1", "eletricista1", "Elet. 1", "Elet 1"))
     electrician2 = normalize_text(first_value(team_data, "electrician2", "eletricista2", "Elet.2", "Elet 2"))
@@ -437,7 +482,7 @@ def build_document(
     distinct_contracts = sorted(set(observed_contracts))
     main_raw_contract = distinct_contracts[-1] if distinct_contracts else ""
 
-    if team_contract and team_contract not in distinct_contracts:
+    if team_contract and distinct_contracts and team_contract not in distinct_contracts:
         res_key = f"contract_mismatch:{team_key}"
         decision = (resolutions or {}).get(res_key)
         if decision == "keep_db":
@@ -447,7 +492,7 @@ def build_document(
             if team_updates is not None:
                 team_updates.setdefault(team_key, {})["contract"] = main_raw_contract
         else:
-            final_contract = main_raw_contract
+            final_contract = team_contract
             issues.append(
                 {
                     "id": res_key,
@@ -455,7 +500,7 @@ def build_document(
                     "teamKey": team_key,
                     "rawContract": main_raw_contract,
                     "teamContract": team_contract,
-                    "message": f"Contrato{'s' if len(distinct_contracts)>1 else ''} da planilha ({'/'.join(distinct_contracts)}) diverge{'m' if len(distinct_contracts)>1 else ''} do sistema ({team_contract}).",
+                    "message": f"Equipe {team_key}: contrato da planilha ({'/'.join(distinct_contracts)}) diverge do vínculo da competência ({team_contract}). Será usado o vínculo confirmado; confira se precisa corrigi-lo.",
                 }
             )
     else:
@@ -463,7 +508,7 @@ def build_document(
 
     distinct_plates = sorted({plate for plate in observed_plates if plate})
     chosen_plate = team_plate or (distinct_plates[0] if distinct_plates else None)
-    if len(distinct_plates) > 1:
+    if len({plate_identity(plate) for plate in distinct_plates}) > 1:
         res_key = f"multiple_raw_plates:{team_key}"
         issues.append(
             {
@@ -544,7 +589,7 @@ def build_document(
         },
         "enrichment": {
             "teamFound": bool(team_data),
-            "cityResolvedFrom": "dds_teams" if city_base else None,
+            "cityResolvedFrom": "confirmed_assignment" if city_base else None,
             "plateResolvedFrom": "dds_teams" if team_plate else ("arquivo" if chosen_plate else None),
         },
     }
@@ -594,7 +639,7 @@ def build_selected_competencia_payload(
     detected_year: int,
     detected_month_number: int,
 ) -> dict[str, Any]:
-    payload = build_competencia_payload(year, month_number, source="usuario")
+    payload = build_competencia_payload(year, month_number, source="arquivo")
     payload["matchesDetected"] = detected_year == year and detected_month_number == month_number
     return payload
 
@@ -627,6 +672,7 @@ def load_teams_from_firestore() -> dict[str, dict[str, Any]]:
         if not team_key:
             continue
         data["teamKey"] = team_key
+        data['_documentId'] = doc.id
         teams[team_key] = data
     return teams
 
@@ -664,6 +710,15 @@ def normalize_team_key(value: Any) -> str | None:
 def normalize_plate(value: Any) -> str | None:
     text = normalize_text(value)
     return re.sub(r"\s+", "", text).upper() if text else None
+
+
+def plate_identity(plate: str) -> str:
+    compact = plate.replace("-", "")
+    if re.fullmatch(r"[A-Z]{3}[0-9]{4}", compact):
+        return compact[:4] + "ABCDEFGHIJ"[int(compact[4])] + compact[5:]
+    if re.fullmatch(r"[A-Z]{3}[0-9][A-Z][0-9]{2}", compact):
+        return compact
+    return plate
 
 
 def normalize_contract(value: Any) -> str | None:

@@ -749,7 +749,7 @@
             </svg>
         </button>
 
-        <form id="filterForm" method="GET" action="/produtividade" class="filter-section card" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 0;">
+        <form id="filterForm" method="GET" action="/produtividade/" class="filter-section card" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 0;">
             <div style="font-size: 0.65rem; color: var(--text-muted); font-weight: 700; margin-right: 1rem; align-self: center;">FILTROS:</div>
             <div class="filter-group">
                 <label>Ano Base</label>
@@ -795,7 +795,7 @@
                 </select>
             </div>
             <div class="filter-group" style="display: flex; gap: 0.5rem; align-items: flex-end;">
-                <a href="/produtividade" class="btn-clear" title="Limpar todos os filtros" style="height: 42px; display: flex; align-items: center; justify-content: center; width: 42px; border: 1px solid var(--border-color); border-radius: 8px;">✕</a>
+                <a href="/produtividade/" class="btn-clear" title="Limpar todos os filtros" style="height: 42px; display: flex; align-items: center; justify-content: center; width: 42px; border: 1px solid var(--border-color); border-radius: 8px;">✕</a>
             </div>
         </form>
 
@@ -1108,8 +1108,8 @@
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
                         <div class="form-group">
-                            <label>Mês da competência</label>
-                            <select id="importMonthSelect">
+                            <label>Mês identificado no arquivo</label>
+                            <select id="importMonthSelect" disabled>
                                 <option value="">Selecione</option>
                                 <option value="1">Janeiro</option>
                                 <option value="2">Fevereiro</option>
@@ -1126,8 +1126,8 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Ano da competência</label>
-                            <input id="importYearInput" type="number" min="2020" max="2100" placeholder="2026" />
+                            <label>Ano identificado no arquivo</label>
+                            <input id="importYearInput" type="number" min="2020" max="2100" placeholder="Identificado ao ler o arquivo" readonly />
                         </div>
                     </div>
 
@@ -1150,7 +1150,12 @@
         </div>
     </div>
 
-    <script src="/static/productivity_import.js"></script>
+    <link rel="stylesheet" href="/static/css/team_catalog.css?v={{ app_version }}">
+    <script src="/static/team-catalog-data.js?v={{ app_version }}"></script>
+    <script src="/static/team-field-controls.js?v={{ app_version }}"></script>
+    <script src="/static/city-autocomplete.js?v={{ app_version }}"></script>
+    <script src="/static/team-orange-review.js?v={{ app_version }}"></script>
+    <script src="/static/productivity_import.js?v={{ app_version }}"></script>
     <script>
         // Revelar conteúdo e esconder skeleton após o carregamento (SSR)
         document.addEventListener('DOMContentLoaded', () => {

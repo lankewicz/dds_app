@@ -1,0 +1,5306 @@
+{
+	"info": {
+		"_postman_id": "89998025-9b73-4a95-b72d-d15af2bfd23e",
+		"name": "RHiD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28865533"
+	},
+	"item": [
+		{
+			"name": "Gerenciamento de Sessão",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Save accessToken\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    ",
+									"    pm.expect(jsonData).to.have.property(\"accessToken\");",
+									"    pm.expect(jsonData.accessToken).to.not.eql();",
+									"    pm.expect(jsonData.accessToken).to.not.eql(null);",
+									"    ",
+									"    pm.environment.set(\"accessToken\", jsonData.accessToken);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"{{email}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/login.svc/",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"login.svc",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Cadastros",
+			"item": [
+				{
+					"name": "Funcionários",
+					"item": [
+						{
+							"name": "Cadastrar Funcionário",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n   \"excluded\":false,\r\n   \"address\":null,\r\n   \"admin\":false,\r\n   \"admissionDate\":\"/Date(946692000000-0300)/\",\r\n   \"admissionDateStr\":null,\r\n   \"applyAllGeofences\":true,\r\n   \"approvalFlow\":null,\r\n   \"approvalFlowName\":null,\r\n   \"area\":0,\r\n   \"barcode\":\"\",\r\n   \"cardCode\":0,\r\n   \"cardExibitType\":null,\r\n   \"cardTech\":null,\r\n   \"city\":\"São Paulo\",\r\n   \"codigo\":0,\r\n   \"companyName\":\"\",\r\n   \"companyTradingName\":\"\",\r\n   \"costCenterName\":null,\r\n   \"cpf\":null,\r\n   \"ctps\":null,\r\n   \"dateOfBirth\":null,\r\n   \"dateOfBirthStr\":null,\r\n   \"dateShiftsStartStr\": \"20210501\",\r\n   \"departmentName\":\"Engenharia\",\r\n   \"dismissalDate\":null,\r\n   \"dismissalDateStr\":null,\r\n   \"district\":null,\r\n   \"email\":null,\r\n   \"extension\":null,\r\n   \"fatherName\":null,\r\n   \"foto\":null,\r\n   \"fotoPontoObrigatoria\":null,\r\n   \"fotoPontoObrigatoriaWeb\":true,\r\n   \"gender\":null,\r\n   \"genericShiftStartDateSelector\":false,\r\n   \"idApprovalFlow\":null,\r\n   \"idCompany\":7,\r\n   \"idCostCenter\":1,\r\n   \"idCustomer\":null,\r\n   \"idDepartment\":1,\r\n   \"idPersonBoss\":null,\r\n   \"idPersonRole\":null,\r\n   \"idReasonDismissal\":null,\r\n   \"idShiftAtual\":0,\r\n   \"idShifts\":null,\r\n   \"inicioBancoHoras\":null,\r\n   \"inicioBancoHorasStr\":null,\r\n   \"lastChange\":\"/Date(1617222119000-0300)/\",\r\n   \"listsDB\":null,\r\n   \"maritalStatus\":null,\r\n   \"menuHistorico\":true,\r\n   \"menuInformacoesGerais\":false,\r\n   \"menuPontoDiario\":false,\r\n   \"menuQuiosque\":true,\r\n   \"menuSolicitacoes\":true,\r\n   \"modoQuiosque\":null,\r\n   \"motherName\":null,\r\n   \"name\":\"DaniBoy 3\",\r\n   \"nationality\":null,\r\n   \"newIdShift\": 7,\r\n   \"newPassword\":\"******\",\r\n   \"numFolha\":\"\",\r\n   \"operators\":null,\r\n   \"password\":0,\r\n   \"permitirAlteracaoWeb\":false,\r\n   \"permitirMarcacaoMobile\":null,\r\n   \"permitirMarcacaoWeb\":false,\r\n   \"personGeofences\":null,\r\n   \"personShifts\":null,\r\n   \"phone\":null,\r\n   \"pin\":0,\r\n   \"pis\":01234567890,\r\n   \"placeOfBirth\":null,\r\n   \"qrCodeInfo\":null,\r\n   \"registration\":\"\",\r\n   \"rfid\":0,\r\n   \"rfidString\":null,\r\n   \"rfidStringCsv\":null,\r\n   \"rg\":null,\r\n   \"roleName\":\"\",\r\n   \"saldoBancoHoras\":0,\r\n   \"selectedGeofencesId\":null,\r\n   \"senhaAcessoWeb\":null,\r\n   \"shiftAtualName\":null,\r\n   \"shifts\":null,\r\n   \"state\":null,\r\n   \"status\":1,\r\n   \"statusStr\":\"Ativo\",\r\n   \"templateArray\":null,\r\n   \"templates\":null,\r\n   \"useGeofencing\":false,\r\n   \"viaCracha\":1,\r\n   \"zip\":null\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/person.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"person.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cadastrar Múltiplos Funcionários (CSV)",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"idDevice\": null,\r\n    \"text\": \"pis;nome;administrador;matricula;rfid;codigo;senha;barras;digitais\\r\\n0;PMN Aplicativos;0;0;0;0;;;\\r\\n22900423668;DaniBoyz;0;0;0;0;;;\\r\\n\",\r\n    \"validaNumeroSerie\": false\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/device.svc/importUsers",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"device.svc",
+										"importUsers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Funcionário",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n   \"excluded\":false,\r\n   \"id\": 8,\r\n   \"address\":null,\r\n   \"admin\":false,\r\n   \"admissionDate\":\"/Date(946692000000-0300)/\",\r\n   \"admissionDateStr\":null,\r\n   \"applyAllGeofences\":true,\r\n   \"approvalFlow\":null,\r\n   \"approvalFlowName\":null,\r\n   \"area\":0,\r\n   \"barcode\":\"\",\r\n   \"cardCode\":0,\r\n   \"cardExibitType\":null,\r\n   \"cardTech\":null,\r\n   \"city\":\"São Paulo\",\r\n   \"codigo\":0,\r\n   \"companyName\":\"CONTROLID IND E COM DE HAR E SER DE TEC LTDA\",\r\n   \"companyTradingName\":\"CONTROL ID\",\r\n   \"costCenterName\":null,\r\n   \"cpf\":null,\r\n   \"ctps\":null,\r\n   \"dateOfBirth\":null,\r\n   \"dateOfBirthStr\":null,\r\n   \"dateShiftsStartStr\":null,\r\n   \"departmentName\":\"Departamento Padrão\",\r\n   \"dismissalDate\":null,\r\n   \"dismissalDateStr\":null,\r\n   \"district\":null,\r\n   \"email\":null,\r\n   \"extension\":null,\r\n   \"fatherName\":null,\r\n   \"foto\":null,\r\n   \"fotoPontoObrigatoria\":null,\r\n   \"fotoPontoObrigatoriaWeb\":true,\r\n   \"gender\":null,\r\n   \"genericShiftStartDateSelector\":false,\r\n   \"idApprovalFlow\":null,\r\n   \"idCompany\":2,\r\n   \"idCostCenter\":1,\r\n   \"idCustomer\":null,\r\n   \"idDepartment\":1,\r\n   \"idPersonBoss\":null,\r\n   \"idPersonRole\":null,\r\n   \"idReasonDismissal\":null,\r\n   \"idShiftAtual\":0,\r\n   \"idShifts\":null,\r\n   \"inicioBancoHoras\":null,\r\n   \"inicioBancoHorasStr\":null,\r\n   \"lastChange\":\"/Date(1617222119000-0300)/\",\r\n   \"listsDB\":null,\r\n   \"maritalStatus\":null,\r\n   \"menuHistorico\":true,\r\n   \"menuInformacoesGerais\":false,\r\n   \"menuPontoDiario\":false,\r\n   \"menuQuiosque\":true,\r\n   \"menuSolicitacoes\":true,\r\n   \"modoQuiosque\":null,\r\n   \"motherName\":null,\r\n   \"name\":\"DaniBoyz\",\r\n   \"nationality\":null,\r\n   \"newIdShift\":null,\r\n   \"newPassword\":\"******\",\r\n   \"numFolha\":\"\",\r\n   \"operators\":null,\r\n   \"password\":0,\r\n   \"permitirAlteracaoWeb\":false,\r\n   \"permitirMarcacaoMobile\":null,\r\n   \"permitirMarcacaoWeb\":false,\r\n   \"personGeofences\":null,\r\n   \"personShifts\":null,\r\n   \"phone\":null,\r\n   \"pin\":0,\r\n   \"pis\":22900423668,\r\n   \"placeOfBirth\":null,\r\n   \"qrCodeInfo\":null,\r\n   \"registration\":\"\",\r\n   \"rfid\":0,\r\n   \"rfidString\":null,\r\n   \"rfidStringCsv\":null,\r\n   \"rg\":null,\r\n   \"roleName\":\"\",\r\n   \"saldoBancoHoras\":0,\r\n   \"selectedGeofencesId\":null,\r\n   \"senhaAcessoWeb\":null,\r\n   \"shiftAtualName\":null,\r\n   \"shifts\":null,\r\n   \"state\":null,\r\n   \"status\":1,\r\n   \"statusStr\":\"Ativo\",\r\n   \"templateArray\":null,\r\n   \"templates\":null,\r\n   \"useGeofencing\":false,\r\n   \"viaCracha\":1,\r\n   \"zip\":null\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/person.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"person.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Funcionários",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/person.svc/a_status/ativo?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=id&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"person.svc",
+										"a_status",
+										"ativo"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Funcionário",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/person.svc/a/9",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"person.svc",
+										"a",
+										"9"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": "",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Empresas",
+					"item": [
+						{
+							"name": "Cadastrar Empresa",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n   \"address\": \"A\",\r\n    \"city\": \"São Paulo\",\r\n    \"district\": \"Jardins\",\r\n    \"ie\": \"0\",\r\n    \"name\": \"DaniBoyz\",\r\n    \"numFolha\": \"0\",\r\n    \"sponsorCpf\": \"34865796840\",\r\n    \"sponsorEmail\": \"teste@teste\",\r\n    \"sponsorName\": \"a\",\r\n    \"sponsorRole\": \"a\",\r\n    \"state\": \"SP\",\r\n    \"tradingName\": \"Dani\",\r\n    \"zip\": \"02968650\",\r\n    \"timeZone\": \"1\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/company.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"company.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Empresa",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 5,\r\n   \"address\": \"A\",\r\n    \"city\": \"São Paulo\",\r\n    \"district\": \"Jardins\",\r\n    \"ie\": \"0\",\r\n    \"name\": \"DaniBoy\",\r\n    \"numFolha\": \"0\",\r\n    \"sponsorCpf\": \"34895762840\",\r\n    \"sponsorEmail\": \"teste@teste\",\r\n    \"sponsorName\": \"a\",\r\n    \"sponsorRole\": \"a\",\r\n    \"state\": \"SP\",\r\n    \"tradingName\": \"PMN\",\r\n    \"zip\": \"02968650\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/company.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"company.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Empresas",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/company.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=tradingName&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=true&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=cnpj&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=true&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bdata%5D=numPersons&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Borderable%5D=false&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B5%5D%5Bdata%5D=&columns%5B5%5D%5Bname%5D=&columns%5B5%5D%5Bsearchable%5D=true&columns%5B5%5D%5Borderable%5D=false&columns%5B5%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B5%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B6%5D%5Bdata%5D=&columns%5B6%5D%5Bname%5D=&columns%5B6%5D%5Bsearchable%5D=true&columns%5B6%5D%5Borderable%5D=false&columns%5B6%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B6%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"company.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": "tradingName"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": "cnpj"
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bdata%5D",
+											"value": "numPersons"
+										},
+										{
+											"key": "columns%5B4%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B4%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B5%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B5%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B6%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B6%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B6%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B6%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B6%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B6%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Empresa",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/company.svc/a/6",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"company.svc",
+										"a",
+										"6"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Departamentos",
+					"item": [
+						{
+							"name": "Cadastrar Departamento",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"PMN Aplicativos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/department.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"department.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Departamento",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 6,\r\n    \"name\": \"Cobrança\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/department.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"department.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Departamentos",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/department.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=numPersons&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=false&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=false&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bdata%5D=&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Borderable%5D=false&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"department.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": "numPersons"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B4%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Departamento",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/department.svc/a/6",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"department.svc",
+										"a",
+										"6"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Cargos",
+					"item": [
+						{
+							"name": "Centros de Custo",
+							"item": [
+								{
+									"name": "Cadastrar Centro de Custo",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"name\": \"Centro de Custo II\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{host}}/customerdb/costcenter.svc/a",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"customerdb",
+												"costcenter.svc",
+												"a"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Atualizar Centro de Custo",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"id\": 2,\r\n    \"name\": \"Centro de Custo 2\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{host}}/customerdb/costcenter.svc/a",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"customerdb",
+												"costcenter.svc",
+												"a"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Listar Centros de Custo",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/customerdb/costcenter.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=numPersons&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=false&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=false&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bdata%5D=&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Borderable%5D=false&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"customerdb",
+												"costcenter.svc",
+												"a"
+											],
+											"query": [
+												{
+													"key": "draw",
+													"value": "1"
+												},
+												{
+													"key": "columns%5B0%5D%5Bdata%5D",
+													"value": "id"
+												},
+												{
+													"key": "columns%5B0%5D%5Bname%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B0%5D%5Bsearchable%5D",
+													"value": "true"
+												},
+												{
+													"key": "columns%5B0%5D%5Borderable%5D",
+													"value": "true"
+												},
+												{
+													"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+													"value": "false"
+												},
+												{
+													"key": "columns%5B1%5D%5Bdata%5D",
+													"value": "name"
+												},
+												{
+													"key": "columns%5B1%5D%5Bname%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B1%5D%5Bsearchable%5D",
+													"value": "true"
+												},
+												{
+													"key": "columns%5B1%5D%5Borderable%5D",
+													"value": "true"
+												},
+												{
+													"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+													"value": "false"
+												},
+												{
+													"key": "columns%5B2%5D%5Bdata%5D",
+													"value": "numPersons"
+												},
+												{
+													"key": "columns%5B2%5D%5Bname%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B2%5D%5Bsearchable%5D",
+													"value": "true"
+												},
+												{
+													"key": "columns%5B2%5D%5Borderable%5D",
+													"value": "false"
+												},
+												{
+													"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+													"value": "false"
+												},
+												{
+													"key": "columns%5B3%5D%5Bdata%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B3%5D%5Bname%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B3%5D%5Bsearchable%5D",
+													"value": "true"
+												},
+												{
+													"key": "columns%5B3%5D%5Borderable%5D",
+													"value": "false"
+												},
+												{
+													"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+													"value": "false"
+												},
+												{
+													"key": "columns%5B4%5D%5Bdata%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B4%5D%5Bname%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B4%5D%5Bsearchable%5D",
+													"value": "true"
+												},
+												{
+													"key": "columns%5B4%5D%5Borderable%5D",
+													"value": "false"
+												},
+												{
+													"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+													"value": ""
+												},
+												{
+													"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+													"value": "false"
+												},
+												{
+													"key": "order%5B0%5D%5Bcolumn%5D",
+													"value": "1"
+												},
+												{
+													"key": "order%5B0%5D%5Bdir%5D",
+													"value": "asc"
+												},
+												{
+													"key": "start",
+													"value": "0"
+												},
+												{
+													"key": "length",
+													"value": "10"
+												},
+												{
+													"key": "search%5Bvalue%5D",
+													"value": ""
+												},
+												{
+													"key": "search%5Bregex%5D",
+													"value": "false"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Deletar Centro de Custo",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "DELETE",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/customerdb/costcenter.svc/a/2",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"customerdb",
+												"costcenter.svc",
+												"a",
+												"2"
+											]
+										}
+									},
+									"response": []
+								}
+							],
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											""
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											""
+										]
+									}
+								}
+							]
+						},
+						{
+							"name": "Cadastrar Cargo",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Analista de Sistemas\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/personrole.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"personrole.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Cargo",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 6,\r\n    \"name\": \"Analista de Integração II\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/personrole.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"personrole.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Cargos",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/personrole.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=numPersons&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=false&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=false&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bdata%5D=&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Borderable%5D=false&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"personrole.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": "numPersons"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B4%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Cargo",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/personrole.svc/a/6",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"personrole.svc",
+										"a",
+										"6"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Motivos de Demissão",
+					"item": [
+						{
+							"name": "Cadastrar Motivo de Demissão",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Corte de Gastos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/reasondismissal.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"reasondismissal.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Motivo de Demissão",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 5,\r\n    \"name\": \"Corte de Gastos 2\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/reasondismissal.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"reasondismissal.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Motivos de Demissão",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/reasondismissal.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=false&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=false&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"reasondismissal.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Motivo de Demissão",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/reasondismissal.svc/a/5",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"reasondismissal.svc",
+										"a",
+										"5"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Feriados",
+					"item": [
+						{
+							"name": "Cadastrar Feriado",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"date\": \"2021-01-20T03:00:00.000Z\",\r\n    \"dateStr2\": \"20210120\",\r\n    \"everyYear\": true,\r\n    \"name\": \"Daniel's Day\",\r\n    \"selectedCompanyId\": [],\r\n    \"selectedDepartmentId\": [],\r\n    \"selectedShiftId\": [],\r\n    \"sendAll\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/holiday.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"holiday.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Feriado",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 12,\r\n    \"date\": \"2021-01-20T03:00:00.000Z\",\r\n    \"dateStr2\": \"20210120\",\r\n    \"everyYear\": true,\r\n    \"name\": \"Daniel's Day II\",\r\n    \"selectedCompanyId\": [],\r\n    \"selectedDepartmentId\": [],\r\n    \"selectedShiftId\": [],\r\n    \"sendAll\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/holiday.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"holiday.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Feriados",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/holiday.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=dateStr&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=false&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=false&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bdata%5D=&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Borderable%5D=false&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"holiday.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": "dateStr"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B4%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Feriado",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/holiday.svc/a/12",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"holiday.svc",
+										"a",
+										"12"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Tipos de Inconsistência",
+					"item": [
+						{
+							"name": "Cadastrar Tipo de Inconsistência",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"color\": \"danger\",\r\n    \"excluded\": false,\r\n    \"headerText\": null,\r\n    \"icon\": \"fa fa-times\",\r\n    \"idLayoutProperty\": 34,\r\n    \"minValue\": 1,\r\n    \"name\": \"Falta II\",\r\n    \"percent\": 0,\r\n    \"priority\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/alerttype.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"alerttype.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Tipo de Inconsistência",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 6,\r\n    \"color\": \"danger\",\r\n    \"excluded\": false,\r\n    \"headerText\": null,\r\n    \"icon\": \"fa fa-times\",\r\n    \"idLayoutProperty\": 34,\r\n    \"minValue\": 1,\r\n    \"name\": \"Falta III\",\r\n    \"percent\": 0,\r\n    \"priority\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/alerttype.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"alerttype.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Tipos de Inconsistência",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/alerttype.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=icon&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=false&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=headerText&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=false&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bdata%5D=minValue&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Borderable%5D=false&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B5%5D%5Bdata%5D=priority&columns%5B5%5D%5Bname%5D=&columns%5B5%5D%5Bsearchable%5D=true&columns%5B5%5D%5Borderable%5D=true&columns%5B5%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B5%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B6%5D%5Bdata%5D=&columns%5B6%5D%5Bname%5D=&columns%5B6%5D%5Bsearchable%5D=true&columns%5B6%5D%5Borderable%5D=false&columns%5B6%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B6%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B7%5D%5Bdata%5D=&columns%5B7%5D%5Bname%5D=&columns%5B7%5D%5Bsearchable%5D=true&columns%5B7%5D%5Borderable%5D=false&columns%5B7%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B7%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"alerttype.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": "icon"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": "headerText"
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bdata%5D",
+											"value": "minValue"
+										},
+										{
+											"key": "columns%5B4%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B4%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B5%5D%5Bdata%5D",
+											"value": "priority"
+										},
+										{
+											"key": "columns%5B5%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B5%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B6%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B6%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B6%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B6%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B6%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B6%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B7%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B7%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B7%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B7%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B7%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B7%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Tipo de Inconsistência",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/alerttype.svc/a/6",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"alerttype.svc",
+										"a",
+										"6"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Tipos de Justificativa",
+					"item": [
+						{
+							"name": "Cadastrar Tipo de Justificativa",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"abonarDiaFalta\": true,\r\n    \"abreviation\": \"Ferias\",\r\n    \"blocked\": false,\r\n    \"codigoEvento\": 0,\r\n    \"colunaHorasAbonadas\": 1,\r\n    \"descontaDsr\": false,\r\n    \"excluded\": false,\r\n    \"forcarBancoHorasDescontoFolha\": 1,\r\n    \"informarCid\": false,\r\n    \"mostrarMotivo\": false,\r\n    \"name\": \"Férias 2\",\r\n    \"numLancamentos\": 0,\r\n    \"type\": 1,\r\n    \"typeOriginal\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/justificationtype.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"justificationtype.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Tipo de Justificativa",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 12,\r\n    \"abonarDiaFalta\": true,\r\n    \"abreviation\": \"Ferias\",\r\n    \"blocked\": false,\r\n    \"codigoEvento\": 0,\r\n    \"colunaHorasAbonadas\": 1,\r\n    \"descontaDsr\": false,\r\n    \"excluded\": false,\r\n    \"forcarBancoHorasDescontoFolha\": 1,\r\n    \"informarCid\": false,\r\n    \"mostrarMotivo\": false,\r\n    \"name\": \"Férias 5\",\r\n    \"numLancamentos\": 0,\r\n    \"type\": 1,\r\n    \"typeOriginal\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/justificationtype.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"justificationtype.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Tipos de Justificativa",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/justificationtype.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=false&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=false&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=&columns%5B3%5D%5Bdata%5D=",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"justificationtype.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Tipo de Justificativa",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/justificationtype.svc/a/12",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"justificationtype.svc",
+										"a",
+										"12"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Locais de Trabalho",
+					"item": [
+						{
+							"name": "Cadastrar Local de Trabalho",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"latitude\": -23.5180467,\r\n    \"longitude\": -46.410486899999995,\r\n    \"name\": \"Jardim Robru - Zona Leste\",\r\n    \"radius\": 200\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/geofence.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"geofence.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Local de Trabalho",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 1,\r\n    \"latitude\": -23.5180467,\r\n    \"longitude\": -46.410486899999995,\r\n    \"name\": \"Jardim Robru\",\r\n    \"radius\": 200\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/geofence.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"geofence.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Locais de Trabalho",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/geofence.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=latitude&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=true&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=longitude&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=true&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bdata%5D=radius&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Borderable%5D=true&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B5%5D%5Bdata%5D=&columns%5B5%5D%5Bname%5D=&columns%5B5%5D%5Bsearchable%5D=true&columns%5B5%5D%5Borderable%5D=false&columns%5B5%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B5%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B6%5D%5Bdata%5D=&columns%5B6%5D%5Bname%5D=&columns%5B6%5D%5Bsearchable%5D=true&columns%5B6%5D%5Borderable%5D=false&columns%5B6%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B6%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"geofence.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": "latitude"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": "longitude"
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bdata%5D",
+											"value": "radius"
+										},
+										{
+											"key": "columns%5B4%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B4%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B5%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B5%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B6%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B6%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B6%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B6%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B6%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B6%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Local de Trabalho",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/geofence.svc/a/2",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"geofence.svc",
+										"a",
+										"2"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Fluxos de Aprovação",
+					"item": [
+						{
+							"name": "Cadastrar Fluxo de Aprovação",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n   \"excluded\":false,\r\n   \"approvalFlowSteps\":[\r\n      {\r\n         \"step\":1,\r\n         \"idOperator\":1\r\n      }\r\n   ],\r\n   \"idsCompany\":[\r\n      \r\n   ],\r\n   \"idsDepartment\":[\r\n      \r\n   ],\r\n   \"idsOperator\":[\r\n      \r\n   ],\r\n   \"idsPerson\":[\r\n      \r\n   ],\r\n   \"includesAfdChange\":false,\r\n   \"includesAfdOffline\":false,\r\n   \"includesFacialRecognition\":false,\r\n   \"includesGeofence\":false,\r\n   \"includesJustification\":false,\r\n   \"includesSuspectAfdOffline\":0,\r\n   \"mode\":2,\r\n   \"name\":\"Fluxo Padrão\",\r\n   \"steps\":1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/approvalflow.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"approvalflow.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Fluxo de Aprovação",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 2,\r\n   \"excluded\":false,\r\n   \"approvalFlowSteps\":[\r\n      {\r\n         \"step\":1,\r\n         \"idOperator\":1\r\n      }\r\n   ],\r\n   \"idsCompany\":[\r\n      \r\n   ],\r\n   \"idsDepartment\":[\r\n      \r\n   ],\r\n   \"idsOperator\":[\r\n      \r\n   ],\r\n   \"idsPerson\":[\r\n      \r\n   ],\r\n   \"includesAfdChange\":false,\r\n   \"includesAfdOffline\":false,\r\n   \"includesFacialRecognition\":false,\r\n   \"includesGeofence\":false,\r\n   \"includesJustification\":false,\r\n   \"includesSuspectAfdOffline\":0,\r\n   \"mode\":2,\r\n   \"name\":\"Fluxo Padrão 2\",\r\n   \"steps\":1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/approvalflow.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"approvalflow.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Fluxos de Aprovação",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/approvalflow.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=true&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=steps&columns%5B3%5D%5Bdata%5D=&columns%5B3%5D%5Borderable%5D=false&columns%5B4%5D%5Bdata%5D=&columns%5B4%5D%5Borderable%5D=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"approvalflow.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": "steps"
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Borderable%5D",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Fluxo de Aprovação",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/approvalflow.svc/a/2",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"approvalflow.svc",
+										"a",
+										"2"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Horários",
+					"item": [
+						{
+							"name": "Listar Horários",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/shift.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=CycleTypeDescription&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=false&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=strHorarioContratualSimples&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=false&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bdata%5D=&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Borderable%5D=false&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B5%5D%5Bdata%5D=&columns%5B5%5D%5Bname%5D=&columns%5B5%5D%5Bsearchable%5D=true&columns%5B5%5D%5Borderable%5D=false&columns%5B5%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B5%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"shift.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns%5B0%5D%5Bdata%5D",
+											"value": "id"
+										},
+										{
+											"key": "columns%5B0%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B1%5D%5Bdata%5D",
+											"value": "name"
+										},
+										{
+											"key": "columns%5B1%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Borderable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bdata%5D",
+											"value": "CycleTypeDescription"
+										},
+										{
+											"key": "columns%5B2%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B2%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bdata%5D",
+											"value": "strHorarioContratualSimples"
+										},
+										{
+											"key": "columns%5B3%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B3%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B4%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B5%5D%5Bdata%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bname%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearchable%5D",
+											"value": "true"
+										},
+										{
+											"key": "columns%5B5%5D%5Borderable%5D",
+											"value": "false"
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearch%5D%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "columns%5B5%5D%5Bsearch%5D%5Bregex%5D",
+											"value": "false"
+										},
+										{
+											"key": "order%5B0%5D%5Bcolumn%5D",
+											"value": "1"
+										},
+										{
+											"key": "order%5B0%5D%5Bdir%5D",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "10"
+										},
+										{
+											"key": "search%5Bvalue%5D",
+											"value": ""
+										},
+										{
+											"key": "search%5Bregex%5D",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Horário",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/shift.svc/a/9",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"shift.svc",
+										"a",
+										"9"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": "",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Operadores",
+					"item": [
+						{
+							"name": "Cadastrar Perfil de Operador",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"idRole\": 1,\r\n  \"name\": \"testeteste\",\r\n  \"email\": \"a@gmail.com\",\r\n  \"newPassword\": \"123456789\",\r\n  \"idApprovalFlow\": 32,\r\n  \"restrictCompany\": false,\r\n  \"restrictDepartment\": true,\r\n  \"passwordConfirmation\": \"12345678\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/operator.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"operator.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Atualizar Perfil de Operador",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id\": 114,\r\n  \"idRole\": 1,\r\n  \"name\": \"testeteste\",\r\n  \"email\": \"teste123@gmail.com\",\r\n  \"newPassword\": \"123\",\r\n  \"idApprovalFlow\": 32,\r\n  \"restrictCompany\": false,\r\n  \"restrictDepartment\": true,\r\n  \"passwordConfirmation\": \"123\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/customerdb/operator.svc/a",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"operator.svc",
+										"a"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deletar Perfil de Operador",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/operator.svc/a/114",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"operator.svc",
+										"a",
+										"114"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Perfil de Acesso",
+					"item": [
+						{
+							"name": "Listar Perfis de Acesso",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/customerdb/operatorrole.svc/a?draw=1&columns[0][data]=id&columns[0][name]=&columns[0][searchable]=true&columns[0][orderable]=true&columns[0][search][value]=&columns[0][search][regex]=false&columns[1][data]=name&columns[1][name]=&columns[1][searchable]=true&columns[1][orderable]=true&columns[1][search][value]=&columns[1][search][regex]=false&columns[2][data]=numOperators&columns[2][name]=&columns[2][searchable]=true&columns[2][orderable]=false&columns[2][search][value]=&columns[2][search][regex]=false&columns[3][data]=&columns[3][name]=&columns[3][searchable]=true&columns[3][orderable]=false&columns[3][search][value]=&columns[3][search][regex]=false&columns[4][data]=&columns[4][name]=&columns[4][searchable]=true&columns[4][orderable]=false&columns[4][search][value]=&columns[4][search][regex]=false&order[0][column]=1&order[0][dir]=asc&start=0&length=100&search[value]=&search[regex]=false",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"customerdb",
+										"operatorrole.svc",
+										"a"
+									],
+									"query": [
+										{
+											"key": "draw",
+											"value": "1"
+										},
+										{
+											"key": "columns[0][data]",
+											"value": "id"
+										},
+										{
+											"key": "columns[0][name]",
+											"value": ""
+										},
+										{
+											"key": "columns[0][searchable]",
+											"value": "true"
+										},
+										{
+											"key": "columns[0][orderable]",
+											"value": "true"
+										},
+										{
+											"key": "columns[0][search][value]",
+											"value": ""
+										},
+										{
+											"key": "columns[0][search][regex]",
+											"value": "false"
+										},
+										{
+											"key": "columns[1][data]",
+											"value": "name"
+										},
+										{
+											"key": "columns[1][name]",
+											"value": ""
+										},
+										{
+											"key": "columns[1][searchable]",
+											"value": "true"
+										},
+										{
+											"key": "columns[1][orderable]",
+											"value": "true"
+										},
+										{
+											"key": "columns[1][search][value]",
+											"value": ""
+										},
+										{
+											"key": "columns[1][search][regex]",
+											"value": "false"
+										},
+										{
+											"key": "columns[2][data]",
+											"value": "numOperators"
+										},
+										{
+											"key": "columns[2][name]",
+											"value": ""
+										},
+										{
+											"key": "columns[2][searchable]",
+											"value": "true"
+										},
+										{
+											"key": "columns[2][orderable]",
+											"value": "false"
+										},
+										{
+											"key": "columns[2][search][value]",
+											"value": ""
+										},
+										{
+											"key": "columns[2][search][regex]",
+											"value": "false"
+										},
+										{
+											"key": "columns[3][data]",
+											"value": ""
+										},
+										{
+											"key": "columns[3][name]",
+											"value": ""
+										},
+										{
+											"key": "columns[3][searchable]",
+											"value": "true"
+										},
+										{
+											"key": "columns[3][orderable]",
+											"value": "false"
+										},
+										{
+											"key": "columns[3][search][value]",
+											"value": ""
+										},
+										{
+											"key": "columns[3][search][regex]",
+											"value": "false"
+										},
+										{
+											"key": "columns[4][data]",
+											"value": ""
+										},
+										{
+											"key": "columns[4][name]",
+											"value": ""
+										},
+										{
+											"key": "columns[4][searchable]",
+											"value": "true"
+										},
+										{
+											"key": "columns[4][orderable]",
+											"value": "false"
+										},
+										{
+											"key": "columns[4][search][value]",
+											"value": ""
+										},
+										{
+											"key": "columns[4][search][regex]",
+											"value": "false"
+										},
+										{
+											"key": "order[0][column]",
+											"value": "1"
+										},
+										{
+											"key": "order[0][dir]",
+											"value": "asc"
+										},
+										{
+											"key": "start",
+											"value": "0"
+										},
+										{
+											"key": "length",
+											"value": "100"
+										},
+										{
+											"key": "search[value]",
+											"value": ""
+										},
+										{
+											"key": "search[regex]",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Equipamentos",
+			"item": [
+				{
+					"name": "Cadastrar Equipamento",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"DataUltimaConexao\":\"/Date(-62135589600000-0300)/\",\r\n   \"DataUltimaSincronizacao\":\"/Date(-62135589600000-0300)/\",\r\n   \"UsuariosPendentesEnvio\":0,\r\n   \"companyName\":null,\r\n   \"excluded\":false,\r\n   \"firstSync\":false,\r\n   \"firstSyncPIS\":0,\r\n   \"host\":\"192.168.0.127\",\r\n   \"idEquipamentoIDCloud\":0,\r\n   \"isSsl\":false,\r\n   \"lastDateDownload\":null,\r\n   \"lastDateDownloadStr\":\"20210414\",\r\n   \"lastNSR\":83,\r\n   \"linkedCompanyId\":1,\r\n   \"logo\":null,\r\n   \"model\":1,\r\n   \"name\":\"REP iDClass II\",\r\n   \"password\":\"admin\",\r\n   \"port\":443,\r\n   \"qtdeDigitais\":0,\r\n   \"qtdePessoas\":0,\r\n   \"selectedCompanyId\":[\r\n      \r\n   ],\r\n   \"selectedDepartmentId\":[\r\n      \r\n   ],\r\n   \"selectedPersonId\":[\r\n      \r\n   ],\r\n   \"sendAll\":true,\r\n   \"serial\":\"00014003750102443\",\r\n   \"status\":null,\r\n   \"statusPapel\":null,\r\n   \"timeZone\":1,\r\n   \"timeZoneStr\":null,\r\n   \"user\":\"admin\",\r\n   \"version\":\"0418\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/customerdb/device.svc/a",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"device.svc",
+								"a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Equipamento",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 2,\r\n   \"DataUltimaConexao\":\"/Date(-62135589600000-0300)/\",\r\n   \"DataUltimaSincronizacao\":\"/Date(-62135589600000-0300)/\",\r\n   \"UsuariosPendentesEnvio\":0,\r\n   \"companyName\":null,\r\n   \"excluded\":false,\r\n   \"firstSync\":false,\r\n   \"firstSyncPIS\":0,\r\n   \"host\":\"192.168.0.127\",\r\n   \"idEquipamentoIDCloud\":0,\r\n   \"isSsl\":false,\r\n   \"lastDateDownload\":null,\r\n   \"lastDateDownloadStr\":\"20210414\",\r\n   \"lastNSR\":83,\r\n   \"linkedCompanyId\":1,\r\n   \"logo\":null,\r\n   \"model\":1,\r\n   \"name\":\"REP iDClass 3\",\r\n   \"password\":\"admin\",\r\n   \"port\":443,\r\n   \"qtdeDigitais\":0,\r\n   \"qtdePessoas\":0,\r\n   \"selectedCompanyId\":[\r\n      \r\n   ],\r\n   \"selectedDepartmentId\":[\r\n      \r\n   ],\r\n   \"selectedPersonId\":[\r\n      \r\n   ],\r\n   \"sendAll\":true,\r\n   \"serial\":\"00014003750102443\",\r\n   \"status\":null,\r\n   \"statusPapel\":null,\r\n   \"timeZone\":1,\r\n   \"timeZoneStr\":null,\r\n   \"user\":\"admin\",\r\n   \"version\":\"0418\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/customerdb/device.svc/a",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"device.svc",
+								"a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Equipamentos",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/customerdb/device.svc/a?draw=1&columns%5B0%5D%5Bdata%5D=id&columns%5B0%5D%5Bname%5D=&columns%5B0%5D%5Bsearchable%5D=true&columns%5B0%5D%5Borderable%5D=true&columns%5B0%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B0%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B1%5D%5Bdata%5D=name&columns%5B1%5D%5Bname%5D=&columns%5B1%5D%5Bsearchable%5D=true&columns%5B1%5D%5Borderable%5D=true&columns%5B1%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B1%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B2%5D%5Bdata%5D=host&columns%5B2%5D%5Bname%5D=&columns%5B2%5D%5Bsearchable%5D=true&columns%5B2%5D%5Borderable%5D=true&columns%5B2%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B2%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B3%5D%5Bdata%5D=&columns%5B3%5D%5Bname%5D=&columns%5B3%5D%5Bsearchable%5D=true&columns%5B3%5D%5Borderable%5D=false&columns%5B3%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B3%5D%5Bsearch%5D%5Bregex%5D=false&columns%5B4%5D%5Bdata%5D=&columns%5B4%5D%5Bname%5D=&columns%5B4%5D%5Bsearchable%5D=true&columns%5B4%5D%5Borderable%5D=false&columns%5B4%5D%5Bsearch%5D%5Bvalue%5D=&columns%5B4%5D%5Bsearch%5D%5Bregex%5D=false&order%5B0%5D%5Bcolumn%5D=1&order%5B0%5D%5Bdir%5D=asc&start=0&length=10&search%5Bvalue%5D=&search%5Bregex%5D=false",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"device.svc",
+								"a"
+							],
+							"query": [
+								{
+									"key": "draw",
+									"value": "1"
+								},
+								{
+									"key": "columns%5B0%5D%5Bdata%5D",
+									"value": "id"
+								},
+								{
+									"key": "columns%5B0%5D%5Bname%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B0%5D%5Bsearchable%5D",
+									"value": "true"
+								},
+								{
+									"key": "columns%5B0%5D%5Borderable%5D",
+									"value": "true"
+								},
+								{
+									"key": "columns%5B0%5D%5Bsearch%5D%5Bvalue%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B0%5D%5Bsearch%5D%5Bregex%5D",
+									"value": "false"
+								},
+								{
+									"key": "columns%5B1%5D%5Bdata%5D",
+									"value": "name"
+								},
+								{
+									"key": "columns%5B1%5D%5Bname%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B1%5D%5Bsearchable%5D",
+									"value": "true"
+								},
+								{
+									"key": "columns%5B1%5D%5Borderable%5D",
+									"value": "true"
+								},
+								{
+									"key": "columns%5B1%5D%5Bsearch%5D%5Bvalue%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B1%5D%5Bsearch%5D%5Bregex%5D",
+									"value": "false"
+								},
+								{
+									"key": "columns%5B2%5D%5Bdata%5D",
+									"value": "host"
+								},
+								{
+									"key": "columns%5B2%5D%5Bname%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B2%5D%5Bsearchable%5D",
+									"value": "true"
+								},
+								{
+									"key": "columns%5B2%5D%5Borderable%5D",
+									"value": "true"
+								},
+								{
+									"key": "columns%5B2%5D%5Bsearch%5D%5Bvalue%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B2%5D%5Bsearch%5D%5Bregex%5D",
+									"value": "false"
+								},
+								{
+									"key": "columns%5B3%5D%5Bdata%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B3%5D%5Bname%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B3%5D%5Bsearchable%5D",
+									"value": "true"
+								},
+								{
+									"key": "columns%5B3%5D%5Borderable%5D",
+									"value": "false"
+								},
+								{
+									"key": "columns%5B3%5D%5Bsearch%5D%5Bvalue%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B3%5D%5Bsearch%5D%5Bregex%5D",
+									"value": "false"
+								},
+								{
+									"key": "columns%5B4%5D%5Bdata%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B4%5D%5Bname%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B4%5D%5Bsearchable%5D",
+									"value": "true"
+								},
+								{
+									"key": "columns%5B4%5D%5Borderable%5D",
+									"value": "false"
+								},
+								{
+									"key": "columns%5B4%5D%5Bsearch%5D%5Bvalue%5D",
+									"value": ""
+								},
+								{
+									"key": "columns%5B4%5D%5Bsearch%5D%5Bregex%5D",
+									"value": "false"
+								},
+								{
+									"key": "order%5B0%5D%5Bcolumn%5D",
+									"value": "1"
+								},
+								{
+									"key": "order%5B0%5D%5Bdir%5D",
+									"value": "asc"
+								},
+								{
+									"key": "start",
+									"value": "0"
+								},
+								{
+									"key": "length",
+									"value": "10"
+								},
+								{
+									"key": "search%5Bvalue%5D",
+									"value": ""
+								},
+								{
+									"key": "search%5Bregex%5D",
+									"value": "false"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Últimas Marcações",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/util.svc/ultimasmarcacoes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"util.svc",
+								"ultimasmarcacoes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Últimas Marcações 2",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/util.svc/ultimasMarcacoes2",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"util.svc",
+								"ultimasMarcacoes2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Habilitar iDCloud",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/customerdb/device.svc/addDeviceiDCloud?id=1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"device.svc",
+								"addDeviceiDCloud"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ressincronizar Todos os Funcionários",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/customerdb/person.svc/force_ressync_all",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"person.svc",
+								"force_ressync_all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Equipamento",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/customerdb/device.svc/a/2",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"device.svc",
+								"a",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ponto Diário",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"idPerson\": [\r\n    14\r\n  ],\r\n  \"ini\": \"20220406\",\r\n  \"fim\": \"20220406\",\r\n  \"afdChanges\": [],\r\n  \"pagina\": 0\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/report.svc/apuracao_ponto",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"report.svc",
+								"apuracao_ponto"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Atribuições em Massa",
+			"item": [
+				{
+					"name": "Atribuição em Massa (Horário)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n   {\r\n      \"endStr\":\"209912310000\",\r\n      \"idPerson\":12,\r\n      \"idShift\":1,\r\n      \"startStr\":\"202101010000\"\r\n   },\r\n   {\r\n      \"endStr\":\"209912310000\",\r\n      \"idPerson\":13,\r\n      \"idShift\":1,\r\n      \"startStr\":\"202101010000\"\r\n   }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/customerdb/personshift.svc/insertlist",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"personshift.svc",
+								"insertlist"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atribuição em Massa (Jornada)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n   {\r\n      \"endStr\":\"209912310000\",\r\n      \"idPerson\":12,\r\n      \"idShift\":1,\r\n      \"startStr\":\"202101010000\"\r\n   },\r\n   {\r\n      \"endStr\":\"209912310000\",\r\n      \"idPerson\":13,\r\n      \"idShift\":1,\r\n      \"startStr\":\"202101010000\"\r\n   }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/customerdb/personshift.svc/insertlist",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"personshift.svc",
+								"insertlist"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Relatórios",
+			"item": [
+				{
+					"name": "Coletar Cartão de Ponto",
+					"item": [
+						{
+							"name": "Formato de Saída - PDF (retrato)",
+							"item": [
+								{
+									"name": "Coletar Cartão de Ponto - Parte 1",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjaWRDdXN0b21lcklkIjoiNTU5MyIsImNpZFVzZXJUeXBlIjoiMSIsImNpZFVzZXJJZCI6IjEiLCJjaWRTYWxlc0NoYW5uZWxJZCI6IjU1NSIsImFjY2Vzc1R5cGUiOiIwIiwiY2lkQ3VzdG9tZXJEb21haW4iOiJQbW4tQXBsaWNhdGl2b3MiLCJuYW1lIjoiQWRtaW5pc3RyYWRvciIsImVtYWlsIjoicmFmYWVsQHBtbmFwbGljYXRpdm9zLmNvbS5iciIsIm1heFVzZXJzIjoiMjAwIiwibWF4VXNlcnNNb2JpbGUiOiIyNSIsIm1heENvbXBhbnkiOiIyIiwidXJsTG9nbyI6Imh0dHBzOi8vcmhpZHYyLnMzLXNhLWVhc3QtMS5hbWF6b25hd3MuY29tLzBfOF81NTVfM2E1MzZjMTdiODc1YjM1Yjc0NTk5YjE2YWYyNGIwYjhhNzQyMjJkZS5qcGciLCJtb3N0cmFDaGF0IjoiRmFsc2UiLCJpZGlvbWEiOiJwdF9CUiIsIm1vc3RyYU5vdGlmaWNhY2FvRGFzaGJvYXJkIjoiVHJ1ZSIsIm5iZiI6MTcxMTQ4MDIxMywiZXhwIjoxNzExNDk0NjEzLCJpYXQiOjE3MTE0ODAyMTMsImlzcyI6IlJIaUQgdjIuMCJ9.aWLb_1X5JOzO4MfHDsomBiixdBDknWvP_tm7_H9_aco",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"pdfCartaoPontoParameters\": {\r\n    \"fontSizeTitle\": 12,\r\n    \"fontSizeData\": 8,\r\n    \"fontSizeHeader\": 9,\r\n    \"fontSizeHeaderSmall\": 8,\r\n    \"fontSizeFooter\": 8,\r\n    \"fontName\": \"Helvetica\",\r\n    \"listIdStr\": [],\r\n    \"listCostCenterStr\": [],\r\n    \"listDepartmentStr\": [],\r\n    \"listPersonRoleStr\": [],\r\n    \"listCompanyStr\": [],\r\n    \"listShiftStr\": []\r\n  },\r\n  \"ini\": \"20240101\",\r\n  \"fim\": \"20240101\",\r\n  \"listColumns\": [\r\n    \"strHorarioContratualSimples\",\r\n    \"horasDiurnasNaoExtra\",\r\n    \"horasTotalNaoExtra\",\r\n    \"horasTotalNoturno\",\r\n    \"faltasDiasInteiro\",\r\n    \"horasFaltaAtraso\",\r\n    \"minutosAbono\",\r\n    \"horaExtraPorPercentual\",\r\n    \"extraDiurna\",\r\n    \"extraNoturna\",\r\n    \"saldoBancoAjustadoMaisCredDeb\",\r\n    \"saldoBancoFinalDia\"\r\n  ],\r\n  \"listPersonInfo\": [\r\n    \"Company.name\",\r\n    \"Company.cnpj\",\r\n    \"Company.ie\",\r\n    \"Person.name\",\r\n    \"Person.cpf\",\r\n    \"Person.numFolha\",\r\n    \"Person.pis\",\r\n    \"Person.ctps\",\r\n    \"Person.admissionDate\",\r\n    \"PersonRole.name\",\r\n    \"Person.registration\",\r\n    \"Department.name\",\r\n    \"CostCenter.name\"\r\n  ],\r\n  \"formatoSaida\": \"PDF\",\r\n  \"relatorio\": \"cartao\",\r\n  \"formatoHoras\": 1,\r\n  \"destinoRelatorio\": \"DOWNLOAD\",\r\n  \"ordenacao\": \"Person\",\r\n  \"status\": 1\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{host}}/report.svc/ponto",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"report.svc",
+												"ponto"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Coletar Cartão de Ponto - Parte 2",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/customerdb/notify.svc/specificGuid/?guid=61256da4-e49d-42ea-9ad4-8928ba151d49",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"customerdb",
+												"notify.svc",
+												"specificGuid",
+												""
+											],
+											"query": [
+												{
+													"key": "guid",
+													"value": "61256da4-e49d-42ea-9ad4-8928ba151d49"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Coletar Cartão de Ponto - Parte 3",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"ini\": \"20210401\",\r\n    \"fim\": \"20210401\",\r\n    \"formatoHoras\": 1,\r\n    \"formatoSaida\": \"PDF\",\r\n    \"listColumns\": [\r\n        \"strHorarioContratualSimples\",\r\n        \"horasTotalNaoExtra\",\r\n        \"horasTotalNoturno\",\r\n        \"faltasDiasInteiro\",\r\n        \"horasFaltaAtraso\",\r\n        \"minutosAbono\",\r\n        \"horaExtraPorPercentual\",\r\n        \"extraDiurna\",\r\n        \"extraNoturna\",\r\n        \"saldoBancoAjustadoMaisCredDeb\",\r\n        \"saldoBancoFinalDia\"\r\n    ],\r\n    \"pdfCartaoPontoParameters\": {\r\n        \"fontName\": \"Helvetica\",\r\n        \"fontSizeData\": 8,\r\n        \"fontSizeFooter\": 8,\r\n        \"fontSizeHeader\": 9,\r\n        \"fontSizeHeaderSmall\": 8,\r\n        \"fontSizeTitle\": 12,\r\n        \"formatoSaida\": \"PDF\",\r\n        \"listCompanyStr\": [],\r\n        \"listCostCenterStr\": [],\r\n        \"listDepartmentStr\": [],\r\n        \"listIdStr\": [],\r\n        \"listPersonRoleStr\": [],\r\n        \"listShiftStr\": []\r\n    },\r\n    \"relatorio\": \"cartao\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{host}}/report.svc/ponto",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"report.svc",
+												"ponto"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Formato de Saída - PDF (paisagem)",
+							"item": [
+								{
+									"name": "Coletar Cartão de Ponto - Parte 1",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"ini\": \"20210401\",\r\n    \"fim\": \"20210501\",\r\n    \"formatoHoras\": 1,\r\n    \"formatoSaida\": \"PDF2\",\r\n    \"listColumns\": [\r\n        \"strHorarioContratualSimples\",\r\n        \"horasTotalNaoExtra\",\r\n        \"horasTotalNoturno\",\r\n        \"faltasDiasInteiro\",\r\n        \"horasFaltaAtraso\",\r\n        \"minutosAbono\",\r\n        \"horaExtraPorPercentual\",\r\n        \"extraDiurna\",\r\n        \"extraNoturna\",\r\n        \"saldoBancoAjustadoMaisCredDeb\",\r\n        \"saldoBancoFinalDia\"\r\n    ],\r\n    \"pdfCartaoPontoParameters\": {\r\n        \"fontName\": \"Helvetica\",\r\n        \"fontSizeData\": 8,\r\n        \"fontSizeFooter\": 8,\r\n        \"fontSizeHeader\": 9,\r\n        \"fontSizeHeaderSmall\": 8,\r\n        \"fontSizeTitle\": 12,\r\n        \"formatoSaida\": \"PDF2\",\r\n        \"listCompanyStr\": [],\r\n        \"listCostCenterStr\": [],\r\n        \"listDepartmentStr\": [],\r\n        \"listIdStr\": [23],\r\n        \"listPersonRoleStr\": [],\r\n        \"listShiftStr\": []\r\n    },\r\n    \"relatorio\": \"cartao\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{host}}/report.svc/ponto",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"report.svc",
+												"ponto"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Coletar Cartão de Ponto - Parte 2",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/customerdb/notify.svc/specificGuid/?guid=bdaeae1e-8afe-43c6-98eb-81aefe823f14",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"customerdb",
+												"notify.svc",
+												"specificGuid",
+												""
+											],
+											"query": [
+												{
+													"key": "guid",
+													"value": "bdaeae1e-8afe-43c6-98eb-81aefe823f14"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Coletar Cartão de Ponto - Parte 3",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/customerdb/notify.svc/save_file/?format=PDF&guid=bdaeae1e-8afe-43c6-98eb-81aefe823f14",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"customerdb",
+												"notify.svc",
+												"save_file",
+												""
+											],
+											"query": [
+												{
+													"key": "format",
+													"value": "PDF"
+												},
+												{
+													"key": "guid",
+													"value": "bdaeae1e-8afe-43c6-98eb-81aefe823f14"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Formato de Saída - CSV",
+							"item": [
+								{
+									"name": "Coletar Cartão de Ponto - Parte 1",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text",
+												"disabled": true
+											},
+											{
+												"key": "Content-Length",
+												"value": "932",
+												"type": "text",
+												"disabled": true
+											},
+											{
+												"key": "Origin",
+												"value": "https://www.rhid.com.br",
+												"type": "text",
+												"disabled": true
+											},
+											{
+												"key": "Accept-Encoding",
+												"value": "gzip",
+												"type": "text",
+												"disabled": true
+											},
+											{
+												"key": "Transfer-Encoding",
+												"value": "chunked",
+												"type": "text",
+												"disabled": true
+											},
+											{
+												"key": "Referer",
+												"value": "https://www.rhid.com.br/v2",
+												"type": "text",
+												"disabled": true
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"pdfCartaoPontoParameters\": {\r\n    \"fontSizeTitle\": 12,\r\n    \"fontSizeData\": 8,\r\n    \"fontSizeHeader\": 9,\r\n    \"fontSizeHeaderSmall\": 8,\r\n    \"fontSizeFooter\": 8,\r\n    \"fontName\": \"Helvetica\",\r\n    \"listIdStr\": [],\r\n    \"listCostCenterStr\": [],\r\n    \"listDepartmentStr\": [],\r\n    \"listPersonRoleStr\": [],\r\n    \"listCompanyStr\": [],\r\n    \"listShiftStr\": []\r\n},\r\n\"ini\": \"20240501\",\r\n\"fim\": \"20240601\",\r\n\"listColumns\": [\r\n    \"strHorarioContratualSimples\",\r\n    \"horasDiurnasNaoExtra\",\r\n    \"horasTotalNaoExtra\",\r\n    \"horasTotalNoturno\",\r\n    \"faltasDiasInteiro\",\r\n    \"horasFaltaAtraso\",\r\n    \"minutosAbono\",\r\n    \"horaExtraPorPercentual\",\r\n    \"extraDiurna\",\r\n    \"extraNoturna\",\r\n    \"saldoBancoAjustadoMaisCredDeb\",\r\n    \"saldoBancoFinalDia\"\r\n],\r\n\"listPersonInfo\": [\r\n    \"Company.name\",\r\n    \"Company.cnpj\",\r\n    \"Company.ie\",\r\n    \"Person.name\",\r\n    \"Person.cpf\",\r\n    \"Person.numFolha\",\r\n    \"Person.pis\",\r\n    \"Person.ctps\",\r\n    \"Person.admissionDate\",\r\n    \"PersonRole.name\",\r\n    \"Person.registration\",\r\n    \"Department.name\",\r\n    \"CostCenter.name\"\r\n],\r\n\"formatoSaida\": \"CSV\",\r\n\"relatorio\": \"cartao\",\r\n\"formatoHoras\": 1,\r\n\"destinoRelatorio\": \"DOWNLOAD\",\r\n\"ordenacao\": \"Person\",\r\n\"status\": 1\r\n}\r\n",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{host}}/report.svc/ponto",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"report.svc",
+												"ponto"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Coletar Cartão de Ponto - Parte 2",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/customerdb/notify.svc/specificGuid/?guid=7c268b16-9c33-452e-b074-6455c9fbf238",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"customerdb",
+												"notify.svc",
+												"specificGuid",
+												""
+											],
+											"query": [
+												{
+													"key": "guid",
+													"value": "7c268b16-9c33-452e-b074-6455c9fbf238"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Coletar Cartão de Ponto - Parte 3",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"url": {
+											"raw": "{{host}}/customerdb/notify.svc/save_file/?format=CSV&guid=7c268b16-9c33-452e-b074-6455c9fbf238",
+											"host": [
+												"{{host}}"
+											],
+											"path": [
+												"customerdb",
+												"notify.svc",
+												"save_file",
+												""
+											],
+											"query": [
+												{
+													"key": "format",
+													"value": "CSV"
+												},
+												{
+													"key": "guid",
+													"value": "7c268b16-9c33-452e-b074-6455c9fbf238"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Apuração de Ponto",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"idPerson\": [\r\n        7725\r\n    ],\r\n    \"ini\": \"20220520\",\r\n    \"fim\": \"20220520\",\r\n    \"afdChanges\": [],\r\n    \"alertId\": [],\r\n    \"pagina\": 0\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/report.svc/apuracao_ponto",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"report.svc",
+								"apuracao_ponto"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inclusão/Alteração de Batida de Ponto",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"idPerson\": [\r\n        1\r\n    ],\r\n    \"ini\": \"20220623\",\r\n    \"fim\": \"20220630\",\r\n    \"afdChanges\": [\r\n        {\r\n            \"pis\": 1,\r\n            \"idPerson\": 1,\r\n            \"idAfd\": 0,\r\n            \"dateTimeStr\": \"202206281400\",\r\n            \"reason\": \"Entrada sem saída\",\r\n            \"excluded\": 0,\r\n            \"idOperator\": 1,\r\n            \"_typeAfdChange\": \"I\",\r\n            \"deslocamento\": 0\r\n        },\r\n        {\r\n            \"pis\": 1,\r\n            \"idPerson\": 1,\r\n            \"idAfd\": 1,\r\n            \"dateTimeStr\": \"202206281652\",\r\n            \"reason\": \"Entrada sem saída\",\r\n            \"excluded\": 0,\r\n            \"idOperator\": 1,\r\n            \"afdt\": {\r\n                \"_typeClassification\": \"X\",\r\n                \"_typeEntradaSaida\": \"D\",\r\n                \"_typeRegister\": \"O\",\r\n                \"abreviationJustification\": null,\r\n                \"afdChange\": null,\r\n                \"afdtLogs\": [],\r\n                \"date\": \"/Date(1656385200000-0300)/\",\r\n                \"dateInsertedStr\": \"202206281712\",\r\n                \"dateTime\": \"/Date(1656445920000-0300)/\",\r\n                \"dateTimeStr\": \"202206281652\",\r\n                \"deslocamento\": 0,\r\n                \"deslocamentoDia\": 0,\r\n                \"diferencaConsiderada\": 0,\r\n                \"diferencaReal\": 0,\r\n                \"hora\": 1652,\r\n                \"horaPrevista\": 0,\r\n                \"idAfd\": 1,\r\n                \"idAfdChange\": null,\r\n                \"idJustification\": null,\r\n                \"idPerson\": 1,\r\n                \"idx\": 0,\r\n                \"isTemporary\": false,\r\n                \"nameOperator\": null,\r\n                \"oculto\": false,\r\n                \"pis\": null,\r\n                \"reason\": \"Entrada sem saída\",\r\n                \"tooltips\": \"Horário sem uma saída correspondente\\nMarcação ignorada no cálculo\",\r\n                \"tdclasses\": \"entrada-sem-saida \",\r\n                \"text\": \"16:52\"\r\n            },\r\n            \"_typeAfdChange\": \"E\",\r\n            \"deslocamento\": 0\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/report.svc/apuracao_ponto",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"report.svc",
+								"apuracao_ponto"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Inserção de Justificativa de Ausência de Batida de Ponto",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"diurna_noturna\": \"diurna\",\r\n    \"idPerson\": 7725,\r\n    \"name\": \".Jose treinamento Control ID\",\r\n    \"idJustificationType\": 69,\r\n    \"justificationtypetype\": 3,\r\n    \"mostrarMotivo\": false,\r\n    \"informarCid\": false,\r\n    \"justificativa\": \"ABONO TESTE\",\r\n    \"iniDataJustificativa\": \"2022-05-28T03:00:00.000Z\",\r\n    \"fimDataJustificativa\": \"2022-05-28T03:00:00.000Z\",\r\n    \"iniHoraJustificativa\": \"00:00\",\r\n    \"fimHoraJustificativa\": \"23:59\",\r\n    \"minutosAjusteDiurno\": \"01:00\",\r\n    \"minutosAjusteNoturno\": \"00:00\",\r\n    \"forcarBancoHorasDescontoFolha\": 1,\r\n    \"inicioStr\": \"202205280000\",\r\n    \"fimStr\": \"202205282359\",\r\n    \"minutesDiurno\": 60,\r\n    \"minutesNoturno\": 0,\r\n    \"files\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/report.svc/customerdb/justification.svc/a",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"report.svc",
+								"customerdb",
+								"justification.svc",
+								"a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consulta de Banco de Horas",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "text"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/customerdb/person.svc/person_banco_horas?date=20220628&companies=2&departments=2&people=249&personroles=11&shifts=1",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"person.svc",
+								"person_banco_horas"
+							],
+							"query": [
+								{
+									"key": "date",
+									"value": "20220628"
+								},
+								{
+									"key": "companies",
+									"value": "2"
+								},
+								{
+									"key": "departments",
+									"value": "2"
+								},
+								{
+									"key": "people",
+									"value": "249"
+								},
+								{
+									"key": "personroles",
+									"value": "11"
+								},
+								{
+									"key": "shifts",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Funcionários Presentes",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/customerdb/person.svc/funcionarios_presentes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"customerdb",
+								"person.svc",
+								"funcionarios_presentes"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Portaria 1510",
+			"item": [
+				{
+					"name": "Baixar Arquivo AFD",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"host": true,
+							"user-agent": true,
+							"accept": true,
+							"content-length": true
+						},
+						"followOriginalHttpMethod": false
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Host",
+								"value": "www.rhid.com.br",
+								"type": "text"
+							},
+							{
+								"key": "Origin",
+								"value": "https://www.rhid.com.br",
+								"type": "text"
+							},
+							{
+								"key": "Referer",
+								"value": "https://www.rhid.com.br/v2",
+								"type": "text"
+							},
+							{
+								"key": "Transfer-Encoding",
+								"value": "chunked",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[1]//idDevice (99000000 + id da empresa para REP-P)",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/report.svc/exporta_arquivo/?tipo=afd&idCompany=1&idDepartment=0&idCostCenter=0&idPerson=0&ini=20240101&fim=20240414",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"report.svc",
+								"exporta_arquivo",
+								""
+							],
+							"query": [
+								{
+									"key": "tipo",
+									"value": "afd"
+								},
+								{
+									"key": "idCompany",
+									"value": "1"
+								},
+								{
+									"key": "idDepartment",
+									"value": "0"
+								},
+								{
+									"key": "idCostCenter",
+									"value": "0"
+								},
+								{
+									"key": "idPerson",
+									"value": "0"
+								},
+								{
+									"key": "ini",
+									"value": "20240101"
+								},
+								{
+									"key": "fim",
+									"value": "20240414"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

@@ -4,6 +4,11 @@ import unicodedata
 import pandas as pd
 
 try:
+    import fitz
+except Exception:
+    fitz = None
+
+try:
     import pdfplumber
 except Exception:
     pdfplumber = None
@@ -101,7 +106,45 @@ def _join_digit_runs(tokens):
         out.append(buf)
     return out
 
-def _parse_header(page):
+def _extract_words_from_fitz_page(page) -> list[dict]:
+    return [
+        {"x0": w[0], "top": w[1], "x1": w[2], "bottom": w[3], "text": w[4]}
+        for w in (page.get_text("words") or [])
+    ]
+
+
+def _iter_pdf_pages_words(source):
+    """
+    Itera sobre as páginas de um PDF (Path/str ou file-like object),
+    produzindo (pnum, words) onde words é lista de dicts com x0, top, x1, text.
+    Usa PyMuPDF (fitz) por padrão (~40x mais rápido que pdfplumber) com fallback para pdfplumber.
+    """
+    if fitz is not None:
+        if isinstance(source, (str, Path)):
+            doc = fitz.open(str(source))
+        else:
+            if hasattr(source, "seek"):
+                source.seek(0)
+            data = source.read()
+            doc = fitz.open(stream=data, filetype="pdf")
+        try:
+            for pnum, page in enumerate(doc, start=1):
+                yield pnum, _extract_words_from_fitz_page(page)
+        finally:
+            doc.close()
+        return
+
+    if pdfplumber is None:
+        raise RuntimeError("Nem PyMuPDF (fitz) nem pdfplumber estão instalados.")
+
+    if not isinstance(source, (str, Path)) and hasattr(source, "seek"):
+        source.seek(0)
+    with pdfplumber.open(str(source) if isinstance(source, (str, Path)) else source) as doc:
+        for pnum, page in enumerate(doc.pages, start=1):
+            yield pnum, (page.extract_words(x_tolerance=2, y_tolerance=2) or [])
+
+
+def _parse_header(page_or_words):
     """
     Extrai Boletim e Contrato com regras mais tolerantes:
       - BOLETIM: primeiro número de 10 dígitos que surge na mesma linha de
@@ -110,7 +153,10 @@ def _parse_header(page):
       - CONTRATO: primeiro número de 10 dígitos que case ^46000\d{5}$ na linha
         de 'CONTRATO' ou até 2 linhas abaixo.
     """
-    words = page.extract_words(x_tolerance=3, y_tolerance=3) or []
+    if isinstance(page_or_words, list):
+        words = page_or_words
+    else:
+        words = page_or_words.extract_words(x_tolerance=3, y_tolerance=3) or []
     linhas = list(_tokens_by_line(words))
     linhas_norm = [[_norm(tok) for tok in linha] for linha in linhas]
 
@@ -281,8 +327,8 @@ def processar_pasta_boletins(
     US_num(float), Valor_US_num(float), Valor_num(float),
     ALIQ_ISS, VALOR_INSS, CodigoMunicipio, Arquivo, ArquivoAbs
     """
-    if pdfplumber is None:
-        raise RuntimeError("pdfplumber não está instalado. pip install pdfplumber")
+    if fitz is None and pdfplumber is None:
+        raise RuntimeError("Nem PyMuPDF (fitz) nem pdfplumber estão instalados.")
 
     pasta = Path(pasta_boletins)
     pdfs = sorted(pasta.rglob("*.pdf") if recursive else pasta.glob("*.pdf"))
@@ -302,58 +348,55 @@ def processar_pasta_boletins(
         if on_progress:
             on_progress(f"({idx}/{len(pdfs)}) {pdf.name}", "batch_step", {"arquivo": str(pdf)})
         try:
-            with pdfplumber.open(str(pdf)) as doc:
-                if not doc.pages:
-                    continue
-                header = _parse_header(doc.pages[0])
+            header = {"Boletim": None, "Contrato": None}
+            rows = []
+            for pnum, words in _iter_pdf_pages_words(pdf):
+                if pnum == 1:
+                    header = _parse_header(words)
+                for tokens in _tokens_by_line(words):
+                    rec = _try_parse_sum_line(tokens)
+                    if rec:
+                        rows.append(rec)
+                        if on_progress:
+                            on_progress(
+                                f"[{pdf.name} p{pnum}] {rec.get('Municipio','?')} | {rec.get('Pedido','?')} | {rec.get('Valor','?')}",
+                                "line_match",
+                                {"registro": rec, "pagina": pnum}
+                            )
+            if not rows:
+                continue
 
-                rows = []
-                for pnum, page in enumerate(doc.pages, start=1):
-                    words = page.extract_words(x_tolerance=2, y_tolerance=2) or []
-                    for tokens in _tokens_by_line(words):
-                        rec = _try_parse_sum_line(tokens)
-                        if rec:
-                            rows.append(rec)
-                            if on_progress:
-                                on_progress(
-                                    f"[{pdf.name} p{pnum}] {rec.get('Municipio','?')} | {rec.get('Pedido','?')} | {rec.get('Valor','?')}",
-                                    "line_match",
-                                    {"registro": rec, "pagina": pnum}
-                                )
-                if not rows:
-                    continue
+            df = pd.DataFrame(rows)
+            # add header cols
+            df.insert(0, "Boletim", header.get("Boletim"))
+            df.insert(1, "Contrato", header.get("Contrato"))
 
-                df = pd.DataFrame(rows)
-                # add header cols
-                df.insert(0, "Boletim", header.get("Boletim"))
-                df.insert(1, "Contrato", header.get("Contrato"))
+            # CodigoMunicipio para merge externo
+            df["CodigoMunicipio"] = df["d_fiscal"].str.extract(r"(\d{7})")
 
-                # CodigoMunicipio para merge externo
-                df["CodigoMunicipio"] = df["d_fiscal"].str.extract(r"(\d{7})")
+            # Merge de alíquotas (se houver)
+            if aliq is not None and "CodigoMunicipio" in aliq.columns:
+                use_cols = [c for c in aliq.columns if c in ("CodigoMunicipio", "AliquotaISS", "VALOR_INSS")]
+                df = df.merge(aliq[use_cols].drop_duplicates("CodigoMunicipio"), on="CodigoMunicipio", how="left")
+                df.rename(columns={"AliquotaISS": "ALIQ_ISS"}, inplace=True)
+            else:
+                df["ALIQ_ISS"] = None
+                df["VALOR_INSS"] = None
 
-                # Merge de alíquotas (se houver)
-                if aliq is not None and "CodigoMunicipio" in aliq.columns:
-                    use_cols = [c for c in aliq.columns if c in ("CodigoMunicipio", "AliquotaISS", "VALOR_INSS")]
-                    df = df.merge(aliq[use_cols].drop_duplicates("CodigoMunicipio"), on="CodigoMunicipio", how="left")
-                    df.rename(columns={"AliquotaISS": "ALIQ_ISS"}, inplace=True)
-                else:
-                    df["ALIQ_ISS"] = None
-                    df["VALOR_INSS"] = None
+            # Conversões numéricas paralelas (mantém string original)
+            df["US_num"] = df.get("US").map(_ptbr_to_float) if "US" in df.columns else None
+            df["Valor_US_num"] = df.get("Valor_US").map(_ptbr_to_float) if "Valor_US" in df.columns else None
+            df["Valor_num"] = df.get("Valor").map(_ptbr_to_float) if "Valor" in df.columns else None
 
-                # Conversões numéricas paralelas (mantém string original)
-                df["US_num"] = df.get("US").map(_ptbr_to_float) if "US" in df.columns else None
-                df["Valor_US_num"] = df.get("Valor_US").map(_ptbr_to_float) if "Valor_US" in df.columns else None
-                df["Valor_num"] = df.get("Valor").map(_ptbr_to_float) if "Valor" in df.columns else None
+            # Metadados do arquivo
+            df["Copiado"] = False
+            try:
+                df["Arquivo"] = str(pdf.relative_to(pasta))
+            except Exception:
+                df["Arquivo"] = str(pdf)
+            df["ArquivoAbs"] = str(pdf.resolve())
 
-                # Metadados do arquivo
-                df["Copiado"] = False
-                try:
-                    df["Arquivo"] = str(pdf.relative_to(pasta))
-                except Exception:
-                    df["Arquivo"] = str(pdf)
-                df["ArquivoAbs"] = str(pdf.resolve())
-
-                registros.append(df)
+            registros.append(df)
 
         except Exception as e:
             if on_progress:
@@ -412,53 +455,50 @@ def processar_lista_boletins(
         if on_progress:
             on_progress(f"({idx}/{len(arquivos)}) {nome_arquivo}", "batch_step", {"arquivo": nome_arquivo})
         try:
-            with pdfplumber.open(arq) as doc:
-                if not doc.pages:
-                    continue
-                header = _parse_header(doc.pages[0])
+            header = {"Boletim": None, "Contrato": None}
+            rows = []
+            for pnum, words in _iter_pdf_pages_words(arq):
+                if pnum == 1:
+                    header = _parse_header(words)
+                for tokens in _tokens_by_line(words):
+                    rec = _try_parse_sum_line(tokens)
+                    if rec:
+                        rows.append(rec)
+                        if on_progress:
+                            on_progress(
+                                f"[{nome_arquivo} p{pnum}] {rec.get('Municipio','?')} | {rec.get('Pedido','?')} | {rec.get('Valor','?')}",
+                                "line_match",
+                                {"registro": rec, "pagina": pnum}
+                            )
+            if not rows:
+                continue
 
-                rows = []
-                for pnum, page in enumerate(doc.pages, start=1):
-                    words = page.extract_words(x_tolerance=2, y_tolerance=2) or []
-                    for tokens in _tokens_by_line(words):
-                        rec = _try_parse_sum_line(tokens)
-                        if rec:
-                            rows.append(rec)
-                            if on_progress:
-                                on_progress(
-                                    f"[{nome_arquivo} p{pnum}] {rec.get('Municipio','?')} | {rec.get('Pedido','?')} | {rec.get('Valor','?')}",
-                                    "line_match",
-                                    {"registro": rec, "pagina": pnum}
-                                )
-                if not rows:
-                    continue
+            df = pd.DataFrame(rows)
+            # add header cols
+            df.insert(0, "Boletim", header.get("Boletim"))
+            df.insert(1, "Contrato", header.get("Contrato"))
+            df["CodigoMunicipio"] = df["d_fiscal"].str.extract(r"(\d{7})")
 
-                df = pd.DataFrame(rows)
-                # add header cols
-                df.insert(0, "Boletim", header.get("Boletim"))
-                df.insert(1, "Contrato", header.get("Contrato"))
-                df["CodigoMunicipio"] = df["d_fiscal"].str.extract(r"(\d{7})")
+            # Merge de alíquotas (se houver)
+            if aliq is not None and "CodigoMunicipio" in aliq.columns:
+                use_cols = [c for c in aliq.columns if c in ("CodigoMunicipio", "AliquotaISS", "VALOR_INSS")]
+                df = df.merge(aliq[use_cols].drop_duplicates("CodigoMunicipio"), on="CodigoMunicipio", how="left")
+                df.rename(columns={"AliquotaISS": "ALIQ_ISS"}, inplace=True)
+            else:
+                df["ALIQ_ISS"] = None
+                df["VALOR_INSS"] = None
 
-                # Merge de alíquotas (se houver)
-                if aliq is not None and "CodigoMunicipio" in aliq.columns:
-                    use_cols = [c for c in aliq.columns if c in ("CodigoMunicipio", "AliquotaISS", "VALOR_INSS")]
-                    df = df.merge(aliq[use_cols].drop_duplicates("CodigoMunicipio"), on="CodigoMunicipio", how="left")
-                    df.rename(columns={"AliquotaISS": "ALIQ_ISS"}, inplace=True)
-                else:
-                    df["ALIQ_ISS"] = None
-                    df["VALOR_INSS"] = None
+            # Conversões numéricas paralelas
+            df["US_num"] = df.get("US").map(_ptbr_to_float) if "US" in df.columns else None
+            df["Valor_US_num"] = df.get("Valor_US").map(_ptbr_to_float) if "Valor_US" in df.columns else None
+            df["Valor_num"] = df.get("Valor").map(_ptbr_to_float) if "Valor" in df.columns else None
 
-                # Conversões numéricas paralelas
-                df["US_num"] = df.get("US").map(_ptbr_to_float) if "US" in df.columns else None
-                df["Valor_US_num"] = df.get("Valor_US").map(_ptbr_to_float) if "Valor_US" in df.columns else None
-                df["Valor_num"] = df.get("Valor").map(_ptbr_to_float) if "Valor" in df.columns else None
+            # Metadados do arquivo
+            df["Copiado"] = False
+            df["Arquivo"] = nome_arquivo
+            df["ArquivoAbs"] = nome_arquivo
 
-                # Metadados do arquivo
-                df["Copiado"] = False
-                df["Arquivo"] = nome_arquivo
-                df["ArquivoAbs"] = nome_arquivo
-
-                registros.append(df)
+            registros.append(df)
 
         except Exception as e:
             if on_progress:

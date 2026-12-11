@@ -1365,7 +1365,7 @@
 /* Historical daily view: explicit dates, without current operation indicators. */
 .chipSyncDaily { display: block; white-space: normal; color: var(--text-primary, inherit); border: 1px solid #b98212; font-size: .875rem; }
 .dailyTile { border: 1px solid #b98212; }
-.dailyTile .tileMain { min-height: 12rem; padding: 1rem; }
+.dailyTile .tileMain { padding: 1rem; }
 .dailyTileReference { margin: .5rem 0; font-size: .875rem; font-weight: 600; }
 .dailyTileMetrics { display: grid; gap: .5rem; font-size: 1rem; }
 .dailyTileMetrics > div { display: flex; justify-content: space-between; gap: .5rem; }

@@ -2,7 +2,7 @@
 <html class="portal-loading" data-portal-permission="bdo" data-portal-page="boletim-x-ponto" lang="pt-BR">
 <head>
 <style>.portal-loading body{visibility:hidden}[hidden]{display:none!important}</style>
-<script src="/static/hosting/portal.js?v=69499a21b2a3"></script>
+<script src="/static/hosting/portal.js?v=dd9eddaf8dee"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Boletim x Ponto - DDS Webtools</title>
@@ -1273,6 +1273,8 @@
     
     <div class="topbarRight">
       <button class="topbarAction" type="button" id="btnOpenImport">📤 Importar</button>
+      <button class="topbarAction" type="button" id="abrirEspelhoMensal">Espelhos mensais</button>
+      <button class="topbarAction" type="button" id="abrirRhid">Conta e vínculo RHiD</button>
       <button class="topbarAction" type="button" id="btnOpenMapping">⚙️ Relação de Nomes</button>
     </div>
   </header>
@@ -1537,6 +1539,60 @@
   </div>
 
   <!-- Modal Popup Relação de Nomes -->
+  <style>
+    #espelhoMensal { width:min(1200px,96vw); max-height:90vh; padding:20px; border:0; border-radius:12px; color:var(--text,#172033); background:var(--bg,#f2f5f9); }
+    #espelhoMensal::backdrop { background:#0f172a99; }
+    #espelhoMensal header, #espelhoMensal form { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+    #espelhoMensal h2, #espelhoMensal h3 { margin:0; }
+    .espelho-mensal-folhas { overflow:auto; }
+    .espelho-mensal-grade { display:grid; grid-template-columns:repeat(2,minmax(320px,1fr)); gap:16px; align-items:start; min-width:660px; }
+    .espelho-mensal-grade section { background:#fff; color:#172033; border:1px solid #ccd5e1; border-radius:8px; padding:12px; min-width:0; overflow-x:auto; }
+    .espelho-mensal-grade table { width:100%; border-collapse:collapse; }
+    .espelho-mensal-grade th, .espelho-mensal-grade td { height:36px; box-sizing:border-box; padding:0 8px; text-align:left; white-space:nowrap; border-bottom:1px solid #e2e8f0; }
+    .espelho-mensal-grade tr:nth-child(even) td { background:#f1f5f9; }
+  </style>
+  <dialog id="espelhoMensal" aria-labelledby="espelhoMensalTitulo">
+    <header>
+      <h2 id="espelhoMensalTitulo">Espelhos mensais</h2>
+      <button class="btn btnSecondary" type="button" id="fecharEspelhoMensal">Fechar</button>
+    </header>
+    <p id="espelhoMensalFuncionario"></p>
+    <form id="espelhoMensalForm">
+      <label>Mês <input id="espelhoMensalMes" type="month" required></label>
+      <button class="btn btnPrimary" type="submit">Consultar mês</button>
+      <button class="btn btnSecondary" type="button" id="espelhoMensalConta">Conta e vínculo RHiD</button>
+    </form>
+    <p id="espelhoMensalStatus" role="status"></p>
+    <div class="espelho-mensal-folhas">
+      <div class="espelho-mensal-grade">
+        <section aria-label="Folha RHiD">
+          <h3>RHiD · Marcações de ponto</h3>
+          <table><thead><tr><th>Data</th><th>Batidas</th></tr></thead><tbody id="espelhoMensalRhid"></tbody></table>
+        </section>
+        <section aria-label="Folha ROTALOG">
+          <h3>ROTALOG · Horários de turno</h3>
+          <table><thead><tr><th>Data</th><th>Início → fim</th></tr></thead><tbody id="espelhoMensalRotalog"></tbody></table>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="rhidDialog" style="border:0;border-radius:12px;padding:24px;width:min(420px,90vw)">
+    <h2>Conta e vínculo RHiD</h2>
+    <form id="rhidLogin">
+      <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
+      <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
+      <label>Domínio (se necessário) <input name="dominio"></label>
+      <button class="btn btnPrimary">Entrar no RHiD</button>
+    </form>
+    <form id="rhidVinculo" hidden>
+      <p id="rhidFuncionario"></p>
+      <label>Funcionário no RHiD <select id="rhidPessoa" required></select></label>
+      <button class="btn btnPrimary">Confirmar vínculo</button>
+    </form>
+    <p role="status" id="rhidAviso"></p>
+    <button class="btn btnSecondary" type="button" id="rhidTrocar" hidden>Trocar conta</button>
+    <button class="btn btnSecondary" type="button" onclick="document.getElementById('rhidDialog').close()">Fechar</button>
+  </dialog>
   <div class="modal" id="mappingModal">
     <div class="modalContent glassCard">
       <div class="modalHeader">
@@ -1958,6 +2014,192 @@
     }
 
     // Renderiza a tabela HTML unificada
+    let rhidToken = "";
+    let funcionarioRhid = "";
+    const rhidEl = id => document.getElementById(id);
+    async function chamarRhid(rota, dados) {
+      const headers = {"X-RHiD-Token": rhidToken};
+      const opcoes = {headers, cache: "no-store"};
+      if (dados) {
+        headers["Content-Type"] = "application/json";
+        opcoes.method = "POST";
+        opcoes.body = JSON.stringify(dados);
+      }
+      const resposta = await fetch("/boletim-x-ponto/api/rhid/" + rota, opcoes);
+      const json = await resposta.json();
+      if (!resposta.ok) {
+        if (resposta.status === 401) rhidToken = "";
+        const erro = new Error(json.detail || json.message || "Falha ao consultar o RHiD.");
+        erro.status = resposta.status;
+        throw erro;
+      }
+      return json;
+    }
+
+    async function abrirRhid(funcionario) {
+      funcionarioRhid = funcionario;
+      const dialogo = rhidEl("rhidDialog");
+      if (!dialogo.open) dialogo.showModal();
+      rhidEl("rhidLogin").hidden = !!rhidToken;
+      rhidEl("rhidTrocar").hidden = !rhidToken;
+      rhidEl("rhidVinculo").hidden = true;
+      rhidEl("rhidAviso").textContent = "";
+      if (!rhidToken) return;
+      if (!funcionario) {
+        rhidEl("rhidAviso").textContent = "Selecione um funcionário no relatório para vincular.";
+        return;
+      }
+      rhidEl("rhidAviso").textContent = "Carregando funcionários…";
+      try {
+        const dados = await chamarRhid("pessoas?funcionario=" + encodeURIComponent(funcionario));
+        if (funcionario !== funcionarioRhid || !rhidToken) return;
+        const lista = rhidEl("rhidPessoa");
+        lista.replaceChildren(new Option("Selecione um funcionário", ""));
+        for (const p of dados.pessoas) lista.add(new Option(p.nome + " · " + p.id, p.id));
+        const normalizar = nome => nome.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toUpperCase();
+        const iguais = dados.pessoas.filter(p => normalizar(p.nome) === normalizar(funcionario));
+        lista.value = dados.confirmado ?? (iguais.length === 1 ? iguais[0].id : "");
+        rhidEl("rhidFuncionario").textContent = "Funcionário no DDS · " + funcionario;
+        rhidEl("rhidVinculo").hidden = false;
+        rhidEl("rhidAviso").textContent = dados.confirmado ? "Vínculo confirmado · ID " + dados.confirmado : "Confira o nome e o ID antes de confirmar.";
+      } catch (erro) {
+        rhidEl("rhidLogin").hidden = !!rhidToken;
+        rhidEl("rhidAviso").textContent = erro.message;
+      }
+    }
+    rhidEl("abrirRhid").onclick = () => abrirRhid(elements.selectFuncionario.value);
+    rhidEl("rhidTrocar").onclick = () => { rhidToken = ""; abrirRhid(funcionarioRhid); };
+    rhidEl("rhidLogin").onsubmit = async evento => {
+      evento.preventDefault();
+      const form = evento.currentTarget;
+      const dados = Object.fromEntries(new FormData(form));
+      form.elements.senha.value = "";
+      form.querySelector("button").disabled = true;
+      try {
+        rhidToken = (await chamarRhid("login", dados)).token;
+        await abrirRhid(funcionarioRhid);
+      } catch (erro) { rhidEl("rhidAviso").textContent = erro.message; }
+      finally { form.querySelector("button").disabled = false; }
+    };
+    rhidEl("rhidVinculo").onsubmit = async evento => {
+      evento.preventDefault();
+      try {
+        await chamarRhid("vinculo", {funcionario: funcionarioRhid, pessoa: Number(rhidEl("rhidPessoa").value)});
+        rhidEl("rhidAviso").textContent = "Vínculo salvo. A consulta diária já pode ser feita.";
+      } catch (erro) { rhidEl("rhidAviso").textContent = erro.message; }
+    };
+
+    const espelhoMensal = rhidEl("espelhoMensal");
+    const mesEspelho = rhidEl("espelhoMensalMes");
+    const statusEspelho = rhidEl("espelhoMensalStatus");
+    let funcionarioEspelho = "";
+    let consultaMensal = 0;
+    rhidEl("abrirEspelhoMensal").onclick = () => {
+      funcionarioEspelho = elements.selectFuncionario.value;
+      if (!funcionarioEspelho) {
+        showToast("Selecione um funcionário para abrir os espelhos mensais.", "error");
+        return;
+      }
+      mesEspelho.value = elements.dataFim.value.slice(0, 7) || elements.dataIni.value.slice(0, 7);
+      rhidEl("espelhoMensalFuncionario").textContent = funcionarioEspelho;
+      espelhoMensal.showModal();
+      carregarEspelhosMensais();
+    };
+    rhidEl("fecharEspelhoMensal").onclick = () => espelhoMensal.close();
+    espelhoMensal.addEventListener("close", () => { consultaMensal++; });
+    rhidEl("espelhoMensalConta").onclick = () => abrirRhid(funcionarioEspelho);
+    rhidEl("espelhoMensalForm").onsubmit = evento => {
+      evento.preventDefault();
+      carregarEspelhosMensais();
+    };
+
+    async function carregarEspelhosMensais() {
+      const consulta = ++consultaMensal;
+      const mes = mesEspelho.value;
+      if (!mesEspelho.reportValidity()) return;
+      const employee = funcionarioEspelho;
+      const [ano, numeroMes] = mes.split("-").map(Number);
+      const dias = new Date(Date.UTC(ano, numeroMes, 0)).getUTCDate();
+      const inicio = mes + "-01";
+      const fim = mes + "-" + dias;
+      const corpoRhid = rhidEl("espelhoMensalRhid");
+      const corpoRotalog = rhidEl("espelhoMensalRotalog");
+      corpoRhid.replaceChildren();
+      corpoRotalog.replaceChildren();
+      statusEspelho.textContent = "Carregando espelhos…";
+      const parametros = new URLSearchParams({employee, data_ini: inicio, data_fim: fim});
+      const consultaRotalog = fetch("/boletim-x-ponto/api/comparar?" + parametros).then(async resposta => {
+        const dados = await resposta.json();
+        if (!resposta.ok || !dados.ok) throw new Error(dados.message || "Falha na consulta ao ROTALOG.");
+        return dados;
+      });
+      const consultaRhid = rhidToken
+        ? chamarRhid("mes?" + new URLSearchParams({employee, mes}))
+        : Promise.reject(new Error("Entre no RHiD em Conta e vínculo RHiD e consulte o mês."));
+      const [rotalog, rhid] = await Promise.allSettled([consultaRotalog, consultaRhid]);
+      if (consulta !== consultaMensal || !espelhoMensal.open) return;
+      const mensagens = [];
+      if (rotalog.status === "rejected") mensagens.push(rotalog.reason.message);
+      if (rhid.status === "rejected") mensagens.push(rhid.reason.message);
+      statusEspelho.textContent = mensagens.join(" ");
+      const presenca = new Map(rotalog.value?.grid_boletim?.map(linha => [linha[0], linha[1]]));
+      const hora = valor => valor ? valor.slice(8, 10) + "/" + valor.slice(5, 7) + " " + valor.slice(11, 16) : "—";
+      for (let numero = 1; numero <= dias; numero++) {
+        const iso = mes + "-" + String(numero).padStart(2, "0");
+        const data = iso.split("-").reverse().join("/");
+        const batidas = rhid.value?.[iso]?.batidas;
+        const item = rotalog.value?.espelho_rotalog?.[data];
+        let horarios = "—";
+        if (item?.turnos.length) {
+          horarios = item.turnos.map(t => hora(t.inicio) + " → " + hora(t.fim)).join(" · ");
+        } else if (item?.primeira_atividade) {
+          horarios = "Atividade " + hora(item.primeira_atividade) + " → " + hora(item.ultima_atividade);
+        } else if (rotalog.status === "fulfilled") {
+          horarios = presenca.get(data) === "✕" ? "Sem atividade vinculada" : "Sem dados de horário";
+        }
+        for (const [corpo, texto] of [
+          [corpoRhid, batidas ? batidas.join(" · ") || "Sem batidas" : "—"],
+          [corpoRotalog, horarios]
+        ]) {
+          const linha = corpo.insertRow();
+          linha.insertCell().textContent = data;
+          linha.insertCell().textContent = texto;
+        }
+      }
+    }
+
+    function renderEspelhoRotalog(item, presenca) {
+      if (!item) return presenca === "?" ? "Sem dados do ROTALOG" : "Sem atividade vinculada";
+      const horario = (valor) => valor
+        ? `${valor.slice(8, 10)}/${valor.slice(5, 7)} ${valor.slice(11, 16)}`
+        : "—";
+      const diferenca = (valor) => valor == null ? "—" : `${valor > 0 ? "+" : ""}${valor} min`;
+      const turnos = item.turnos.map(turno => `
+        <div>${horario(turno.inicio)} → ${horario(turno.fim)}
+          ${!turno.inicio || !turno.fim ? " · Turno incompleto" : ""}
+        </div>
+        <div>${escapeHtml([turno.veiculo, ...turno.equipe].filter(Boolean).join(" · "))}</div>
+      `).join("");
+      const atividade = item.primeira_atividade
+        ? `Atividade · ${horario(item.primeira_atividade)} → ${horario(item.ultima_atividade)}`
+        : "";
+      const cartao = item.entrada_ponto || item.saida_ponto
+        ? `Cartão · ${horario(item.entrada_ponto)} → ${horario(item.saida_ponto)}`
+        : !item.cartao_importado ? "Atividade sem cartão no dia"
+        : item.batidas_disponiveis ? "Cartão sem batidas no dia" : "Cartão importado sem horários de batida";
+      const comparacao = item.diferenca_entrada != null || item.diferenca_saida != null
+        ? `<div>ROTALOG − cartão · Entrada ${diferenca(item.diferenca_entrada)} · Saída ${diferenca(item.diferenca_saida)}</div>`
+        : "";
+      const turnoUnico = item.turnos.length === 1 ? item.turnos[0] : null;
+      const resumo = turnoUnico
+        ? `${horario(turnoUnico.inicio)} → ${horario(turnoUnico.fim)}${!turnoUnico.inicio || !turnoUnico.fim ? " · Turno incompleto" : ""}`
+        : item.turnos.length ? `${item.turnos.length} turnos` : "Serviço vinculado";
+      return `<details>
+        <summary>${resumo} · ${cartao}</summary>
+        ${turnos}<div>${atividade}</div>${comparacao}
+      </details>`;
+    }
+
     function renderComparisonTable(data) {
       const headers = data.headers;
       const gridB = data.grid_boletim;
@@ -1973,7 +2215,7 @@
       // Data + ROTALOG + Boletim + horas
       let groupHtml = `
         <th rowspan="2" style="background:#0f172a;">Data</th>
-        <th rowspan="2" style="background:#0f172a;">ROTALOG</th>
+        <th rowspan="2" style="background:#0f172a;">Espelho ROTALOG</th>
         <th rowspan="2" style="background:#0f172a;">Boletim</th>
         <th colspan="${headers.length}" class="th-boletim">Boletim (Horas Declaradas)</th>
         <th colspan="${headers.length}" class="th-ponto">Ponto (Horas Registradas)</th>
@@ -2013,7 +2255,9 @@
         
         let rowHtml = `<tr>`;
         rowHtml += `<td class="td-date">${dateStr}</td>`;
-        rowHtml += `<td class="td-val">${rotalogStatus}</td>`;
+        rowHtml += `<td class="td-val">${renderEspelhoRotalog(data.espelho_rotalog?.[dateStr], rotalogStatus)}
+          <button type="button" class="btn btnSecondary" data-rhid-dia="${escapeHtml(dateStr)}">Consultar RHiD</button>
+          <div role="status"></div></td>`;
         rowHtml += `<td class="td-boletim-num">${boletimNum}</td>`;
         
         // Boletim valores
@@ -2065,6 +2309,40 @@
       bodyHtml += totHtml;
       
       elements.tableBody.innerHTML = bodyHtml;
+      for (const botao of elements.tableBody.querySelectorAll("[data-rhid-dia]")) {
+        const funcionario = data.employee || state.selectedFuncionario;
+        botao.onclick = async () => {
+          const resultado = botao.nextElementSibling;
+          const dia = botao.dataset.rhidDia;
+          const parametros = new URLSearchParams({employee: funcionario, dia: dia.split("/").reverse().join("-")});
+          botao.disabled = true;
+          resultado.textContent = "Consultando o RHiD…";
+          try {
+            if (!rhidToken) {
+              resultado.textContent = "Entre no RHiD para consultar.";
+              await abrirRhid(funcionario);
+              return;
+            }
+            const ponto = await chamarRhid("dia?" + parametros);
+            const turnos = data.espelho_rotalog?.[dia]?.turnos || [];
+            const partes = [ponto.batidas.length ? "Batidas RHiD · " + ponto.batidas.join(" · ") : "RHiD sem batidas"];
+            for (const [campo, referencia, rotulo] of [["inicio", ponto.entrada, "Entrada"], ["fim", ponto.saida, "Saída"]]) {
+              if (!referencia || !turnos.length || turnos.some(t => !t[campo])) continue;
+              const horarios = turnos.map(t => t[campo]).sort();
+              const horario = campo === "inicio" ? horarios[0] : horarios.at(-1);
+              const minutos = Math.round((Date.parse(horario + "Z") - Date.parse(referencia + "Z")) / 60000);
+              partes.push(`${rotulo} ROTALOG − RHiD · ${minutos > 0 ? "+" : ""}${minutos} min`);
+            }
+            if (partes.length === 1) partes.push("Sem horários correspondentes para calcular a diferença");
+            resultado.textContent = partes.join(" | ");
+          } catch (erro) {
+            resultado.textContent = erro.message;
+            if ([401, 409].includes(erro.status)) await abrirRhid(funcionario);
+          } finally {
+            botao.disabled = false;
+          }
+        };
+      }
       elements.tableContainer.style.display = "block";
     }
 

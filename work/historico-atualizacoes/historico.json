@@ -1,0 +1,6379 @@
+{
+  "consultedAt": "2026-11-25T17:41:59.149233+00:00",
+  "entries": [
+    {
+      "id": "758ef9c513654263b01bdca917d74f8f",
+      "teamKey": "E3V28",
+      "timestamp": "2026-11-25T13:55:46.375000+00:00",
+      "localTime": "25/11/2026 10:55:46",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [],
+      "source": "dds_teams/E3V28/assignment_decisions/758ef9c513654263b01bdca917d74f8f"
+    },
+    {
+      "id": "22ce4dce334041a59d40526b01e32a9e",
+      "teamKey": "E3K91",
+      "timestamp": "2026-11-25T13:55:38.480000+00:00",
+      "localTime": "25/11/2026 10:55:38",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [],
+      "source": "dds_teams/E3K91/assignment_decisions/22ce4dce334041a59d40526b01e32a9e"
+    },
+    {
+      "id": "23206f718cad409196e102a1f9d644d1",
+      "teamKey": "E3B39",
+      "timestamp": "2026-11-25T13:55:29.711000+00:00",
+      "localTime": "25/11/2026 10:55:29",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        }
+      ],
+      "source": "dds_teams/E3B39/assignment_decisions/23206f718cad409196e102a1f9d644d1"
+    },
+    {
+      "id": "397aefe6b990413ab543a98ff602a5c6",
+      "teamKey": "E3389",
+      "timestamp": "2026-11-25T13:55:25.002000+00:00",
+      "localTime": "25/11/2026 10:55:25",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        }
+      ],
+      "source": "dds_teams/E3389/assignment_decisions/397aefe6b990413ab543a98ff602a5c6"
+    },
+    {
+      "id": "a822e701bd744a6fb1ab2ad5e9babd42",
+      "teamKey": "E2277",
+      "timestamp": "2026-11-25T13:55:17.575000+00:00",
+      "localTime": "25/11/2026 10:55:17",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [],
+      "source": "dds_teams/E2277/assignment_decisions/a822e701bd744a6fb1ab2ad5e9babd42"
+    },
+    {
+      "id": "6097a6ef2dbe44db9e7eaecf7ec2155f",
+      "teamKey": "E2151",
+      "timestamp": "2026-11-25T13:52:56.132000+00:00",
+      "localTime": "25/11/2026 10:52:56",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [],
+      "source": "dds_teams/E2151/assignment_decisions/6097a6ef2dbe44db9e7eaecf7ec2155f"
+    },
+    {
+      "id": "3fb60891790d4bfa8d4b72413a01ee0f",
+      "teamKey": "E2148",
+      "timestamp": "2026-11-25T13:52:29.024000+00:00",
+      "localTime": "25/11/2026 10:52:29",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [],
+      "source": "dds_teams/E2148/assignment_decisions/3fb60891790d4bfa8d4b72413a01ee0f"
+    },
+    {
+      "id": "04f67babf79042e1b331cd843d26f8f3",
+      "teamKey": "E2146",
+      "timestamp": "2026-11-25T13:52:21.265000+00:00",
+      "localTime": "25/11/2026 10:52:21",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "MARCOS RUDINEI RIBEIRO DUARTE",
+              "registration": "390542"
+            },
+            {
+              "fullName": "MAICON LUCAS SILVEIRA",
+              "registration": "392613"
+            }
+          ],
+          "after": [
+            {
+              "fullName": "MARCOS RUDINEI RIBEIRO DUARTE",
+              "registration": "390542"
+            },
+            {
+              "fullName": "JEFERSON DA SILVA BAPTISTA",
+              "registration": "397548"
+            }
+          ]
+        }
+      ],
+      "source": "dds_teams/E2146/assignment_decisions/04f67babf79042e1b331cd843d26f8f3"
+    },
+    {
+      "id": "1bdc0ac860f04372b9bef388caf6b7ae",
+      "teamKey": "E4A74",
+      "timestamp": "2026-11-25T13:52:11.487000+00:00",
+      "localTime": "25/11/2026 10:52:11",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCMED"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Santa Helena"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "",
+          "after": "4600025149"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [],
+          "after": [
+            {
+              "fullName": "VALDIR JOSE SCHERER DA ROSA",
+              "registration": "353586"
+            },
+            {
+              "fullName": "DAIANE DA SILVA",
+              "registration": "355201"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E4A74"
+        }
+      ],
+      "source": "dds_teams/E4A74/assignment_decisions/1bdc0ac860f04372b9bef388caf6b7ae"
+    },
+    {
+      "id": "96f22df965c34c07879c7395bd8d416b",
+      "teamKey": "E4A61",
+      "timestamp": "2026-11-25T13:51:41.202000+00:00",
+      "localTime": "25/11/2026 10:51:41",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Foz do Iguaçu"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LEANDRO",
+              "registration": ""
+            },
+            {
+              "fullName": "ELIAS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LEANDRO DIAS DE SOUSA",
+              "registration": "393625"
+            },
+            {
+              "fullName": "ELIAS INACIO CARES",
+              "registration": "392146"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E4A61"
+        }
+      ],
+      "source": "dds_teams/E4A61/assignment_decisions/96f22df965c34c07879c7395bd8d416b"
+    },
+    {
+      "id": "83501955bb184e52bc8c5f278ed6b8ef",
+      "teamKey": "E4A59",
+      "timestamp": "2026-11-25T13:51:06.162000+00:00",
+      "localTime": "25/11/2026 10:51:06",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCPTO"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Pato Branco"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "",
+          "after": "4600025149"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [],
+          "after": [
+            {
+              "fullName": "LUCAS RAFAEL DA SILVA",
+              "registration": "330138"
+            },
+            {
+              "fullName": "LUAN SANTOS FERREIRA",
+              "registration": "386353"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E4A59"
+        }
+      ],
+      "source": "dds_teams/E4A59/assignment_decisions/83501955bb184e52bc8c5f278ed6b8ef"
+    },
+    {
+      "id": "8ba93bd4f9534536a1ac625ee6b908ec",
+      "teamKey": "E4A44",
+      "timestamp": "2026-11-25T13:50:50.898000+00:00",
+      "localTime": "25/11/2026 10:50:50",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCMED"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Medianeira"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "",
+          "after": "4600025149"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "GABRIEL HENRIQUE FAVARETTO ALVES",
+              "registration": ""
+            },
+            {
+              "fullName": "ROBSON CAMARGO PEREIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "GABRIEL H F ALVES",
+              "registration": "385767"
+            },
+            {
+              "fullName": "ROBSON CAMARGO PEREIRA",
+              "registration": "392525"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E4A44"
+        }
+      ],
+      "source": "dds_teams/E4A44/assignment_decisions/8ba93bd4f9534536a1ac625ee6b908ec"
+    },
+    {
+      "id": "39c6413870d34509bcc151301556c54b",
+      "teamKey": "E4A20",
+      "timestamp": "2026-11-25T13:50:27.138000+00:00",
+      "localTime": "25/11/2026 10:50:27",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCFOZ"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Foz do Iguaçu"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [],
+          "after": [
+            {
+              "fullName": "DANIEL FERNANDO WESSNER",
+              "registration": "391572"
+            },
+            {
+              "fullName": "WELINGTON DE SENA",
+              "registration": "394103"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E4A20"
+        }
+      ],
+      "source": "dds_teams/E4A20/assignment_decisions/39c6413870d34509bcc151301556c54b"
+    },
+    {
+      "id": "80a6630e20904b3892218a674755b975",
+      "teamKey": "E4A19",
+      "timestamp": "2026-11-25T13:50:07.664000+00:00",
+      "localTime": "25/11/2026 10:50:07",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCMCR"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Pato Bragado"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600026988",
+          "after": "4600025149"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JOAO PAULO DOS SANTOS",
+              "registration": ""
+            },
+            {
+              "fullName": "SAMUEL CARVALHO DA SILVA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JOAO PAULO DOS SANTOS",
+              "registration": "394628"
+            },
+            {
+              "fullName": "BIANCA FERREIRA DA SILVA",
+              "registration": "395667"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E4A19"
+        }
+      ],
+      "source": "dds_teams/E4A19/assignment_decisions/80a6630e20904b3892218a674755b975"
+    },
+    {
+      "id": "fd340d3f0c6c44b486614e97e0a25d55",
+      "teamKey": "E3Y49",
+      "timestamp": "2026-11-25T13:49:37.978000+00:00",
+      "localTime": "25/11/2026 10:49:37",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCALT"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Altônia"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [],
+          "after": [
+            {
+              "fullName": "REGINALDO DA SILVA BISPO",
+              "registration": "377702"
+            },
+            {
+              "fullName": "CARLOS ALEXANDRE BOREAN PINTO",
+              "registration": "381133"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3Y49"
+        }
+      ],
+      "source": "dds_teams/E3Y49/assignment_decisions/fd340d3f0c6c44b486614e97e0a25d55"
+    },
+    {
+      "id": "cd7775fefded4173974dd6c27cf79755",
+      "teamKey": "E3Y35",
+      "timestamp": "2026-11-25T13:48:39.555000+00:00",
+      "localTime": "25/11/2026 10:48:39",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Pérola"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "DIONATAN CHAGAS DOS SANTOS",
+              "registration": ""
+            },
+            {
+              "fullName": "RODRIGO VIANA DA SILVA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "DIONATAN CHAGAS DOS SANTOS",
+              "registration": "377703"
+            },
+            {
+              "fullName": "RODRIGO VIANA DA SILVA",
+              "registration": "377704"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3Y35"
+        }
+      ],
+      "source": "dds_teams/E3Y35/assignment_decisions/cd7775fefded4173974dd6c27cf79755"
+    },
+    {
+      "id": "57df5df667db4fa5a509caa2a9da9620",
+      "teamKey": "E3X93",
+      "timestamp": "2026-11-25T13:47:55.466000+00:00",
+      "localTime": "25/11/2026 10:47:55",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "VINICIUS ARNOLD DA LUZ",
+              "registration": ""
+            },
+            {
+              "fullName": "VALDEMIR CAMILO DIESEL",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "VINICIUS ARNOLD DA LUZ",
+              "registration": "357781"
+            },
+            {
+              "fullName": "SAMUEL CARVALHO DA SILVA",
+              "registration": "394627"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X93"
+        }
+      ],
+      "source": "dds_teams/E3X93/assignment_decisions/57df5df667db4fa5a509caa2a9da9620"
+    },
+    {
+      "id": "026e7f43068b4a40a32cfe59d1651e09",
+      "teamKey": "E3X92",
+      "timestamp": "2026-11-25T13:47:47.140000+00:00",
+      "localTime": "25/11/2026 10:47:47",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JOÃO PAULO DOS SANTOS ORO",
+              "registration": ""
+            },
+            {
+              "fullName": "ANDRE LUCAS DOS SANTOS ORO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ANDRE LUCAS DOS SANTOS ORO",
+              "registration": "357669"
+            },
+            {
+              "fullName": "LUIZ GUSTAVO DOS SANTOS ORO",
+              "registration": "347736"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X92"
+        }
+      ],
+      "source": "dds_teams/E3X92/assignment_decisions/026e7f43068b4a40a32cfe59d1651e09"
+    },
+    {
+      "id": "23bba4d8c4db4b2d98dabb0373edba3d",
+      "teamKey": "E3X91",
+      "timestamp": "2026-11-25T13:47:39.033000+00:00",
+      "localTime": "25/11/2026 10:47:39",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "VALDEMAR SILVEIRA DOS SANTOS",
+              "registration": ""
+            },
+            {
+              "fullName": "RUAN PABLO ZWARICZ DOS SANTOS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "VALDEMAR SILVEIRA DOS SANTOS",
+              "registration": "359663"
+            },
+            {
+              "fullName": "RUAN PABLO ZWARICZ DOS SANTOS",
+              "registration": "386268"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X91"
+        }
+      ],
+      "source": "dds_teams/E3X91/assignment_decisions/23bba4d8c4db4b2d98dabb0373edba3d"
+    },
+    {
+      "id": "a4ee458e3fdf44f294aba1b83bd69ce0",
+      "teamKey": "E3X90",
+      "timestamp": "2026-11-25T13:47:30.217000+00:00",
+      "localTime": "25/11/2026 10:47:30",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "VALDECIR LUIS DA ROSA",
+              "registration": ""
+            },
+            {
+              "fullName": "ITALO FARIAS FERREIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "VALDECIR LUIS DA ROSA",
+              "registration": "356883"
+            },
+            {
+              "fullName": "ITALO FARIAS FERREIRA",
+              "registration": "392616"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X90"
+        }
+      ],
+      "source": "dds_teams/E3X90/assignment_decisions/a4ee458e3fdf44f294aba1b83bd69ce0"
+    },
+    {
+      "id": "cd576178c3834530869972f9f5069b0c",
+      "teamKey": "E3X89",
+      "timestamp": "2026-11-25T13:47:21.545000+00:00",
+      "localTime": "25/11/2026 10:47:21",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCMCR",
+          "after": "BSCTDO"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "EDSON DE FREITAS COSTA DE FREITAS COSTA",
+              "registration": ""
+            },
+            {
+              "fullName": "EDILSON BERNADINHO DA SILVA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "EDSON DE FREITAS COSTA",
+              "registration": "357487"
+            },
+            {
+              "fullName": "EDILSON BERNARDINO DA SILVA",
+              "registration": "376774"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X89"
+        }
+      ],
+      "source": "dds_teams/E3X89/assignment_decisions/cd576178c3834530869972f9f5069b0c"
+    },
+    {
+      "id": "7cccb09436214f12bba4d98a3f848210",
+      "teamKey": "E3X88",
+      "timestamp": "2026-11-25T13:47:07.186000+00:00",
+      "localTime": "25/11/2026 10:47:07",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "REGINALDO ASSUMPCAO",
+              "registration": ""
+            },
+            {
+              "fullName": "GILDECSON FERNANDES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "REGINALDO ASSUMPCAO",
+              "registration": "378447"
+            },
+            {
+              "fullName": "MAYCOM DE MORAES MILBRAT",
+              "registration": "360117"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X88"
+        }
+      ],
+      "source": "dds_teams/E3X88/assignment_decisions/7cccb09436214f12bba4d98a3f848210"
+    },
+    {
+      "id": "fed1f36ee02b4f49a8aa0a8c3cf6773f",
+      "teamKey": "E3X87",
+      "timestamp": "2026-11-25T13:46:58.333000+00:00",
+      "localTime": "25/11/2026 10:46:58",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCFBL",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "FERNANDO DA SILVA",
+              "registration": ""
+            },
+            {
+              "fullName": "YAN ALMEIDA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "YAN CARLOS DE ALMEIDA",
+              "registration": "334285"
+            },
+            {
+              "fullName": "FERNANDO DA SILVA",
+              "registration": "380319"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X87"
+        }
+      ],
+      "source": "dds_teams/E3X87/assignment_decisions/fed1f36ee02b4f49a8aa0a8c3cf6773f"
+    },
+    {
+      "id": "a023109a46c04c12bbf31ff397984d3f",
+      "teamKey": "E3X86",
+      "timestamp": "2026-11-25T13:46:47.528000+00:00",
+      "localTime": "25/11/2026 10:46:47",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCFBL"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "MARCELO DALMAS",
+              "registration": ""
+            },
+            {
+              "fullName": "GIOVANE DOS SANTOS NUNES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "MARCELO DALMAS",
+              "registration": "357488"
+            },
+            {
+              "fullName": "GIOVANE DOS SANTOS NUNES",
+              "registration": "357489"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X86"
+        }
+      ],
+      "source": "dds_teams/E3X86/assignment_decisions/a023109a46c04c12bbf31ff397984d3f"
+    },
+    {
+      "id": "4f912c01087b4bafb795322b5c760852",
+      "teamKey": "E3X83",
+      "timestamp": "2026-11-25T13:46:39.471000+00:00",
+      "localTime": "25/11/2026 10:46:39",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ATAIDES ALEXANDRE DOS SANTOS DUTRA",
+              "registration": ""
+            },
+            {
+              "fullName": "MATHEUS RIBEIRO DA SILVA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ATAIDES A S DUTRA",
+              "registration": "336947"
+            },
+            {
+              "fullName": "MATHEUS RIBEIRO DA SILVA",
+              "registration": "334939"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X83"
+        }
+      ],
+      "source": "dds_teams/E3X83/assignment_decisions/4f912c01087b4bafb795322b5c760852"
+    },
+    {
+      "id": "1efdc89ee089490a834c19363beda094",
+      "teamKey": "E3X82",
+      "timestamp": "2026-11-25T13:46:29.105000+00:00",
+      "localTime": "25/11/2026 10:46:29",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ARLEI TRENTIN",
+              "registration": ""
+            },
+            {
+              "fullName": "CARLOS DANIEL DOS SANTOS LIMA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ARLEI TRENTIN",
+              "registration": "357486"
+            },
+            {
+              "fullName": "CARLOS DANIEL DOS SANTOS LIMA",
+              "registration": "397351"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X82"
+        }
+      ],
+      "source": "dds_teams/E3X82/assignment_decisions/1efdc89ee089490a834c19363beda094"
+    },
+    {
+      "id": "9491d3ada55643d3bc32f930dd051a8b",
+      "teamKey": "E3X38",
+      "timestamp": "2026-11-25T13:46:19.320000+00:00",
+      "localTime": "25/11/2026 10:46:19",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "DIONISIO ALAN MACHINISKI",
+              "registration": ""
+            },
+            {
+              "fullName": "TIAGO VINICIUS DA SILVA SVENAR",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "DIONISIO ALAN MACHINISKI",
+              "registration": "391521"
+            },
+            {
+              "fullName": "TIAGO VINICIUS DA SILVA SVENAR",
+              "registration": "392151"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X38"
+        }
+      ],
+      "source": "dds_teams/E3X38/assignment_decisions/9491d3ada55643d3bc32f930dd051a8b"
+    },
+    {
+      "id": "117067e2bf204ef0a18d2c9b39c40926",
+      "teamKey": "E3X32",
+      "timestamp": "2026-11-25T13:46:07.878000+00:00",
+      "localTime": "25/11/2026 10:46:07",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCCIT"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "CLEMIRSSOM ASSUMPCAO",
+              "registration": ""
+            },
+            {
+              "fullName": "CARLOS H N NASCIMENTO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "CLEMIRSSON ASSUMPCAO",
+              "registration": "380471"
+            },
+            {
+              "fullName": "JOILSON SEIXAS OLIVEIRA",
+              "registration": "382989"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X32"
+        }
+      ],
+      "source": "dds_teams/E3X32/assignment_decisions/117067e2bf204ef0a18d2c9b39c40926"
+    },
+    {
+      "id": "ddadd72293694bd38694edf3cf9be966",
+      "teamKey": "E3X12",
+      "timestamp": "2026-11-25T13:45:56.882000+00:00",
+      "localTime": "25/11/2026 10:45:56",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "PEDRO SIDNEI DE MORAES",
+              "registration": ""
+            },
+            {
+              "fullName": "MACIEL DE QUADROS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "MACIEL DE QUADROS",
+              "registration": "380657"
+            },
+            {
+              "fullName": "PEDRO SIDNEI MORAES",
+              "registration": "388134"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3X12"
+        }
+      ],
+      "source": "dds_teams/E3X12/assignment_decisions/ddadd72293694bd38694edf3cf9be966"
+    },
+    {
+      "id": "c245e8ce6101483298f5132926215bcc",
+      "teamKey": "E3W00",
+      "timestamp": "2026-11-25T13:45:47.447000+00:00",
+      "localTime": "25/11/2026 10:45:47",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "FABRÍCIO MORETTO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "FABRICIO MORETTO",
+              "registration": "372397"
+            },
+            {
+              "fullName": "ANDERSON GRABIN DA SILVA",
+              "registration": "392149"
+            }
+          ]
+        }
+      ],
+      "source": "dds_teams/E3W00/assignment_decisions/c245e8ce6101483298f5132926215bcc"
+    },
+    {
+      "id": "3b7b32c2e98844c9a0536e4d1036e5ef",
+      "teamKey": "E3V75",
+      "timestamp": "2026-11-25T13:45:41.910000+00:00",
+      "localTime": "25/11/2026 10:45:41",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCRZA",
+          "after": "PSSAE"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LEANDRO CABRAL DIAS",
+              "registration": ""
+            },
+            {
+              "fullName": "SAVYO DAVIS BLICK",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LEANDRO CABRAL DIAS",
+              "registration": "390942"
+            },
+            {
+              "fullName": "SAVYO DAVIS BLICK",
+              "registration": "391872"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V75"
+        }
+      ],
+      "source": "dds_teams/E3V75/assignment_decisions/3b7b32c2e98844c9a0536e4d1036e5ef"
+    },
+    {
+      "id": "bec7927eea6046a7855974d5573a29c4",
+      "teamKey": "E3V68",
+      "timestamp": "2026-11-25T13:45:32.222000+00:00",
+      "localTime": "25/11/2026 10:45:32",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "CARLOS DANIEL DOS SANTOS LIMA",
+              "registration": ""
+            },
+            {
+              "fullName": "SAMUEL CARVALHO DA SILVA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "NILMAR W D SANTOS",
+              "registration": "393560"
+            },
+            {
+              "fullName": "EDUARDO VITORIO FERGUTZ MORAES",
+              "registration": "389719"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V68"
+        }
+      ],
+      "source": "dds_teams/E3V68/assignment_decisions/bec7927eea6046a7855974d5573a29c4"
+    },
+    {
+      "id": "d32723b26caf43868432af9767ebbc5a",
+      "teamKey": "E3V66",
+      "timestamp": "2026-11-25T13:45:20.061000+00:00",
+      "localTime": "25/11/2026 10:45:20",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "FABRÍCIO MORETTO",
+              "registration": ""
+            },
+            {
+              "fullName": "ALISSON DHIONI HENQE",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JOAO CARLOS ANTUNES",
+              "registration": "377760"
+            },
+            {
+              "fullName": "EVERTON DA SILVA DE JESUS",
+              "registration": "385965"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V66"
+        }
+      ],
+      "source": "dds_teams/E3V66/assignment_decisions/d32723b26caf43868432af9767ebbc5a"
+    },
+    {
+      "id": "803dba2366fc431da7ed615fb2271b93",
+      "teamKey": "E3V65",
+      "timestamp": "2026-11-25T13:45:05.243000+00:00",
+      "localTime": "25/11/2026 10:45:05",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPGO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Ponta Grossa",
+          "after": "Marmeleiro"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUCAS CESAR",
+              "registration": ""
+            },
+            {
+              "fullName": "GUILHERME TOMAS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LUCAS CESAR TOMAS GONCALVES",
+              "registration": "393252"
+            },
+            {
+              "fullName": "GUILHERME A T GONCALVES",
+              "registration": "388612"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V65"
+        }
+      ],
+      "source": "dds_teams/E3V65/assignment_decisions/803dba2366fc431da7ed615fb2271b93"
+    },
+    {
+      "id": "062089f1844f49a4acbdd4e34b4c9818",
+      "teamKey": "E3V58",
+      "timestamp": "2026-11-25T13:44:44.154000+00:00",
+      "localTime": "25/11/2026 10:44:44",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCRZA",
+          "after": "PSSAE"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "CLEVERSON PUTON",
+              "registration": ""
+            },
+            {
+              "fullName": "MIGUEL ANGEL MACHADO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "CLEVERSON PUTON",
+              "registration": "391516"
+            },
+            {
+              "fullName": "MIGUEL ANGEL MACHADO",
+              "registration": "390940"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V58"
+        }
+      ],
+      "source": "dds_teams/E3V58/assignment_decisions/062089f1844f49a4acbdd4e34b4c9818"
+    },
+    {
+      "id": "dc8e1eaeb18a4fa89a9c0d6b9a803c4d",
+      "teamKey": "E3V57",
+      "timestamp": "2026-11-25T13:44:34.902000+00:00",
+      "localTime": "25/11/2026 10:44:34",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "GABRIEL ALBERTO VIDAL FABICH",
+              "registration": ""
+            },
+            {
+              "fullName": "BRUNO DOS SANTOS FAGUNDES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "GABRIEL ALBERTO VIDAL FABICH",
+              "registration": "367809"
+            },
+            {
+              "fullName": "LUIZ EDUARDO SCHMATZ",
+              "registration": "392618"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V57"
+        }
+      ],
+      "source": "dds_teams/E3V57/assignment_decisions/dc8e1eaeb18a4fa89a9c0d6b9a803c4d"
+    },
+    {
+      "id": "edfe133565de4bd18dd048b82e4ad55f",
+      "teamKey": "E3V56",
+      "timestamp": "2026-11-25T13:44:27.609000+00:00",
+      "localTime": "25/11/2026 10:44:27",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCTDO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUCAS A G LIMA",
+              "registration": ""
+            },
+            {
+              "fullName": "FABIO DE SOUZA XAVIER",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LUCAS A G LIMA",
+              "registration": "391518"
+            },
+            {
+              "fullName": "REGIS PEREIRA DE SOUZA",
+              "registration": "393237"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V56"
+        }
+      ],
+      "source": "dds_teams/E3V56/assignment_decisions/edfe133565de4bd18dd048b82e4ad55f"
+    },
+    {
+      "id": "7206b4ae912c453e87f9442546c4d146",
+      "teamKey": "E3V55",
+      "timestamp": "2026-11-25T13:44:19.193000+00:00",
+      "localTime": "25/11/2026 10:44:19",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCTDO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "CARLOS ALENCAR",
+              "registration": ""
+            },
+            {
+              "fullName": "PABLO DALBERTO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "CARLOS ALENCAR FERREIRA SEIDA",
+              "registration": "391120"
+            },
+            {
+              "fullName": "PABLO N S DALBERTO",
+              "registration": "391519"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V55"
+        }
+      ],
+      "source": "dds_teams/E3V55/assignment_decisions/7206b4ae912c453e87f9442546c4d146"
+    },
+    {
+      "id": "8c8f304dc0104a4c9c4b1c8edd3aaef0",
+      "teamKey": "E3V36",
+      "timestamp": "2026-11-25T13:44:10.048000+00:00",
+      "localTime": "25/11/2026 10:44:10",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPGO",
+          "after": "PSSAE"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Fernandes Pinheiro - Angaí",
+          "after": "Santo Antônio do Sudoeste"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JANILSON LEANDRO GUALBERTO",
+              "registration": ""
+            },
+            {
+              "fullName": "DOUGLAS FELIPE",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JANILSON L G GONCALVES",
+              "registration": "389754"
+            },
+            {
+              "fullName": "DOUGLAS FELIPE JOVELIANOS",
+              "registration": "392620"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V36"
+        }
+      ],
+      "source": "dds_teams/E3V36/assignment_decisions/8c8f304dc0104a4c9c4b1c8edd3aaef0"
+    },
+    {
+      "id": "bb89c02d8ef840b0bf3003d95d8b427f",
+      "teamKey": "E3V35",
+      "timestamp": "2026-11-25T13:43:35.737000+00:00",
+      "localTime": "25/11/2026 10:43:35",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JEFERSON PESSETTE",
+              "registration": ""
+            },
+            {
+              "fullName": "IDIVANE DE OLIVEIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JEFERSON PESSETTE",
+              "registration": "387483"
+            },
+            {
+              "fullName": "IDIVANE DE OLIVEIRA",
+              "registration": "390536"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V35"
+        }
+      ],
+      "source": "dds_teams/E3V35/assignment_decisions/bb89c02d8ef840b0bf3003d95d8b427f"
+    },
+    {
+      "id": "869a30625c204f379c385121f822939d",
+      "teamKey": "E3V28",
+      "timestamp": "2026-11-25T13:43:25.236000+00:00",
+      "localTime": "25/11/2026 10:43:25",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ALEK TAILO SCHMIDT FORTES",
+              "registration": ""
+            },
+            {
+              "fullName": "TIMOTEO DAL BOSCO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "TIMOTEO DAL BOSCO",
+              "registration": "368854"
+            },
+            {
+              "fullName": "WAGNER SERATTO",
+              "registration": "399154"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V28"
+        }
+      ],
+      "source": "dds_teams/E3V28/assignment_decisions/869a30625c204f379c385121f822939d"
+    },
+    {
+      "id": "d02613ea8dc64e4ebbcbd79f5cb768ab",
+      "teamKey": "E3V00",
+      "timestamp": "2026-11-25T13:43:17.253000+00:00",
+      "localTime": "25/11/2026 10:43:17",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "EDSON RAFAEL RIBEIRO",
+              "registration": ""
+            },
+            {
+              "fullName": "EGUINALDO CAETANO DE LIMA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "EDSON RAFAEL RIBEIRO",
+              "registration": "388345"
+            },
+            {
+              "fullName": "EGUINALDO CAETANO DE LIMA",
+              "registration": "388699"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3V00"
+        }
+      ],
+      "source": "dds_teams/E3V00/assignment_decisions/d02613ea8dc64e4ebbcbd79f5cb768ab"
+    },
+    {
+      "id": "07faabbadf594aed851319de62848036",
+      "teamKey": "E3U90",
+      "timestamp": "2026-11-25T13:43:06.978000+00:00",
+      "localTime": "25/11/2026 10:43:06",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCFBL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ROBERT RENAN DA SILVA CARLESSO",
+              "registration": ""
+            },
+            {
+              "fullName": "MARCIO LUIZ GOMES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ROBERT RENAN DA SILVA CARLESSO",
+              "registration": "354291"
+            },
+            {
+              "fullName": "MARCIO LUIZ GOMES",
+              "registration": "392267"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3U90"
+        }
+      ],
+      "source": "dds_teams/E3U90/assignment_decisions/07faabbadf594aed851319de62848036"
+    },
+    {
+      "id": "e22cc7f30ada4b51a5a1d015c625afee",
+      "teamKey": "E3U86",
+      "timestamp": "2026-11-25T13:42:55.162000+00:00",
+      "localTime": "25/11/2026 10:42:55",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "WESLEY VITOR DE SOUZA",
+              "registration": ""
+            },
+            {
+              "fullName": "NOEL VITOR DA CRUZ",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "WESLEY VITOR DE SOUZA",
+              "registration": "377866"
+            },
+            {
+              "fullName": "NOEL VITOR DA CRUZ",
+              "registration": "377865"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3U86"
+        }
+      ],
+      "source": "dds_teams/E3U86/assignment_decisions/e22cc7f30ada4b51a5a1d015c625afee"
+    },
+    {
+      "id": "780d295ed5f642f5b89e3640a9115290",
+      "teamKey": "E3U79",
+      "timestamp": "2026-11-25T13:42:44.006000+00:00",
+      "localTime": "25/11/2026 10:42:44",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ROMUALDO DZIURKOSKI",
+              "registration": ""
+            },
+            {
+              "fullName": "JUSSARA FERNANDES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ROMUALDO DZIURKOSK",
+              "registration": "336949"
+            },
+            {
+              "fullName": "JUSSSARA FERNANDES",
+              "registration": "336948"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3U79"
+        }
+      ],
+      "source": "dds_teams/E3U79/assignment_decisions/780d295ed5f642f5b89e3640a9115290"
+    },
+    {
+      "id": "3e9275d8bc2b4653babc2a25623f6be9",
+      "teamKey": "E3U76",
+      "timestamp": "2026-11-25T13:42:33.918000+00:00",
+      "localTime": "25/11/2026 10:42:33",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCLJS",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "WAGNER FARIAS",
+              "registration": ""
+            },
+            {
+              "fullName": "GABRIEL MORAES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "GABRIEL DE MORAES",
+              "registration": "336958"
+            },
+            {
+              "fullName": "ANDREI GARDACHO DA SILVA",
+              "registration": "397357"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3U76"
+        }
+      ],
+      "source": "dds_teams/E3U76/assignment_decisions/3e9275d8bc2b4653babc2a25623f6be9"
+    },
+    {
+      "id": "aa29dddb665f47c38a35284c798aff65",
+      "teamKey": "E3U00",
+      "timestamp": "2026-11-25T13:42:22.750000+00:00",
+      "localTime": "25/11/2026 10:42:22",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JEAN CARLOS BONETE OADAK",
+              "registration": ""
+            },
+            {
+              "fullName": "ROSANGELA NUNES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JEAN CARLOS BONETE OADAK",
+              "registration": "388135"
+            },
+            {
+              "fullName": "ROSANGELA NUNES",
+              "registration": "388143"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3U00"
+        }
+      ],
+      "source": "dds_teams/E3U00/assignment_decisions/aa29dddb665f47c38a35284c798aff65"
+    },
+    {
+      "id": "94136552c044429396ee8c6cbdf984c4",
+      "teamKey": "E3T99",
+      "timestamp": "2026-11-25T13:42:11.317000+00:00",
+      "localTime": "25/11/2026 10:42:11",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCFOZ",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "DANIEL FERNANDO WESSNER",
+              "registration": ""
+            },
+            {
+              "fullName": "ELIAS INACIO CARES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "CARLOS CORDEIRO DE LIMA JUNIOR",
+              "registration": "392966"
+            },
+            {
+              "fullName": "WILLIAN LUCAS PEREIRA",
+              "registration": "397083"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3T99"
+        }
+      ],
+      "source": "dds_teams/E3T99/assignment_decisions/94136552c044429396ee8c6cbdf984c4"
+    },
+    {
+      "id": "83f0f8a246634cdb8e7fa1c8a88c35ed",
+      "teamKey": "E3T23",
+      "timestamp": "2026-11-25T13:42:00.780000+00:00",
+      "localTime": "25/11/2026 10:42:00",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "PSSAE"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Santo Antônio do Sudoeste"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "SAMUEL  SILVA",
+              "registration": ""
+            },
+            {
+              "fullName": "DANIELKLAVIK",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "DANIEL VICTOR CLAVIK",
+              "registration": "337098"
+            },
+            {
+              "fullName": "SAMUEL VIEIRA SILVA",
+              "registration": "390358"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3T23"
+        }
+      ],
+      "source": "dds_teams/E3T23/assignment_decisions/83f0f8a246634cdb8e7fa1c8a88c35ed"
+    },
+    {
+      "id": "3aa6d0bc5309419aba16d5094a577e07",
+      "teamKey": "E3T06",
+      "timestamp": "2026-11-25T13:41:24.910000+00:00",
+      "localTime": "25/11/2026 10:41:24",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "CLAUDINEI DE JESUS STEINER 379580",
+              "registration": ""
+            },
+            {
+              "fullName": "ANDERSON GRABIN DA SILVA 388541",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "CLAUDINEI DE JESUS STEINER",
+              "registration": "386060"
+            },
+            {
+              "fullName": "IAGO V O SILVA",
+              "registration": "385967"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3T06"
+        }
+      ],
+      "source": "dds_teams/E3T06/assignment_decisions/3aa6d0bc5309419aba16d5094a577e07"
+    },
+    {
+      "id": "9310389c46f74538a035d69425d0fa82",
+      "teamKey": "E3T05",
+      "timestamp": "2026-11-25T13:41:15.976000+00:00",
+      "localTime": "25/11/2026 10:41:15",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCFBL",
+          "after": "PSNVP"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "EZEQUIEL SOARES DA SILVA",
+              "registration": ""
+            },
+            {
+              "fullName": "VAGNEI LOUREIRO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "EZEQUIEL SOARES DA SILVA",
+              "registration": "391567"
+            },
+            {
+              "fullName": "VAGNEI LOUREIRO",
+              "registration": "393057"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3T05"
+        }
+      ],
+      "source": "dds_teams/E3T05/assignment_decisions/9310389c46f74538a035d69425d0fa82"
+    },
+    {
+      "id": "14b5f9a3c61b4065bc05bc15b87e643a",
+      "teamKey": "E3S06",
+      "timestamp": "2026-11-25T13:41:05.775000+00:00",
+      "localTime": "25/11/2026 10:41:05",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "BRENDON K Z SANTOS",
+              "registration": ""
+            },
+            {
+              "fullName": "RODRIGO DE OLIVEIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "BRENDON K Z SANTOS",
+              "registration": "390654"
+            },
+            {
+              "fullName": "RODRIGO DE OLIVEIRA",
+              "registration": "376279"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3S06"
+        }
+      ],
+      "source": "dds_teams/E3S06/assignment_decisions/14b5f9a3c61b4065bc05bc15b87e643a"
+    },
+    {
+      "id": "9cc584db2ff5465c9952099f92f92e12",
+      "teamKey": "E3S04",
+      "timestamp": "2026-11-25T13:40:56.090000+00:00",
+      "localTime": "25/11/2026 10:40:56",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "IVAN LUIS BARBOSA GOMES",
+              "registration": ""
+            },
+            {
+              "fullName": "LUIZ",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LUIZ FERNANDO DE RAMOS",
+              "registration": "371578"
+            },
+            {
+              "fullName": "JONAS BORGES MARCOS",
+              "registration": "392615"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3S04"
+        }
+      ],
+      "source": "dds_teams/E3S04/assignment_decisions/9cc584db2ff5465c9952099f92f92e12"
+    },
+    {
+      "id": "f065fb42738d4bc4b52e9af68cb120dc",
+      "teamKey": "E3S03",
+      "timestamp": "2026-11-25T13:40:40.146000+00:00",
+      "localTime": "25/11/2026 10:40:40",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCTEL",
+          "after": "BSCMED"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Tibagi",
+          "after": "Medianeira"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "VALDINEI DOS ANJOS DA SILVA",
+              "registration": ""
+            },
+            {
+              "fullName": "JOHN EVERTON MENEGUELLO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "SAULO V S DALBERTO",
+              "registration": "395205"
+            },
+            {
+              "fullName": "MURILO D O MAGALHAES",
+              "registration": "336955"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3S03"
+        }
+      ],
+      "source": "dds_teams/E3S03/assignment_decisions/f065fb42738d4bc4b52e9af68cb120dc"
+    },
+    {
+      "id": "51e7184a6e0f4edbaae2519d17447dd1",
+      "teamKey": "E3P31",
+      "timestamp": "2026-11-25T13:39:37.141000+00:00",
+      "localTime": "25/11/2026 10:39:37",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "RAIMUNDO JOSE FERRAZ",
+              "registration": ""
+            },
+            {
+              "fullName": "GILBERTO DA SILVA DIAS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "RAIMUNDO JOSE FERRAZ",
+              "registration": "353660"
+            },
+            {
+              "fullName": "GILBERTO DA SILVA DIAS",
+              "registration": "372142"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3P31"
+        }
+      ],
+      "source": "dds_teams/E3P31/assignment_decisions/51e7184a6e0f4edbaae2519d17447dd1"
+    },
+    {
+      "id": "f1dc334ca92744c2a6ad7d1ceb11d938",
+      "teamKey": "E3P29",
+      "timestamp": "2026-11-25T13:39:28.026000+00:00",
+      "localTime": "25/11/2026 10:39:28",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "FELIPE DA SILVA FORTUNATO",
+              "registration": ""
+            },
+            {
+              "fullName": "ELIAS MORAS DA SILVA SANTOS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "FELIPE DA SILVA FORTUNATO",
+              "registration": "390994"
+            },
+            {
+              "fullName": "ELIAS MORAS DA SILVA SANTOS",
+              "registration": "390995"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3P29"
+        }
+      ],
+      "source": "dds_teams/E3P29/assignment_decisions/f1dc334ca92744c2a6ad7d1ceb11d938"
+    },
+    {
+      "id": "a267e1c591d74c2e81165ef226d93ca9",
+      "teamKey": "E3P28",
+      "timestamp": "2026-11-25T13:39:17.983000+00:00",
+      "localTime": "25/11/2026 10:39:17",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ADÃO JOSE MECIANO",
+              "registration": ""
+            },
+            {
+              "fullName": "ANDERSON MOHRR ROSA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ADAO JOSE MECIANO",
+              "registration": "391118"
+            },
+            {
+              "fullName": "ANDERSON MOHRR ROSA",
+              "registration": "390540"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3P28"
+        }
+      ],
+      "source": "dds_teams/E3P28/assignment_decisions/a267e1c591d74c2e81165ef226d93ca9"
+    },
+    {
+      "id": "d86eaba93ce1458582e2848a71e6542d",
+      "teamKey": "E3P21",
+      "timestamp": "2026-11-25T13:39:06.676000+00:00",
+      "localTime": "25/11/2026 10:39:06",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "DEIVID PATRIK MARCOS",
+              "registration": ""
+            },
+            {
+              "fullName": "WILLIAM DA SILVA DE SOUZA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "DEIVID PATRICK MARCOS",
+              "registration": "353273"
+            },
+            {
+              "fullName": "WILLIAN DA SILVA DE SOUZA",
+              "registration": "378423"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3P21"
+        }
+      ],
+      "source": "dds_teams/E3P21/assignment_decisions/d86eaba93ce1458582e2848a71e6542d"
+    },
+    {
+      "id": "fa6ab7978134415fb08b9a7af5079543",
+      "teamKey": "E3P20",
+      "timestamp": "2026-11-25T13:38:57.165000+00:00",
+      "localTime": "25/11/2026 10:38:57",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "PABLO HENRIQUE CAMERA",
+              "registration": ""
+            },
+            {
+              "fullName": "JEREMIAS CANTÃO DE BRITO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ADEMIR MISKI RODRIGUES",
+              "registration": "391197"
+            },
+            {
+              "fullName": "RINALDO DE OLIVEIRA AGUERO",
+              "registration": "390534"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3P20"
+        }
+      ],
+      "source": "dds_teams/E3P20/assignment_decisions/fa6ab7978134415fb08b9a7af5079543"
+    },
+    {
+      "id": "54f01b7d12294ca5906e2f4187e5f91e",
+      "teamKey": "E3P14",
+      "timestamp": "2026-11-25T13:38:45.478000+00:00",
+      "localTime": "25/11/2026 10:38:45",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "WELLINGTON JAIR SEFERINO BENTO",
+              "registration": ""
+            },
+            {
+              "fullName": "WILLIAM FERNANDO FERREIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "WELLINGTON JAIR SEFERINO BENTO",
+              "registration": "391701"
+            },
+            {
+              "fullName": "WILLIAN FERNANDO FERREIRA",
+              "registration": "391566"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3P14"
+        }
+      ],
+      "source": "dds_teams/E3P14/assignment_decisions/54f01b7d12294ca5906e2f4187e5f91e"
+    },
+    {
+      "id": "12b021f8641d458f8b230fed3a317d9b",
+      "teamKey": "E3P03",
+      "timestamp": "2026-11-25T13:38:33+00:00",
+      "localTime": "25/11/2026 10:38:33",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCLJS",
+          "after": "PSQDI"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LEONIR RODRIGUES",
+              "registration": ""
+            },
+            {
+              "fullName": "ADAIR DE ANDRADE FURQUIM",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LEONIR RODRIGUES",
+              "registration": "345503"
+            },
+            {
+              "fullName": "ADAIR DE ANDRADE FURQUIM",
+              "registration": "378424"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3P03"
+        }
+      ],
+      "source": "dds_teams/E3P03/assignment_decisions/12b021f8641d458f8b230fed3a317d9b"
+    },
+    {
+      "id": "ef6685c03aa54980a855ae010d0f7d5e",
+      "teamKey": "E3P01",
+      "timestamp": "2026-11-25T13:38:23.960000+00:00",
+      "localTime": "25/11/2026 10:38:23",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "THIAGO TRANCOSO DA SILVA",
+              "registration": ""
+            },
+            {
+              "fullName": "JHONATAN GABRIEL DE ANDRADE TABORDA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JHONATAN G A TABORDA",
+              "registration": "389709"
+            },
+            {
+              "fullName": "THIAGO TRANCOSO DA SILVA",
+              "registration": "391702"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3P01"
+        }
+      ],
+      "source": "dds_teams/E3P01/assignment_decisions/ef6685c03aa54980a855ae010d0f7d5e"
+    },
+    {
+      "id": "908d2522bd6a41a1af69ec630097aa79",
+      "teamKey": "E3M48",
+      "timestamp": "2026-11-25T13:38:12.222000+00:00",
+      "localTime": "25/11/2026 10:38:12",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "FRANCISCO BELTRÃO"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [],
+          "after": [
+            {
+              "fullName": "ALEK TAILO SCHMIDT FORTES",
+              "registration": "393183"
+            },
+            {
+              "fullName": "ARIEL FERNANDES",
+              "registration": "391905"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3M48"
+        }
+      ],
+      "source": "dds_teams/E3M48/assignment_decisions/908d2522bd6a41a1af69ec630097aa79"
+    },
+    {
+      "id": "c270f50462e4482292c8f22134dbd89f",
+      "teamKey": "E3K95",
+      "timestamp": "2026-11-25T13:37:38.400000+00:00",
+      "localTime": "25/11/2026 10:37:38",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "São João"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "TALISSON LUIZ AUGUSTO",
+              "registration": ""
+            },
+            {
+              "fullName": "VITOR FELIPE",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "TALISSON LUIZ AUGUSTO",
+              "registration": "392143"
+            },
+            {
+              "fullName": "VITOR FELIPE DE OLIVEIRA",
+              "registration": "392619"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3K95"
+        }
+      ],
+      "source": "dds_teams/E3K95/assignment_decisions/c270f50462e4482292c8f22134dbd89f"
+    },
+    {
+      "id": "bbe35628b39a41148e9246720bf050a4",
+      "teamKey": "E3K92",
+      "timestamp": "2026-11-25T13:36:49.251000+00:00",
+      "localTime": "25/11/2026 10:36:49",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUCAS NOVAKOSKI DOS SANTOS",
+              "registration": ""
+            },
+            {
+              "fullName": "REINALDO JOSE NEVES PENNA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "REINALDO JOSE NEVES PENNA",
+              "registration": "370356"
+            },
+            {
+              "fullName": "LUCAS NOVAKOSKI DOS SANTOS",
+              "registration": "356879"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3K92"
+        }
+      ],
+      "source": "dds_teams/E3K92/assignment_decisions/bbe35628b39a41148e9246720bf050a4"
+    },
+    {
+      "id": "150a7c2a2a09436a8ad3726577b3df3a",
+      "teamKey": "E3K91",
+      "timestamp": "2026-11-25T13:36:39.918000+00:00",
+      "localTime": "25/11/2026 10:36:39",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCMED"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600025149",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUCAS RAFAEL DA SILVA",
+              "registration": ""
+            },
+            {
+              "fullName": "LUAN SANTOS FERREIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "SAULO V S DALBERTO",
+              "registration": "395205"
+            },
+            {
+              "fullName": "MURILO D O MAGALHAES",
+              "registration": "336955"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3K91"
+        }
+      ],
+      "source": "dds_teams/E3K91/assignment_decisions/150a7c2a2a09436a8ad3726577b3df3a"
+    },
+    {
+      "id": "dcf37c97bf5a453db77d6eb87b055688",
+      "teamKey": "E3K81",
+      "timestamp": "2026-11-25T13:36:14.992000+00:00",
+      "localTime": "25/11/2026 10:36:14",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCUVI",
+          "after": "BSCFBL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600025149",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "GABRIEL HENRIQUE FAVARETTO ALVES",
+              "registration": ""
+            },
+            {
+              "fullName": "ROBSON CAMARGO PEREIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "WILLIAN F O ROSARIO",
+              "registration": "386906"
+            },
+            {
+              "fullName": "UELITON ENRIQUE MARCOS BONISIO",
+              "registration": "395204"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3K81"
+        }
+      ],
+      "source": "dds_teams/E3K81/assignment_decisions/dcf37c97bf5a453db77d6eb87b055688"
+    },
+    {
+      "id": "801670331c884c53b4d1747078a67e5d",
+      "teamKey": "E3K62",
+      "timestamp": "2026-11-25T13:36:03.893000+00:00",
+      "localTime": "25/11/2026 10:36:03",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LEANDRO DIAS DE SOUSA",
+              "registration": ""
+            },
+            {
+              "fullName": "CARLOS CORDEIRO DE LIMA JUNIOR",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JOHN EMERSON DOS SANTOS",
+              "registration": "351585"
+            },
+            {
+              "fullName": "JOAO VICTOR DE OLIVEIRA",
+              "registration": "395742"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3K62"
+        }
+      ],
+      "source": "dds_teams/E3K62/assignment_decisions/801670331c884c53b4d1747078a67e5d"
+    },
+    {
+      "id": "08ebbb357e734a25878ade1d2cfda127",
+      "teamKey": "E3K61",
+      "timestamp": "2026-11-25T13:35:54.882000+00:00",
+      "localTime": "25/11/2026 10:35:54",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "MATHEUS A R ARAUJO",
+              "registration": ""
+            },
+            {
+              "fullName": "YURI DA ROCHA ALVES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "MATHEUS A R ARAUJO",
+              "registration": "352532"
+            },
+            {
+              "fullName": "GUILHERME JOSE BRISOLA",
+              "registration": "346393"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3K61"
+        }
+      ],
+      "source": "dds_teams/E3K61/assignment_decisions/08ebbb357e734a25878ade1d2cfda127"
+    },
+    {
+      "id": "48f1ffd7785e403c901373a1f83d524b",
+      "teamKey": "E3K60",
+      "timestamp": "2026-11-25T13:35:45.069000+00:00",
+      "localTime": "25/11/2026 10:35:45",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "EDSON FERREIRA DE ALBUQUERQUE",
+              "registration": ""
+            },
+            {
+              "fullName": "ARILDO MENDES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ARILDO MENDES",
+              "registration": "348196"
+            },
+            {
+              "fullName": "EDSON FERREIRA DE ALBUQUERQUE",
+              "registration": "343751"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3K60"
+        }
+      ],
+      "source": "dds_teams/E3K60/assignment_decisions/48f1ffd7785e403c901373a1f83d524b"
+    },
+    {
+      "id": "e49620c1e56141d8847967ccd1734bd5",
+      "teamKey": "E3K59",
+      "timestamp": "2026-11-25T13:35:35.195000+00:00",
+      "localTime": "25/11/2026 10:35:35",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "SILVANA APARECIDA PALUSKI",
+              "registration": ""
+            },
+            {
+              "fullName": "MARCIA TELES ROSA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "SILVANA APARECIDA PALUSKI",
+              "registration": "335358"
+            },
+            {
+              "fullName": "MARCIA TELES ROSA",
+              "registration": "371328"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3K59"
+        }
+      ],
+      "source": "dds_teams/E3K59/assignment_decisions/e49620c1e56141d8847967ccd1734bd5"
+    },
+    {
+      "id": "23275a7ea23847118aa6a0ecbae30ad4",
+      "teamKey": "E3G67",
+      "timestamp": "2026-11-25T13:35:26.583000+00:00",
+      "localTime": "25/11/2026 10:35:26",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCRZA",
+          "after": "PSPEO"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JARDEL LUCAS HENZ",
+              "registration": ""
+            },
+            {
+              "fullName": "TAIS G C DESENGRINI",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JARDEL LUCAS HENZ",
+              "registration": "337109"
+            },
+            {
+              "fullName": "TAIS G C DESENGRINI",
+              "registration": "371688"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3G67"
+        }
+      ],
+      "source": "dds_teams/E3G67/assignment_decisions/23275a7ea23847118aa6a0ecbae30ad4"
+    },
+    {
+      "id": "cd5f57a505d54630afffe2884c70bd4a",
+      "teamKey": "E3G66",
+      "timestamp": "2026-11-25T13:35:14.646000+00:00",
+      "localTime": "25/11/2026 10:35:14",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCCEL",
+          "after": "PSCLM"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "VALDENIR REZENA",
+              "registration": ""
+            },
+            {
+              "fullName": "PETERSON",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "VALDENIR REZENA",
+              "registration": "345408"
+            },
+            {
+              "fullName": "PETERSON W B FREITAS",
+              "registration": "336956"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3G66"
+        }
+      ],
+      "source": "dds_teams/E3G66/assignment_decisions/cd5f57a505d54630afffe2884c70bd4a"
+    },
+    {
+      "id": "251eec5712d341b7bec354156a957441",
+      "teamKey": "E3G65",
+      "timestamp": "2026-11-25T13:35:05.429000+00:00",
+      "localTime": "25/11/2026 10:35:05",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCLJS",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3G65"
+        }
+      ],
+      "source": "dds_teams/E3G65/assignment_decisions/251eec5712d341b7bec354156a957441"
+    },
+    {
+      "id": "e0e8d2e208e04dd2be2718593d27426e",
+      "teamKey": "E3G64",
+      "timestamp": "2026-11-25T13:34:52.601000+00:00",
+      "localTime": "25/11/2026 10:34:52",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCLJS",
+          "after": "PSGNI"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "AMAURI CRISTO DE FARIAS",
+              "registration": ""
+            },
+            {
+              "fullName": "ADRIANO MORETTO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "AMAURI CRISTO DE FARIAS",
+              "registration": "337104"
+            },
+            {
+              "fullName": "ADRIANO MORETTO",
+              "registration": "391540"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3G64"
+        }
+      ],
+      "source": "dds_teams/E3G64/assignment_decisions/e0e8d2e208e04dd2be2718593d27426e"
+    },
+    {
+      "id": "329908b569184d11a01c4f2ceec85113",
+      "teamKey": "E3G63",
+      "timestamp": "2026-11-25T13:34:37.686000+00:00",
+      "localTime": "25/11/2026 10:34:37",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCLJS",
+          "after": "PSQDI"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUCIANO HENRIQUE",
+              "registration": ""
+            },
+            {
+              "fullName": "RODRIGO BAUER",
+              "registration": ""
+            },
+            {
+              "fullName": "2",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LUCIANO HENRIQUE",
+              "registration": "336939"
+            },
+            {
+              "fullName": "RODRIGO DO NASCIMENTO BAUER",
+              "registration": "387869"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3G63"
+        }
+      ],
+      "source": "dds_teams/E3G63/assignment_decisions/329908b569184d11a01c4f2ceec85113"
+    },
+    {
+      "id": "322b0d12a5a54b13be9e75ade19218f3",
+      "teamKey": "E3F43",
+      "timestamp": "2026-11-25T13:34:24.823000+00:00",
+      "localTime": "25/11/2026 10:34:24",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "FABIO CASTILHO MARTINS",
+              "registration": ""
+            },
+            {
+              "fullName": "FLEDERSON DOS SANTOS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ITALLO BRUNO DE SOUSA OLIVEIRA",
+              "registration": "337051"
+            },
+            {
+              "fullName": "FLEDERSON DOS SANTOS PORTES",
+              "registration": "383306"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3F43"
+        }
+      ],
+      "source": "dds_teams/E3F43/assignment_decisions/322b0d12a5a54b13be9e75ade19218f3"
+    },
+    {
+      "id": "bce811008d4149bfb24cb4a42a060afb",
+      "teamKey": "E3F42",
+      "timestamp": "2026-11-25T13:34:13.891000+00:00",
+      "localTime": "25/11/2026 10:34:13",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JOEL NATALINO DO NASCIMENTO EDENILSO DOS SANTOS",
+              "registration": ""
+            },
+            {
+              "fullName": "FILIPE FERREIRA DA SILVA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JOEL NATALINO DO NASCIMENTO",
+              "registration": "392264"
+            },
+            {
+              "fullName": "GUSTAVO M C SILVA",
+              "registration": "395207"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3F42"
+        }
+      ],
+      "source": "dds_teams/E3F42/assignment_decisions/bce811008d4149bfb24cb4a42a060afb"
+    },
+    {
+      "id": "a27dd3c3aad846cc9dc9caec121c5972",
+      "teamKey": "E3F41",
+      "timestamp": "2026-11-25T13:34:01.201000+00:00",
+      "localTime": "25/11/2026 10:34:01",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "MARCELO RAMOS DA CONCEICAO",
+              "registration": ""
+            },
+            {
+              "fullName": "VANDERLEI ALVES DOS SANTOS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "VANDERLEI ALVES DOS SANTOS",
+              "registration": "391568"
+            },
+            {
+              "fullName": "LUCAS LEUZINSKI",
+              "registration": "391010"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3F41"
+        }
+      ],
+      "source": "dds_teams/E3F41/assignment_decisions/a27dd3c3aad846cc9dc9caec121c5972"
+    },
+    {
+      "id": "47f2f2201e5f42ad8189ccc1d534d1ed",
+      "teamKey": "E3F40",
+      "timestamp": "2026-11-25T13:33:46.545000+00:00",
+      "localTime": "25/11/2026 10:33:46",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "CLAUDINEI DE MELLO",
+              "registration": ""
+            },
+            {
+              "fullName": "VERONILDA A G BRITO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "VERONILDA A G BRITO",
+              "registration": "391523"
+            },
+            {
+              "fullName": "CLAUDINEI DE MELLO",
+              "registration": "340416"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3F40"
+        }
+      ],
+      "source": "dds_teams/E3F40/assignment_decisions/47f2f2201e5f42ad8189ccc1d534d1ed"
+    },
+    {
+      "id": "dd9349e0e32d418e8a59820456ff67e7",
+      "teamKey": "E3F39",
+      "timestamp": "2026-11-25T13:33:35.925000+00:00",
+      "localTime": "25/11/2026 10:33:35",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ANTONIO CARLOS BRUNO",
+              "registration": ""
+            },
+            {
+              "fullName": "BRUNA PAUDARCO FIUXA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "WILLIS DA SILVA DOS SANTOS",
+              "registration": "386199"
+            },
+            {
+              "fullName": "ARIEL FERNANDES",
+              "registration": "391905"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3F39"
+        }
+      ],
+      "source": "dds_teams/E3F39/assignment_decisions/dd9349e0e32d418e8a59820456ff67e7"
+    },
+    {
+      "id": "645b14c006954a38b4b66107380770b3",
+      "teamKey": "E3F37",
+      "timestamp": "2026-11-25T13:33:18.130000+00:00",
+      "localTime": "25/11/2026 10:33:18",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCLJS",
+          "after": "PSRVI"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "EDSON CORREA DE RAMOS",
+              "registration": ""
+            },
+            {
+              "fullName": "JOSE JUNIOR DE PAULA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JOSE JUNIOR DE PAULA",
+              "registration": "392144"
+            },
+            {
+              "fullName": "SIDIMAR TOMALAKI",
+              "registration": "383963"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3F37"
+        }
+      ],
+      "source": "dds_teams/E3F37/assignment_decisions/645b14c006954a38b4b66107380770b3"
+    },
+    {
+      "id": "6433db9119854a6ead1e2ab8352389e4",
+      "teamKey": "E3F29",
+      "timestamp": "2026-11-25T13:33:01.145000+00:00",
+      "localTime": "25/11/2026 10:33:01",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCMED",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "GABRIEL GUIMARÃES TRINDADE",
+              "registration": ""
+            },
+            {
+              "fullName": "PAULO AUGUSTO MENDONÇA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "GABRIEL GUIMARAES TRINDADDE",
+              "registration": "392148"
+            },
+            {
+              "fullName": "PAULO A M S JUNIOR",
+              "registration": "392623"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3F29"
+        }
+      ],
+      "source": "dds_teams/E3F29/assignment_decisions/6433db9119854a6ead1e2ab8352389e4"
+    },
+    {
+      "id": "0ca7cd1b484d4863aef4e9235f01fdd9",
+      "teamKey": "E3D97",
+      "timestamp": "2026-11-25T13:32:45.397000+00:00",
+      "localTime": "25/11/2026 10:32:45",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "BSCPTO"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Mangeurinha"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "MARISE RAMOS DA CONCEIÇÃO",
+              "registration": ""
+            },
+            {
+              "fullName": "ELITON PEREIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ELITON PEREIRA",
+              "registration": "371266"
+            },
+            {
+              "fullName": "MARISE RAMOS DA CONCEICAO",
+              "registration": "371267"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3D97"
+        }
+      ],
+      "source": "dds_teams/E3D97/assignment_decisions/0ca7cd1b484d4863aef4e9235f01fdd9"
+    },
+    {
+      "id": "0903772379ff4d8cab97926342f88b97",
+      "teamKey": "E3D70",
+      "timestamp": "2026-11-25T13:31:23.025000+00:00",
+      "localTime": "25/11/2026 10:31:23",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "",
+          "after": "PSSAE"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "",
+          "after": "Santo Antonio do Sudoeste"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "GEOVANE ROBSON HENZ",
+              "registration": ""
+            },
+            {
+              "fullName": "JUNIOR FELIPE HENZ",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "GEOVANE ROBSON HENZ",
+              "registration": "337108"
+            },
+            {
+              "fullName": "JUNIOR FELIPE HENZ",
+              "registration": "379606"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3D70"
+        }
+      ],
+      "source": "dds_teams/E3D70/assignment_decisions/0903772379ff4d8cab97926342f88b97"
+    },
+    {
+      "id": "bc3579d2537d44f98d16f7f5d8a07c61",
+      "teamKey": "E3C05",
+      "timestamp": "2026-11-25T13:30:52.714000+00:00",
+      "localTime": "25/11/2026 10:30:52",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ITALLO BRUNO DE SOUSA OLIVEIRA",
+              "registration": ""
+            },
+            {
+              "fullName": "FELIPE GABRIEL CASTILHO FARIAS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "FELIPE G C FARIAS",
+              "registration": "383816"
+            },
+            {
+              "fullName": "ROBSON RODRIGO ALVES",
+              "registration": "378517"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3C05"
+        }
+      ],
+      "source": "dds_teams/E3C05/assignment_decisions/bc3579d2537d44f98d16f7f5d8a07c61"
+    },
+    {
+      "id": "6ac95f19f7784e299779416de8548e83",
+      "teamKey": "E3C04",
+      "timestamp": "2026-11-25T13:30:34.504000+00:00",
+      "localTime": "25/11/2026 10:30:34",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUCAS FELIPE MACHADO SPOHR",
+              "registration": ""
+            },
+            {
+              "fullName": "JOB RODRIGUES DA PAZ",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LUCAS FELIPE MACHADO SPOHR",
+              "registration": "372814"
+            },
+            {
+              "fullName": "JOB RODRIGUES DA PAZ",
+              "registration": "385776"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3C04"
+        }
+      ],
+      "source": "dds_teams/E3C04/assignment_decisions/6ac95f19f7784e299779416de8548e83"
+    },
+    {
+      "id": "ac74985261b546c280cb1c2cb1ce80a3",
+      "teamKey": "E3C03",
+      "timestamp": "2026-11-25T13:30:13.467000+00:00",
+      "localTime": "25/11/2026 10:30:13",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCTDO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "MAYCOM DE MORAES MILBRAT",
+              "registration": ""
+            },
+            {
+              "fullName": "ALEXANDRE FERREIRA NOBRE",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ALEXANDRE FERREIRA NOBRE",
+              "registration": "390537"
+            },
+            {
+              "fullName": "GILDECSON MOREIRA FERNANDES",
+              "registration": "393410"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3C03"
+        }
+      ],
+      "source": "dds_teams/E3C03/assignment_decisions/ac74985261b546c280cb1c2cb1ce80a3"
+    },
+    {
+      "id": "ea61fefa823548779456e26992a8e347",
+      "teamKey": "E3C02",
+      "timestamp": "2026-11-25T13:29:57.598000+00:00",
+      "localTime": "25/11/2026 10:29:57",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "RENNÃ GUSTAVO BASSO",
+              "registration": ""
+            },
+            {
+              "fullName": "GLEYDSON DE JESUS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "RENNA GUSTAVO BASSO",
+              "registration": "356708"
+            },
+            {
+              "fullName": "GLEYDSON OLIVEIRA DE JESUS",
+              "registration": "378422"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3C02"
+        }
+      ],
+      "source": "dds_teams/E3C02/assignment_decisions/ea61fefa823548779456e26992a8e347"
+    },
+    {
+      "id": "8419745d4b774b04ba8a53c0f6a55e3b",
+      "teamKey": "E3B39",
+      "timestamp": "2026-11-25T13:29:46.843000+00:00",
+      "localTime": "25/11/2026 10:29:46",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCLJS",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "RODRIGO PETROW",
+              "registration": ""
+            },
+            {
+              "fullName": "ALAN MATEUS ROMANOSKI",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "RODRIGO BERTOLINI",
+              "registration": "372880"
+            },
+            {
+              "fullName": "JAIR DA SILVA",
+              "registration": "391571"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3B39"
+        }
+      ],
+      "source": "dds_teams/E3B39/assignment_decisions/8419745d4b774b04ba8a53c0f6a55e3b"
+    },
+    {
+      "id": "499e6530e9c44ca3b752f67aca24e76a",
+      "teamKey": "E3B32",
+      "timestamp": "2026-11-25T13:29:34.214000+00:00",
+      "localTime": "25/11/2026 10:29:34",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCCEL",
+          "after": "BSCMCR"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Palotina",
+          "after": "Marechal Candido Rondon"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "SIDNEY GOMES SANTANA",
+              "registration": ""
+            },
+            {
+              "fullName": "ANDERSON FERNANDES CARDOSO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ANTONIO SANDRO JANKOSKI",
+              "registration": "387034"
+            },
+            {
+              "fullName": "EVERTON DE CASTRO CARDOSO",
+              "registration": "397366"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3B32"
+        }
+      ],
+      "source": "dds_teams/E3B32/assignment_decisions/499e6530e9c44ca3b752f67aca24e76a"
+    },
+    {
+      "id": "24e2a80455524478b36b2790f4b93e26",
+      "teamKey": "E3B17",
+      "timestamp": "2026-11-25T13:28:56.154000+00:00",
+      "localTime": "25/11/2026 10:28:56",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3D97"
+        }
+      ],
+      "source": "dds_teams/E3B17/assignment_decisions/24e2a80455524478b36b2790f4b93e26"
+    },
+    {
+      "id": "80a6fb670e074be0a061725a2ab2f66c",
+      "teamKey": "E3939",
+      "timestamp": "2026-11-25T13:28:04.502000+00:00",
+      "localTime": "25/11/2026 10:28:04",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUIZ HENRIQUE FERRO KLESZCZ",
+              "registration": ""
+            },
+            {
+              "fullName": "MAICON DE MORAES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LUIZ HENRIQUE FERRO KLESZCZ",
+              "registration": "391153"
+            },
+            {
+              "fullName": "MAICON DE MORAES",
+              "registration": "390539"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3939"
+        }
+      ],
+      "source": "dds_teams/E3939/assignment_decisions/80a6fb670e074be0a061725a2ab2f66c"
+    },
+    {
+      "id": "235808fbf7a84b00bcc6f76b5f90df51",
+      "teamKey": "E3930",
+      "timestamp": "2026-11-25T13:27:52.072000+00:00",
+      "localTime": "25/11/2026 10:27:52",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPGO",
+          "after": "BSCFBL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Ponta Grossa",
+          "after": "Dois Vizinhos"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JOSÉ WILLIAM FARIAS DZINDZIK",
+              "registration": ""
+            },
+            {
+              "fullName": "RUANDERSON SILVA DO CARMO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "JOSE WILLIAN FARIAS DZINDZIK",
+              "registration": "390185"
+            },
+            {
+              "fullName": "RUANDERSON SILVA DO CARMO",
+              "registration": "376363"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3930"
+        }
+      ],
+      "source": "dds_teams/E3930/assignment_decisions/235808fbf7a84b00bcc6f76b5f90df51"
+    },
+    {
+      "id": "34d8088ebf5047b3a9605d12c015f177",
+      "teamKey": "E3929",
+      "timestamp": "2026-11-25T13:27:27.004000+00:00",
+      "localTime": "25/11/2026 10:27:27",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCIRT",
+          "after": "BSCFBL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Irati",
+          "after": "Marmeleiro"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ELIAS CORDEIRO",
+              "registration": ""
+            },
+            {
+              "fullName": "JOSE EDENILSON REBELLO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "WILLIAN F O ROSARIO",
+              "registration": "386906"
+            },
+            {
+              "fullName": "UELITON ENRIQUE MARCOS BONISIO",
+              "registration": "395204"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3929"
+        }
+      ],
+      "source": "dds_teams/E3929/assignment_decisions/34d8088ebf5047b3a9605d12c015f177"
+    },
+    {
+      "id": "cafc0aa7d6d24a9faffef64222db4d8e",
+      "teamKey": "E3389",
+      "timestamp": "2026-11-25T13:27:05.191000+00:00",
+      "localTime": "25/11/2026 10:27:05",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [],
+      "source": "dds_teams/E3389/assignment_decisions/cafc0aa7d6d24a9faffef64222db4d8e"
+    },
+    {
+      "id": "7d0554adfd25471ba7f0de9070e5a995",
+      "teamKey": "E2277",
+      "timestamp": "2026-11-25T13:26:52.765000+00:00",
+      "localTime": "25/11/2026 10:26:52",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [],
+      "source": "dds_teams/E2277/assignment_decisions/7d0554adfd25471ba7f0de9070e5a995"
+    },
+    {
+      "id": "c25c595de10542ca8b4e892375570ab9",
+      "teamKey": "E3928",
+      "timestamp": "2026-11-24T21:18:31.839000+00:00",
+      "localTime": "24/11/2026 18:18:31",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCUVI",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Bituruna",
+          "after": "Francisco Beltrão"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "EDILSON OLIVEIRA FERREIRA",
+              "registration": ""
+            },
+            {
+              "fullName": "RAFAEL OLIVEIRA FERREIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ALYSSON BRUNO DE MATTOS",
+              "registration": "392882"
+            },
+            {
+              "fullName": "WAGNER SERATTO",
+              "registration": "392587"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3928"
+        }
+      ],
+      "source": "dds_teams/E3928/assignment_decisions/c25c595de10542ca8b4e892375570ab9"
+    },
+    {
+      "id": "b832c012424d4caaabe00e9beb388694",
+      "teamKey": "E3733",
+      "timestamp": "2026-11-24T21:17:06.039000+00:00",
+      "localTime": "24/11/2026 18:17:06",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCGVA",
+          "after": "BSCFBL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Palmital",
+          "after": "Pato Branco"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "PEDRO EDUARDO",
+              "registration": ""
+            },
+            {
+              "fullName": "BRUNNO OENNING",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "PEDRO EDUARDO DOS SANTOS",
+              "registration": "389969"
+            },
+            {
+              "fullName": "FAGNER AUGUSTO ZENI DOS SANTOS",
+              "registration": "391121"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3733"
+        }
+      ],
+      "source": "dds_teams/E3733/assignment_decisions/b832c012424d4caaabe00e9beb388694"
+    },
+    {
+      "id": "e0d9ca7c28e34e2a9a8321ca4d7db564",
+      "teamKey": "E3695",
+      "timestamp": "2026-11-24T21:11:40.266000+00:00",
+      "localTime": "24/11/2026 18:11:40",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCLJS",
+          "after": "PSCAD"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ADAILTON BRAZILIO DE DEUS",
+              "registration": ""
+            },
+            {
+              "fullName": "JEFERSON DONINI MARTINS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ADAILTON BRAZILIO DE DEUS",
+              "registration": "390415"
+            },
+            {
+              "fullName": "SANDRO GABRIEL DE OLIVEIRA",
+              "registration": "383439"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3695"
+        }
+      ],
+      "source": "dds_teams/E3695/assignment_decisions/e0d9ca7c28e34e2a9a8321ca4d7db564"
+    },
+    {
+      "id": "9b65d8a848174cb9914745c6f8e0abb1",
+      "teamKey": "E3693",
+      "timestamp": "2026-11-24T21:11:27.469000+00:00",
+      "localTime": "24/11/2026 18:11:27",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCLJS",
+          "after": "PSRBN"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JOSÉ SEDINEY DALZOTO",
+              "registration": ""
+            },
+            {
+              "fullName": "ROMARIO MACHADO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ROMARIO MACHADO",
+              "registration": "383086"
+            },
+            {
+              "fullName": "JOSE SEDINEY DALZOTO",
+              "registration": "373464"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3693"
+        }
+      ],
+      "source": "dds_teams/E3693/assignment_decisions/9b65d8a848174cb9914745c6f8e0abb1"
+    },
+    {
+      "id": "ac118f8496dc4459bb1ce86324b247ce",
+      "teamKey": "E3552",
+      "timestamp": "2026-11-24T21:11:10.264000+00:00",
+      "localTime": "24/11/2026 18:11:10",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCTDO",
+          "after": "BSCMCR"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "REINALDO JOSÉ GUSSO",
+              "registration": ""
+            },
+            {
+              "fullName": "EDUARDO PAIVA TOMAZ",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "REINALDO JOSE GUSSO",
+              "registration": "390535"
+            },
+            {
+              "fullName": "EDUARDO PAIVA TOMAZ",
+              "registration": "390541"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3552"
+        }
+      ],
+      "source": "dds_teams/E3552/assignment_decisions/ac118f8496dc4459bb1ce86324b247ce"
+    },
+    {
+      "id": "fe7025ef200049289cc89d54ff33083e",
+      "teamKey": "E3551",
+      "timestamp": "2026-11-24T21:10:51.102000+00:00",
+      "localTime": "24/11/2026 18:10:51",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCGVA",
+          "after": "BSCPTO"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Pitanga",
+          "after": "Pato Branco"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "DANIEL SANTINI PINHEIRO",
+              "registration": ""
+            },
+            {
+              "fullName": "IRAN FELIPE DE CAMARGO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "DANIEL SANTINI PINHEIRO",
+              "registration": "390161"
+            },
+            {
+              "fullName": "IRAN FELIPE DE CAMARGO",
+              "registration": "390159"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3551"
+        }
+      ],
+      "source": "dds_teams/E3551/assignment_decisions/fe7025ef200049289cc89d54ff33083e"
+    },
+    {
+      "id": "783a79a050f7483fa8679a9e407fdfea",
+      "teamKey": "E3550",
+      "timestamp": "2026-11-24T21:10:24.935000+00:00",
+      "localTime": "24/11/2026 18:10:24",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Turvo",
+          "after": "Pato Branco"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUIZ FERNANDO TELES",
+              "registration": ""
+            },
+            {
+              "fullName": "ICARO MATEUS SANTANA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LUIZ FERNANDO TELES",
+              "registration": "392728"
+            },
+            {
+              "fullName": "ICARO M F SANTANA",
+              "registration": "392588"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3550"
+        }
+      ],
+      "source": "dds_teams/E3550/assignment_decisions/783a79a050f7483fa8679a9e407fdfea"
+    },
+    {
+      "id": "648db98e47eb41219ce781562031d4e7",
+      "teamKey": "E3549",
+      "timestamp": "2026-11-24T21:09:40.366000+00:00",
+      "localTime": "24/11/2026 18:09:40",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCUVI",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "União da Vitória",
+          "after": "Marmeleiro"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "SAMUEL CARVALHO DA SILVA",
+              "registration": ""
+            },
+            {
+              "fullName": "CARLOS ALEXSANDRO PECH",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "FABIO DE SOUZA XAVIER",
+              "registration": "384200"
+            },
+            {
+              "fullName": "MARCUS PINHEIRO FERREIRA",
+              "registration": "397362"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3549"
+        }
+      ],
+      "source": "dds_teams/E3549/assignment_decisions/648db98e47eb41219ce781562031d4e7"
+    },
+    {
+      "id": "fffc88a333cd43408dad478bf2678061",
+      "teamKey": "E3548",
+      "timestamp": "2026-11-24T21:06:29.626000+00:00",
+      "localTime": "24/11/2026 18:06:29",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Mallet",
+          "after": "Clevelândia"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "AIRTON DA SILVA",
+              "registration": ""
+            },
+            {
+              "fullName": "PATRÍCIA DE OLIVEIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "AIRTON DA SILVA",
+              "registration": "392462"
+            },
+            {
+              "fullName": "PATRICIA DE OLIVEIRA",
+              "registration": "392461"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3548"
+        }
+      ],
+      "source": "dds_teams/E3548/assignment_decisions/fffc88a333cd43408dad478bf2678061"
+    },
+    {
+      "id": "c7ea1e17e8044849ba762706f83f870e",
+      "teamKey": "E3547",
+      "timestamp": "2026-11-24T21:06:01.968000+00:00",
+      "localTime": "24/11/2026 18:06:01",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCIRT",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Imbituva",
+          "after": "São João"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ANDRE CARLOS TURRA",
+              "registration": ""
+            },
+            {
+              "fullName": "GILDANE PASSIG",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ANDRE CARLOS TURRA",
+              "registration": "390269"
+            },
+            {
+              "fullName": "GILDANE PASSIG DOS SANTOS",
+              "registration": "392589"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3547"
+        }
+      ],
+      "source": "dds_teams/E3547/assignment_decisions/c7ea1e17e8044849ba762706f83f870e"
+    },
+    {
+      "id": "601167e09f3646e8878988811d101d51",
+      "teamKey": "E3539",
+      "timestamp": "2026-11-24T21:04:49.817000+00:00",
+      "localTime": "24/11/2026 18:04:49",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LEANDER FERMO",
+              "registration": ""
+            },
+            {
+              "fullName": "CARLOS HENRIQUE",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LEANDER G S FERMO",
+              "registration": "380656"
+            },
+            {
+              "fullName": "CARLOS H A SYCHOCKI",
+              "registration": "386297"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3539"
+        }
+      ],
+      "source": "dds_teams/E3539/assignment_decisions/601167e09f3646e8878988811d101d51"
+    },
+    {
+      "id": "60dea3ff0be046b080f795a2139f0939",
+      "teamKey": "E3530",
+      "timestamp": "2026-11-24T21:04:28.793000+00:00",
+      "localTime": "24/11/2026 18:04:28",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "FABRÍCIO MORETTO",
+              "registration": ""
+            },
+            {
+              "fullName": "ALISSON DHIONI HENQE",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "TAYLON H L STEPANHA",
+              "registration": "373368"
+            },
+            {
+              "fullName": "LUIZ EDUARDO SCHMATZ",
+              "registration": "392618"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3530"
+        }
+      ],
+      "source": "dds_teams/E3530/assignment_decisions/60dea3ff0be046b080f795a2139f0939"
+    },
+    {
+      "id": "1937c38473b047af980da9b9f6a711e5",
+      "teamKey": "E3474",
+      "timestamp": "2026-11-24T21:04:15.784000+00:00",
+      "localTime": "24/11/2026 18:04:15",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "NATAN ANDRE ZANELLA",
+              "registration": ""
+            },
+            {
+              "fullName": "ROBERTO NUNES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "NATAN ANDRE ZANELLA",
+              "registration": "391700"
+            },
+            {
+              "fullName": "ROBERTO NUNES",
+              "registration": "395206"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3474"
+        }
+      ],
+      "source": "dds_teams/E3474/assignment_decisions/1937c38473b047af980da9b9f6a711e5"
+    },
+    {
+      "id": "cdbcb800d0c24d9ea4ac9db1cde5b26d",
+      "teamKey": "E3390",
+      "timestamp": "2026-11-24T21:04:03.717000+00:00",
+      "localTime": "24/11/2026 18:04:03",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ANTONIO MARCOS DA SILVA",
+              "registration": ""
+            },
+            {
+              "fullName": "VALDAIR SOUZA DA ROCHA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ANTONIO MARCOS DA SILVA",
+              "registration": "391520"
+            },
+            {
+              "fullName": "VALDAIR SOUZA DA ROCHA",
+              "registration": "392142"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3390"
+        }
+      ],
+      "source": "dds_teams/E3390/assignment_decisions/cdbcb800d0c24d9ea4ac9db1cde5b26d"
+    },
+    {
+      "id": "3601b493c91f44c79e96da7b1b338934",
+      "teamKey": "E3389",
+      "timestamp": "2026-11-24T21:03:45.819000+00:00",
+      "localTime": "24/11/2026 18:03:45",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "JOCEMAR DE JESUS MELO",
+              "registration": ""
+            },
+            {
+              "fullName": "RONALDO DA SILVA MORAES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "RONALDO DA SILVA MORAES",
+              "registration": "336901"
+            },
+            {
+              "fullName": "JOCEMAR DE JESUS MELO",
+              "registration": "391522"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3389"
+        }
+      ],
+      "source": "dds_teams/E3389/assignment_decisions/3601b493c91f44c79e96da7b1b338934"
+    },
+    {
+      "id": "fdb76f10e5c84edb8f6a68421f2b8627",
+      "teamKey": "E3382",
+      "timestamp": "2026-11-24T21:03:35.512000+00:00",
+      "localTime": "24/11/2026 18:03:35",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCMED",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "MAIKO CRUZ DE BRITTO",
+              "registration": ""
+            },
+            {
+              "fullName": "VITOR DANIEL DA ROCHA ASTRISSI",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "MAIKO CRUZ DE BRITTO",
+              "registration": "373178"
+            },
+            {
+              "fullName": "WILLIAN CRUZ DE BRITTO",
+              "registration": "397363"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3382"
+        }
+      ],
+      "source": "dds_teams/E3382/assignment_decisions/fdb76f10e5c84edb8f6a68421f2b8627"
+    },
+    {
+      "id": "ae8abdeebb1c4f6f812460902bffc812",
+      "teamKey": "E3380",
+      "timestamp": "2026-11-24T21:02:36.545000+00:00",
+      "localTime": "24/11/2026 18:02:36",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPTO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "DIEFFERSON DO PRADO DE LIMA",
+              "registration": ""
+            },
+            {
+              "fullName": "EDINEIA MACHADO DOS SANTOS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "DIEFFERSON DO PRADO DE LIMA",
+              "registration": "391154"
+            },
+            {
+              "fullName": "LUIZ FELIPE GNOATTO",
+              "registration": "395203"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3380"
+        }
+      ],
+      "source": "dds_teams/E3380/assignment_decisions/ae8abdeebb1c4f6f812460902bffc812"
+    },
+    {
+      "id": "7fb101a650ec40c6b7f66c2a10b766d8",
+      "teamKey": "E3373",
+      "timestamp": "2026-11-24T21:02:14.025000+00:00",
+      "localTime": "24/11/2026 18:02:14",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCGVA",
+          "after": "BSCPTO"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "CLAYTON OLIVEIRA",
+              "registration": ""
+            },
+            {
+              "fullName": "JOSIAS ARRUDA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "CLAYTON OLIVEIRA DOS SANTOS",
+              "registration": "389970"
+            },
+            {
+              "fullName": "JOSIAS VASCONCELOS DE ARRUDA",
+              "registration": "390300"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3373"
+        }
+      ],
+      "source": "dds_teams/E3373/assignment_decisions/7fb101a650ec40c6b7f66c2a10b766d8"
+    },
+    {
+      "id": "831e5dce055c427c9b48bcee553947d9",
+      "teamKey": "E3188",
+      "timestamp": "2026-11-24T21:01:20.068000+00:00",
+      "localTime": "24/11/2026 18:01:20",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPGO",
+          "after": "BSCPTO"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "EDIVAN PEDROSO DE OLIVEIRA",
+              "registration": ""
+            },
+            {
+              "fullName": "ANDERSON PEDROSO DE OLIVEIRA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "EDIVAN PEDROSO DE OLIVEIRA",
+              "registration": "390390"
+            },
+            {
+              "fullName": "ANDERSON PEDROSO DE OLIVEIRA",
+              "registration": "390389"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3188"
+        }
+      ],
+      "source": "dds_teams/E3188/assignment_decisions/831e5dce055c427c9b48bcee553947d9"
+    },
+    {
+      "id": "d7fddc722c8f4b13a180fdfec1750778",
+      "teamKey": "E3107",
+      "timestamp": "2026-11-24T20:54:21.446000+00:00",
+      "localTime": "24/11/2026 17:54:21",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E3D70"
+        }
+      ],
+      "source": "dds_teams/E3107/assignment_decisions/d7fddc722c8f4b13a180fdfec1750778"
+    },
+    {
+      "id": "24956f12970e46f9bd2d49cfd43928e7",
+      "teamKey": "E2277",
+      "timestamp": "2026-11-24T20:52:11.994000+00:00",
+      "localTime": "24/11/2026 17:52:11",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCMED",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Santa Helena",
+          "after": "Itaipulândia"
+        },
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600025149",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "VALDIR JOSE SCHERER DA ROSA",
+              "registration": ""
+            },
+            {
+              "fullName": "DAIANE DA SILVA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "VITOR DANIEL DA ROCHA ASTRISSI",
+              "registration": "392224"
+            },
+            {
+              "fullName": "WILLIAN RUTSATZ DA SILVA",
+              "registration": "397365"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E2277"
+        }
+      ],
+      "source": "dds_teams/E2277/assignment_decisions/24956f12970e46f9bd2d49cfd43928e7"
+    },
+    {
+      "id": "2e188f0511f14ab3bef124dce5f3424e",
+      "teamKey": "E2276",
+      "timestamp": "2026-11-24T20:47:19.293000+00:00",
+      "localTime": "24/11/2026 17:47:19",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUAM DANIEL VIAU",
+              "registration": ""
+            },
+            {
+              "fullName": "RONALDO GONCALVES DOS SANTOS",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "RONALDO GONCALVES DOS SANTOS",
+              "registration": "388329"
+            },
+            {
+              "fullName": "LUAM DANIEL VIAU",
+              "registration": "336781"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E2276"
+        }
+      ],
+      "source": "dds_teams/E2276/assignment_decisions/2e188f0511f14ab3bef124dce5f3424e"
+    },
+    {
+      "id": "b4bf021381c3411bb1ff73a237346cac",
+      "teamKey": "E2270",
+      "timestamp": "2026-11-24T20:47:05.120000+00:00",
+      "localTime": "24/11/2026 17:47:05",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "MARILDO ANDRADE MEDEIROS",
+              "registration": ""
+            },
+            {
+              "fullName": "JOAO PAULO MARASCHIN",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "MARILDO ANDRADE MEDEIROS",
+              "registration": "332325"
+            },
+            {
+              "fullName": "JOAO PAULO MARASCHIN",
+              "registration": "385249"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E2270"
+        }
+      ],
+      "source": "dds_teams/E2270/assignment_decisions/b4bf021381c3411bb1ff73a237346cac"
+    },
+    {
+      "id": "5f3ce5ddd34549a89c6615aed89adb64",
+      "teamKey": "E2269",
+      "timestamp": "2026-11-24T20:46:51.034000+00:00",
+      "localTime": "24/11/2026 17:46:51",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600019981",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "LUCAS ESTUNPF GODOI",
+              "registration": ""
+            },
+            {
+              "fullName": "DJALMA LUIS FERRARI",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "LUCAS ESTUNPF GODOI",
+              "registration": "391573"
+            },
+            {
+              "fullName": "TIAGO ESTUNPF GODOI",
+              "registration": "396097"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E2269"
+        }
+      ],
+      "source": "dds_teams/E2269/assignment_decisions/5f3ce5ddd34549a89c6615aed89adb64"
+    },
+    {
+      "id": "2b8b5c1e5ec5436597244a08de325f57",
+      "teamKey": "E2265",
+      "timestamp": "2026-11-24T20:46:30.853000+00:00",
+      "localTime": "24/11/2026 17:46:30",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "ADAIR MARAFON DOS SANTOS",
+              "registration": ""
+            },
+            {
+              "fullName": "EDUARDO ANTONIO GRZIBOVSKI",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "ALESSANDRO BENTO DA ROSA",
+              "registration": "388652"
+            },
+            {
+              "fullName": "ADAIR MARAFON DOS SANTOS",
+              "registration": "331154"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E2265"
+        }
+      ],
+      "source": "dds_teams/E2265/assignment_decisions/2b8b5c1e5ec5436597244a08de325f57"
+    },
+    {
+      "id": "7136440c23ed40ff9d5fe007f31a9fe3",
+      "teamKey": "E2187",
+      "timestamp": "2026-11-24T20:46:02.052000+00:00",
+      "localTime": "24/11/2026 17:46:02",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCGVA",
+          "after": "BSCMED"
+        },
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": "Turvo",
+          "after": "Santa Helena"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "TOBIAS E SILVA SANTOS",
+              "registration": ""
+            },
+            {
+              "fullName": "BRUNA FREITAS BERTAO",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "KELBERSON ANTONY CHAGAS",
+              "registration": "393026"
+            },
+            {
+              "fullName": "JEAN MARCEL DA CRUZ",
+              "registration": "393332"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E2187"
+        }
+      ],
+      "source": "dds_teams/E2187/assignment_decisions/7136440c23ed40ff9d5fe007f31a9fe3"
+    },
+    {
+      "id": "e9ee946fbf1a4e56bde94781e31ad64f",
+      "teamKey": "E2176",
+      "timestamp": "2026-11-24T20:40:26.889000+00:00",
+      "localTime": "24/11/2026 17:40:26",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "RODRIGO MATEUS ALVES",
+              "registration": ""
+            },
+            {
+              "fullName": "ROBSON RODRIGO ALVES",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "RODRIGO MATEUS ALVES",
+              "registration": "374103"
+            },
+            {
+              "fullName": "MAICON LUCAS SILVEIRA",
+              "registration": "392613"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E2176"
+        }
+      ],
+      "source": "dds_teams/E2176/assignment_decisions/e9ee946fbf1a4e56bde94781e31ad64f"
+    },
+    {
+      "id": "1d3c562eae484db4bed4539dccfe066f",
+      "teamKey": "E2151",
+      "timestamp": "2026-11-24T20:37:30.523000+00:00",
+      "localTime": "24/11/2026 17:37:30",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": "data.xlsx",
+      "changes": [
+        {
+          "field": "contract",
+          "label": "Contrato",
+          "before": "4600017057",
+          "after": "4600026988"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": [
+            {
+              "fullName": "CLEVERSON RODRIGUES",
+              "registration": ""
+            },
+            {
+              "fullName": "CHRISTOPHER MARCELO MILLRATH BARBOZA",
+              "registration": ""
+            }
+          ],
+          "after": [
+            {
+              "fullName": "CHRISTOPHER M M BARBOZA",
+              "registration": "391176"
+            },
+            {
+              "fullName": "CLEVERSON LAUTERIO RODRIGUES",
+              "registration": "392150"
+            }
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": "",
+          "after": "E2151"
+        }
+      ],
+      "source": "dds_teams/E2151/assignment_decisions/1d3c562eae484db4bed4539dccfe066f"
+    },
+    {
+      "id": "3ba98683fe504db2b6791281ebd20161",
+      "teamKey": "E2148",
+      "timestamp": "2026-11-24T18:35:52.477000+00:00",
+      "localTime": "24/11/2026 15:35:52",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": null,
+      "changes": [],
+      "source": "dds_teams/E2148/assignment_decisions/3ba98683fe504db2b6791281ebd20161"
+    },
+    {
+      "id": "7d95a5f652d54fb8865c82eaae50c51d",
+      "teamKey": "E2146",
+      "timestamp": "2026-11-24T18:35:08.860000+00:00",
+      "localTime": "24/11/2026 15:35:08",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "confirmed",
+      "monthKey": "2026-10",
+      "effectiveFrom": "2026-10-01",
+      "note": "",
+      "file": null,
+      "changes": [],
+      "source": "dds_teams/E2146/assignment_decisions/7d95a5f652d54fb8865c82eaae50c51d"
+    },
+    {
+      "id": "adaa9884306a490eb979bbc80c3b13e6",
+      "teamKey": "E2148",
+      "timestamp": "2026-11-05T20:02:48.964000+00:00",
+      "localTime": "05/11/2026 17:02:48",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "accepted",
+      "monthKey": null,
+      "effectiveFrom": null,
+      "note": "",
+      "file": null,
+      "changes": [
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": null,
+          "after": "Franciso Beltrão"
+        }
+      ],
+      "source": "dds_teams/E2148/assignment_decisions/adaa9884306a490eb979bbc80c3b13e6"
+    },
+    {
+      "id": "14d7887233d44caa9833c05a4bc7bc87",
+      "teamKey": "E2148",
+      "timestamp": "2026-11-05T20:00:37.812000+00:00",
+      "localTime": "05/11/2026 17:00:37",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "accepted",
+      "monthKey": null,
+      "effectiveFrom": null,
+      "note": "",
+      "file": null,
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPGO",
+          "after": "BSCCEL"
+        },
+        {
+          "field": "coringas",
+          "label": "Coringas",
+          "before": null,
+          "after": []
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": null,
+          "after": [
+            {
+              "fullName": "JUNIOR ALEX DA SILVA",
+              "registration": "390417"
+            },
+            {
+              "fullName": "VITOR OIDELLA",
+              "registration": "390416"
+            }
+          ]
+        },
+        {
+          "field": "members",
+          "label": "Integrantes",
+          "before": [
+            "JOSÉ IGOR DE CARVALHO",
+            "DANILO PROCOPIO"
+          ],
+          "after": [
+            "JUNIOR ALEX DA SILVA",
+            "VITOR OIDELLA"
+          ]
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": null,
+          "after": "E2148"
+        }
+      ],
+      "source": "dds_teams/E2148/assignment_decisions/14d7887233d44caa9833c05a4bc7bc87"
+    },
+    {
+      "id": "2706d5ade42448858a30a102d4d49de5",
+      "teamKey": "E2146",
+      "timestamp": "2026-11-04T14:35:04.085000+00:00",
+      "localTime": "04/11/2026 11:35:04",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "accepted",
+      "monthKey": null,
+      "effectiveFrom": null,
+      "note": "",
+      "file": null,
+      "changes": [
+        {
+          "field": "city",
+          "label": "Cidade/base",
+          "before": null,
+          "after": "Ampère"
+        }
+      ],
+      "source": "dds_teams/E2146/assignment_decisions/2706d5ade42448858a30a102d4d49de5"
+    },
+    {
+      "id": "16ddb4e4c921430a9eb921ba32b2dfbc",
+      "teamKey": "E2146",
+      "timestamp": "2026-11-04T14:33:52.880000+00:00",
+      "localTime": "04/11/2026 11:33:52",
+      "actor": "valdinei.pco@gmail.com",
+      "decision": "accepted",
+      "monthKey": null,
+      "effectiveFrom": null,
+      "note": "",
+      "file": null,
+      "changes": [
+        {
+          "field": "agency",
+          "label": "Agência",
+          "before": "BSCPGO",
+          "after": "PSAMP"
+        },
+        {
+          "field": "electricians",
+          "label": "Eletricistas",
+          "before": null,
+          "after": [
+            {
+              "fullName": "MARCOS RUDINEI RIBEIRO DUARTE",
+              "registration": "390542"
+            },
+            {
+              "fullName": "MAICON LUCAS SILVEIRA",
+              "registration": "392613"
+            }
+          ]
+        },
+        {
+          "field": "members",
+          "label": "Integrantes",
+          "before": [
+            "LUCIANO DO PRADO",
+            "DAIANE DA ROSA DO PRADO"
+          ],
+          "after": [
+            "MARCOS RUDINEI RIBEIRO DUARTE",
+            "MAICON LUCAS SILVEIRA"
+          ]
+        },
+        {
+          "field": "motorista",
+          "label": "Motorista",
+          "before": "DAIANE DA ROSA DO PRADO",
+          "after": null
+        },
+        {
+          "field": "vehicleCode",
+          "label": "Veículo/código",
+          "before": null,
+          "after": "E2146"
+        }
+      ],
+      "source": "dds_teams/E2146/assignment_decisions/16ddb4e4c921430a9eb921ba32b2dfbc"
+    }
+  ],
+  "counts": {
+    "confirmed": 127,
+    "accepted": 4
+  },
+  "scope": "Decisões existentes em dds_teams/{equipe}/assignment_decisions. Não inclui edições por outras rotas ou propostas não confirmadas."
+}

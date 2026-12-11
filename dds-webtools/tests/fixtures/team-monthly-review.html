@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teste local — conferência mensal</title>
+  <link rel="stylesheet" href="../../monitor/static/css/team_catalog.css">
+  <style>
+    body{background:#0b1322;color:#e5edf8;font:16px Arial,sans-serif;padding:24px}
+    button{font:inherit;cursor:pointer;padding:10px 14px;border:1px solid #4677ad;border-radius:8px;background:#173458;color:#fff}
+    .btnPrimary{background:#2563eb}.btnSecondary{background:#243650}
+    pre{white-space:pre-wrap;background:#17253b;padding:16px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <h1>Conferência mensal — teste local</h1>
+  <p>Dados fictícios. As decisões ficam apenas nesta página e não são enviadas ao sistema.</p>
+  <button id="start">Conferir duas equipes de teste</button>
+  <p id="result" role="status">Aguardando teste.</p>
+  <pre id="decisions">Nenhuma decisão registrada.</pre>
+  <script>
+    const decisions = [];
+    const labels = {city:'Base / cidade',contract:'Contrato',agency:'Agência',electricians:'Eletricistas',vehicleCode:'Veículo observado',licensePlate:'Placa'};
+    window.fetch = async (url, options = {}) => {
+      if (!String(url).startsWith('/api/teams/')) throw new Error('O teste aceita somente a API simulada de equipes.');
+      if (options.method === 'POST') {
+        const payload = JSON.parse(options.body);
+        decisions.push({...payload, teamKey:payload.reviewToken.replace('teste-', '')});
+        document.getElementById('decisions').textContent = JSON.stringify(decisions, null, 2);
+        return {ok:true,json:async()=>({ok:true})};
+      }
+      const key = decodeURIComponent(url.split('/')[3]);
+      const month = new URL(url, 'https://teste.invalid').searchParams.get('month');
+      const current = {city:'Cidade A',contract:'4600019981',agency:'BASE A',
+        electricians:[{fullName:'Profissional Um',registration:'101'},{fullName:'Profissional Dois',registration:'102'}],
+        vehicleCode:key,licensePlate:'ABC1D23'};
+      const values = {...current,city:'Cidade B',contract:'4600026988'};
+      return {ok:true,json:async()=>({teamKey:key,monthKey:month,current,reviewToken:'teste-'+key,
+        initialRegistryFallback:true,assignment:null,labels,
+        observation:{teamId:'IDENTIDADE-TESTE',source:'firebase_month',operationalDate:'2026-10-23',
+          values,available:Object.fromEntries(Object.keys(labels).map(k=>[k,true])),
+          provenance:{city:{operationalDate:'2026-10-23'},contract:{operationalDate:'2026-10-23'}}}})};
+    };
+  </script>
+  <script src="../../monitor/static/team-catalog-data.js"></script>
+  <script src="../../monitor/static/team-field-controls.js"></script>
+  <script src="../../monitor/static/team-orange-review.js"></script>
+  <script>
+    document.getElementById('start').addEventListener('click', () => {
+      decisions.length = 0;
+      document.getElementById('result').textContent = 'Teste em andamento.';
+      window.teamOrangeReview.openQueue(['TESTE-01','TESTE-02'], '2026-10', () => {
+        document.getElementById('result').textContent = `Teste encerrado: ${decisions.length} decisão(ões), ${decisions.filter(d=>d.decision==='confirmed').length} confirmação(ões) e ${decisions.filter(d=>d.decision==='pending').length} pendência(s).`;
+      }, 'ChicoEletro', {token:'contexto-simulado',fileName:'producao-outubro-teste.xlsx'});
+    });
+  </script>
+</body>
+</html>

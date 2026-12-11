@@ -357,7 +357,11 @@ async function load(options = {}) {
     console.error('Erro ao carregar monitor:', e);
     if (lastSync) lastSync.textContent = 'Atualizado: ERRO';
     if (!allRealtimeItems.length) {
-      if (grid) grid.innerHTML = '<div class="emptyState">Não foi possível carregar o monitor.</div>';
+      skeletonGrid?.classList.add('hidden');
+      if (grid) {
+        grid.classList.remove('hidden');
+        grid.innerHTML = '<div class="emptyState">Não foi possível carregar o monitor.</div>';
+      }
       if (kpis) kpis.innerHTML = `<div class="kpi">⚠ erro ao carregar</div>`;
       window.monitorFilters?.renderTeamCount?.([]);
     }

@@ -59,6 +59,7 @@ async def productivity_home(request: Request, ano: int = None, cidade: str = Non
     return templates.TemplateResponse("index_prod.html", {
         "request": request,
         "page_title": "Dashboard de Produtividade",
+        "app_version": os.getenv('K_REVISION', 'file-month-ficha-2'),
         "data": data,
         "filters": filters,
         "selected_ano": ano,

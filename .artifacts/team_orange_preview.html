@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Conferência de equipes — prévia</title>
+<link rel="stylesheet" href="/public/static/styles.css"><link rel="stylesheet" href="/public/static/css/team_catalog.css">
+<body><button id="teamCatalogOpen">Cadastro de equipes</button><script>
+window.monitorState={getEmpresa:()=> 'ChicoEletro'};
+window.updateDirtyState=()=>{};
+const observation={teamId:'TEAM-DEMO',source:'firebase',operationalDate:'2026-11-03',observedAt:'2026-11-03T15:00:00-03:00',
+ values:{agency:'BSCCEL',tablet:'CA010',electricians:[{fullName:'ELETRICISTA UM',registration:'123'},{fullName:'ELETRICISTA DOIS',registration:'456'}],vehicleCode:'E2146'},
+ available:{agency:true,tablet:true,electricians:true,vehicleCode:true},provenance:{},warnings:[],shift:{status:'ABERTO',inicio:'2026-11-03T08:00:00-03:00'}};
+window.fetch=async(url,options)=>({ok:true,json:async()=>url==='/api/teams/catalog'?{items:[{teamKey:'E2146',active:true,members:['PESSOA ATUAL UM','PESSOA ATUAL DOIS'],workSchedule:{start:'08:00',end:'18:00'}}]}:
+{teamKey:'E2146',reviewToken:'preview',current:{agency:'BSCPGO',tablet:'CA009',electricians:[{fullName:'PESSOA ATUAL UM'},{fullName:'PESSOA ATUAL DOIS'}]},observation,
+ labels:{agency:'Agência',tablet:'Tablet',electricians:'Eletricistas',vehicleCode:'Veículo observado',licensePlate:'Placa'}}});
+</script>
+<script src="/public/static/team-catalog-data.js"></script><script src="/public/static/team-orange-review.js"></script><script src="/public/static/team-catalog.js"></script>
+</body></html>

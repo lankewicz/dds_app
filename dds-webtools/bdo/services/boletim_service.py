@@ -21,7 +21,13 @@ from bdo.services.parquet_repository import (
     ImportStats,
     ParquetStorageRepository,
 )
-from bdo.services.rotalog_service import mapear_presenca_funcionario_por_data
+from bdo.services.rotalog_service import (
+    listar_funcionarios_rotalog,
+    mapear_presenca_funcionario_por_data,
+    montar_espelho_rotalog,
+    nomes_rotalog,
+    normalizar_nome_rotalog,
+)
 from bdo.services.veiculos_service import (
     construir_visao_veiculo,
     listar_veiculos,
@@ -121,6 +127,8 @@ class BoletimXPontoService:
         summaries = [
             self.repository.summary("boletim"),
             self.repository.summary("ponto"),
+            self.repository.summary("rotalog_equipes"),
+            self.repository.summary("rotalog_eventos"),
         ]
         minimums = [item.get("date_min") for item in summaries if item.get("date_min")]
         maximums = [item.get("date_max") for item in summaries if item.get("date_max")]
@@ -167,15 +175,58 @@ class BoletimXPontoService:
 
     def get_employees(self, data_ini: str, data_fim: str, contrato: str | None = None) -> List[str]:
         df = self.repository.read("boletim", data_ini, data_fim)
-        if df.empty or "Funcionário" not in df.columns:
-            return []
         if contrato and "Contrato" in df.columns:
             df = df[df["Contrato"].astype(str).str.strip() == str(contrato).strip()]
-        return sorted({
+        nomes = {
             str(value).strip()
-            for value in df["Funcionário"].dropna()
+            for value in df.get("Funcionário", pd.Series(dtype=str)).dropna()
             if str(value).strip()
-        })
+        }
+        conhecidos = {normalizar_nome_rotalog(nome) for nome in nomes}
+        for dataset in ("rotalog_equipes", "rotalog_eventos"):
+            origem = self.repository.read(dataset, data_ini, data_fim)
+            if contrato:
+                if "Contrato" not in origem:
+                    continue
+                origem = origem[origem["Contrato"].astype(str).str.strip() == str(contrato).strip()]
+            for nome in nomes_rotalog(origem):
+                chave = normalizar_nome_rotalog(nome)
+                if chave not in conhecidos:
+                    nomes.add(nome)
+                    conhecidos.add(chave)
+        return sorted(nomes)
+
+    def get_rotalog_employees(
+        self,
+        data_ini: str | None = None,
+        data_fim: str | None = None,
+    ) -> List[Dict[str, str]]:
+        if not data_ini or not data_fim:
+            dt_min, dt_max = self.get_date_limits()
+            try:
+                fim_ts = pd.to_datetime(dt_max)
+                ini_ts = max(pd.to_datetime(dt_min), fim_ts - pd.Timedelta(days=90))
+                data_ini = ini_ts.strftime("%Y-%m-%d")
+                data_fim = fim_ts.strftime("%Y-%m-%d")
+            except Exception:
+                data_ini = dt_min
+                data_fim = dt_max
+        equipes = self.repository.read("rotalog_equipes", data_ini, data_fim)
+        eventos = self.repository.read("rotalog_eventos", data_ini, data_fim)
+        return listar_funcionarios_rotalog(equipes, eventos)
+
+    def get_employee_cpf_hint(self, employee: str) -> str:
+        if self.df_relacao_nomes.empty or not employee:
+            return ""
+        alvo = normalizar_nome_rotalog(employee)
+        for _, row in self.df_relacao_nomes.iterrows():
+            nome_bol = str(row.get("Nome_Boletim") or "").strip()
+            nome_pto = str(row.get("Nome_Ponto_Mapeado") or "").strip()
+            if nome_bol == employee or normalizar_nome_rotalog(nome_bol) == alvo or normalizar_nome_rotalog(nome_pto) == alvo:
+                digitos = "".join(ch for ch in str(row.get("CPF_Ponto") or "") if ch.isdigit())
+                if digitos:
+                    return digitos.zfill(11) if len(digitos) < 11 else digitos
+        return ""
 
     def get_vehicles(
         self, data_ini: str, data_fim: str, contrato: str | None = None
@@ -324,7 +375,15 @@ class BoletimXPontoService:
             
         return df_b, df_p
 
-    def get_comparison_grids(self, employee: str, data_ini: str, data_fim: str, format: str = "decimal") -> Dict[str, Any]:
+    def get_comparison_grids(
+        self,
+        employee: str,
+        data_ini: str,
+        data_fim: str,
+        format: str = "decimal",
+        rotalog_registro: str | None = None,
+        rotalog_nome: str | None = None,
+    ) -> Dict[str, Any]:
         di = pd.to_datetime(data_ini)
         dfim = pd.to_datetime(data_fim)
         di_str = di.strftime("%Y-%m-%d")
@@ -339,7 +398,20 @@ class BoletimXPontoService:
         dates_mes = pd.date_range(di, dfim, freq="D").strftime("%d/%m/%Y").tolist()
         bol_map = map_boletim_por_data(df_b_emp, employee, di, dfim)
         df_rotalog = self.repository.read("rotalog_equipes", di, dfim)
-        rotalog_map = mapear_presenca_funcionario_por_data(df_rotalog, employee)
+        rotalog_map = mapear_presenca_funcionario_por_data(
+            df_rotalog,
+            employee,
+            rotalog_registro=rotalog_registro,
+            rotalog_nome=rotalog_nome,
+        )
+        espelho_rotalog = montar_espelho_rotalog(
+            df_rotalog,
+            self.repository.read("rotalog_eventos", di, dfim),
+            df_p_emp,
+            employee,
+            rotalog_registro=rotalog_registro,
+            rotalog_nome=rotalog_nome,
+        )
 
         grid_b, grid_p, grid_d, headers_vis = montar_tres_grids(
             dates_mes, df_b_f, df_p_f, df_d, bol_map, rotalog_map
@@ -416,8 +488,9 @@ class BoletimXPontoService:
             "totais_diferenca": totais_d,
             "registro": registro or "-",
             "boletins": sorted(list(boletins_set)),
-            "sem_ponto": sem_ponto
-            ,"rotalog_disponivel": bool(rotalog_map)
+            "sem_ponto": sem_ponto,
+            "rotalog_disponivel": bool(rotalog_map),
+            "espelho_rotalog": espelho_rotalog,
         }
 
     def _decimal_to_hhmm_str(self, val: Any) -> str:
@@ -470,6 +543,34 @@ class BoletimXPontoService:
             "PIS_Ponto": str(pis_ponto).strip(),
         }])
         result = self.repository.upsert("relacao_nomes", mapping)
+        self.load_data()
+        return result
+
+    def upsert_name_mappings_batch(self, itens: List[Dict[str, str]]):
+        if not itens:
+            return None
+        pis_existente = {}
+        if not self.df_relacao_nomes.empty:
+            for _, row in self.df_relacao_nomes.iterrows():
+                chave = str(row.get("Nome_Boletim") or "").strip()
+                pis = str(row.get("PIS_Ponto") or "").strip()
+                if chave and pis and pis.lower() not in {"nan", "none"}:
+                    pis_existente[chave] = pis
+        registros = []
+        for item in itens:
+            nome_b = str(item.get("nome_boletim") or "").strip()
+            if not nome_b:
+                continue
+            pis = str(item.get("pis_ponto") or "").strip() or pis_existente.get(nome_b, "")
+            registros.append({
+                "Nome_Boletim": nome_b,
+                "Nome_Ponto_Mapeado": str(item.get("nome_ponto_mapeado") or "").strip(),
+                "CPF_Ponto": str(item.get("cpf_ponto") or "").strip(),
+                "PIS_Ponto": pis,
+            })
+        if not registros:
+            return None
+        result = self.repository.upsert("relacao_nomes", pd.DataFrame(registros))
         self.load_data()
         return result
 

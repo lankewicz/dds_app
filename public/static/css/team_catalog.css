@@ -53,9 +53,174 @@
 .teamOrangeReview .orangeProvenance{padding:8px 12px}
 .teamOrangeReview [data-message]{margin:10px 0 0;font-size:13px}
 .teamOrangeReview .orangeFieldSource{white-space:normal;font-size:11px;line-height:1.5}
+.teamOrangeReview.isMaximized[open]{overflow:auto}
+.teamOrangeReview.isMaximized .teamCatalogScroll{flex:1 0 230px;min-height:230px}
+.teamOrangeReview>p{margin:8px 0}
+.teamOrangeReview>.teamCatalogTools{margin:12px 0}
+.teamOrangeReview>[data-note]{width:100%}
 @media(max-width:700px){.teamCatalog{padding:16px}.teamCatalogHeader h2{font-size:18px}.teamCatalogHeaderActions{gap:5px}.teamCatalogTools{gap:12px;margin:12px 0}.teamCatalog.isMaximized[open]{margin:4px;width:calc(100vw - 8px);height:calc(100dvh - 8px)}.teamCatalogActions button{font-size:12px}}
 .teamCatalogCreate{width:min(1150px,96vw)}.manualTeamGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:8px 2px}
 .manualTeamGrid input,.manualTeamGrid select{width:100%;box-sizing:border-box;min-height:42px}.manualTeamGrid label span{font-weight:500;line-height:1.5}
 .teamCatalogCreate.isMaximized form{min-height:0;display:flex;flex-direction:column;flex:1}
 .teamCatalogCreate .teamCatalogScroll{max-height:57vh}.teamCatalogCreate.isMaximized .teamCatalogScroll{max-height:none}
 @media(max-width:850px){.manualTeamGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.manualTeamGrid{grid-template-columns:1fr}}
+.monthlyTeamReview{width:min(1120px,96vw);font-size:15px}
+.monthlyTeamReview.isMaximized[open]{overflow:hidden}
+.monthlyTeamReview .monthlyEyebrow{color:#a9bbd3;font-size:11px;letter-spacing:1.5px}
+.monthlyTeamReview .teamCatalogHeader h2{font-size:25px;margin:5px 0}
+.monthlyTeamReview .teamCatalogHeader>div:first-child{min-width:0;flex:1}
+.monthlyTeamReview [data-context]{overflow-wrap:anywhere}
+.monthlyTeamReview [data-context]{margin:0;color:#b6c6db;font-size:14px}
+.monthlyTeamReview .monthlyProgress{display:flex;gap:18px;align-items:center;margin:20px 0;flex-shrink:0;color:#b6c6db;font-size:13px}
+.monthlyTeamReview .monthlyTeamNavigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;flex-shrink:0}
+.monthlyTeamReview .monthlyTeamNavigation[hidden]{display:none}
+.monthlyTeamReview .monthlyTeamNavigation input{min-width:0;width:min(100%,220px);min-height:36px;padding:6px 10px;border:1px solid #506784;border-radius:8px;background:#111c2e;color:#edf4ff}
+.monthlyTeamReview progress{width:200px;height:6px;border:0;accent-color:#76a9ff;overflow:hidden;border-radius:8px}
+.monthlyTeamReview progress::-webkit-progress-bar{background:#243751}.monthlyTeamReview progress::-webkit-progress-value{background:#76a9ff}
+.monthlyTeamReview .monthlyReviewBody{min-height:0;overflow:auto;max-height:65vh;padding:0 7px 14px 0}
+.monthlyTeamReview.isMaximized .monthlyReviewBody{flex:1;max-height:none}
+.monthlyTeamReview .monthlyReviewContent{max-width:950px;margin:0 auto}
+.monthlyTeamReview .monthlyFileGate{padding:24px 0;min-height:220px;max-width:650px}
+.monthlyTeamReview .monthlyFileGate p{font-size:14px;margin:14px 0 20px}
+.monthlyTeamReview [hidden]{display:none!important}
+.monthlyTeamReview .monthlyIntro{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.monthlyTeamReview h3{font-size:17px;margin:0;font-weight:600}
+.monthlyTeamReview [data-count]{color:#b6c6db;font-size:12px}
+.monthlyTeamReview [data-assignment]{font-size:13px;margin:12px 0;color:#c1d0e3}
+.monthlyTeamReview .monthlyAlert{font-size:13px;line-height:1.6;padding:13px 16px;background:#1b2f49;color:#c8defb;border-radius:9px;margin-bottom:20px}
+.monthlyTeamReview .monthlyMainFields,.monthlyTeamReview .monthlyOtherFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.monthlyTeamReview .monthlyField{border:1px solid #3c506b;border-radius:12px;padding:18px;min-width:0;background:#142239}
+.monthlyTeamReview [data-crew]>.monthlyField{margin-top:18px}
+.monthlyTeamReview .monthlyFieldChanged{border-color:#63a4d4;background:#172c43}
+.monthlyTeamReview .monthlyFieldTitle{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.monthlyTeamReview .monthlyFieldBadge{font-size:11px;line-height:1.5;color:#f1d395}
+.monthlyTeamReview .monthlyFieldChanged .monthlyFieldBadge{color:#a4dfd8}
+.monthlyTeamReview label{font-size:13px;color:#c1d0e3;gap:8px}
+.monthlyTeamReview input,.monthlyTeamReview textarea{width:100%;box-sizing:border-box;min-width:0;font-size:16px;min-height:44px;background:#101d31;color:#f0f5fd}
+.monthlyTeamReview select{width:100%;box-sizing:border-box;font-size:16px;min-height:44px}
+.teamCatalog input[data-brazil-plate]{text-transform:uppercase}
+.monthlyTeamReview .monthlyPeopleInputs{display:grid;grid-template-columns:minmax(0,2fr) minmax(110px,1fr);gap:14px}
+.monthlyTeamReview .monthlyReceived{border-top:1px solid #304660;margin-top:18px;padding-top:14px}
+.monthlyTeamReview .monthlySourceDate{font-size:12px;color:#a8c1e2}
+.monthlyTeamReview .monthlySourceValue{white-space:pre-line;font-size:15px;color:#e4efff;line-height:1.7;margin:8px 0 12px}
+.monthlyTeamReview .monthlyReceived .btnSecondary{min-height:38px;font-size:13px}
+.monthlyTeamReview .monthlyRestore{padding:8px 0 0;border:0;background:none;color:#9dc4ff;font-size:12px;margin-top:8px;text-align:left}
+.monthlyTeamReview .monthlyHint{font-size:12px;color:#bccce1;line-height:1.7;margin:0}
+.monthlyTeamReview .monthlyDetails{margin-top:16px;padding:13px 15px;border-color:#344860}
+.monthlyTeamReview summary{font-size:13px}
+.monthlyTeamReview .monthlyDetails[open]>div{margin-top:16px}
+.monthlyTeamReview [data-history] p,.monthlyTeamReview [data-periods] p,.monthlyTeamReview [data-origin]{white-space:pre-line;font-size:13px;line-height:1.7;margin:10px 0;color:#c1d0e3}
+.monthlyTeamReview .monthlyDateNote{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;margin-bottom:14px}
+.monthlyTeamReview .monthlyFooter{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;border-top:1px solid #344860;flex-shrink:0}
+.monthlyTeamReview .monthlyFooter>div{display:flex;gap:10px;flex-wrap:wrap}
+.monthlyTeamReview .monthlyFooter button{min-height:44px;font-size:14px;white-space:normal}
+.monthlyTeamReview .monthlyFooter button[hidden]{display:none}
+.monthlyTeamReview [data-message]{min-height:24px;font-size:13px;padding:8px 0;color:#bcd8ff;flex-shrink:0}
+@media(max-width:650px){.monthlyTeamReview .monthlyMainFields,.monthlyTeamReview .monthlyOtherFields,.monthlyTeamReview .monthlyDateNote{grid-template-columns:1fr}.monthlyTeamReview .monthlyPeopleInputs{grid-template-columns:1fr}.monthlyTeamReview .monthlyFooter{align-items:stretch;flex-direction:column}.monthlyTeamReview .monthlyFooter>div{display:grid;grid-template-columns:1fr 1fr}.monthlyTeamReview .monthlyProgress{justify-content:space-between}.monthlyTeamReview progress{width:100px}.monthlyTeamReview .monthlyField{padding:15px}.monthlyTeamReview .teamCatalogHeader h2{font-size:22px}}
+.teamHistory{width:min(1200px,96vw);font-size:15px}
+.teamHistory.isMaximized[open]{overflow:hidden}
+.teamHistory .teamCatalogHeader>div{min-width:0}
+.teamHistory .teamCatalogHeader h2{font-size:24px;margin:5px 0;overflow-wrap:anywhere}
+.teamHistory .historyEyebrow{font-size:11px;letter-spacing:1.4px;color:#a8bbd4}
+.teamHistory [data-team-summary]{margin:5px 0;font-size:14px}
+.teamHistory .historyTabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 0;flex-shrink:0}
+.teamHistory .historyTabs button{padding:12px 16px;border-radius:9px;border:1px solid #3d526e;background:#17263b;color:#d5e4f7;font:inherit}
+.teamHistory .historyTabs button[aria-selected=true]{background:#234a76;border-color:#7db2ef;color:#fff}
+.teamHistory .historyFilters{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:16px 0;flex-shrink:0}
+.teamHistory .historyFilters label{font-size:13px;color:#c3d1e4}
+.teamHistory .historyFilters input{width:260px;min-height:44px;max-width:100%;box-sizing:border-box;font-size:16px}
+.teamHistory [data-message]{margin:0 0 12px;color:#b8d7ff;font-size:13px;min-height:22px;flex-shrink:0}
+.teamHistory .historyScroll{min-height:0;overflow:auto;max-height:60vh;padding-right:8px}
+.teamHistory.isMaximized .historyScroll{flex:1;max-height:none}
+.teamHistory .historyEntry{border:1px solid #3a506c;border-radius:12px;padding:20px;margin:16px 0;background:#142239}
+.teamHistory .historyEntry>header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.teamHistory .historyEntry h3{font-size:17px;margin:0;color:#ecf3ff}
+.teamHistory .historyBadge{font-size:12px;color:#c1dcff;background:#203951;padding:5px 9px;border-radius:6px}
+.teamHistory .historyMeta,.teamHistory .historyScope{font-size:13px;color:#bbcce2;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.teamHistory .historyChange{margin-top:18px;border-top:1px solid #304760;padding-top:14px}
+.teamHistory h4{font-size:14px;margin:0 0 9px;color:#d8e9ff}
+.teamHistory .historyBeforeAfter{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.teamHistory .historyBeforeAfter>div{min-width:0}
+.teamHistory .historyBeforeAfter span{font-size:12px;color:#a7bfde}
+.teamHistory .historyBeforeAfter p{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0;color:#e3efff}
+.teamHistory .historyFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:18px 0}
+.teamHistory .historyFacts dt{color:#a6bddb;font-size:12px}.teamHistory .historyFacts dd{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere;color:#edf3fc;font-size:15px}
+.teamHistory .historyEntry details{margin-top:14px;padding:12px;border-color:#344c68}
+.teamHistory .historyPeriod{padding:12px 0;border-bottom:1px solid #304760}
+.teamHistory .historyRtlNotice{padding:14px 16px;background:#302b23;color:#f1d69b;border-radius:8px;font-size:14px}
+.teamHistory .historyCrew{white-space:pre-line;color:#e1efff;font-size:15px}
+.teamHistory .historyRelated{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.teamHistory .historyEmpty{padding:24px 0;color:#c6d7ed;font-size:15px}
+.teamHistory [hidden]{display:none!important}
+@media(max-width:600px){.teamHistory .historyBeforeAfter,.teamHistory .historyFacts{grid-template-columns:1fr}.teamHistory .historyEntry{padding:15px}.teamHistory .historyFilters label{width:100%}.teamHistory .historyFilters input{width:100%}.teamHistory .historyTabs button{font-size:13px;padding:10px}.teamHistory .teamCatalogHeader h2{font-size:21px}}
+
+.teamHistory .historyHero {
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid #344e70;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #1d3553, #152439 75%);
+}
+.teamHistory .historyHero h2 {
+  font-size: clamp(24px, 3vw, 40px);
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+.teamHistory .historyOverviewCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin: 10px 0 22px;
+}
+.teamHistory .historyOverviewCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 176px;
+  padding: 22px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  text-align: left;
+  font: inherit;
+  line-height: 1.45;
+  color: #152841;
+  background: #cde2fa;
+  cursor: pointer;
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+.teamHistory .historyOverviewCard[data-open-history="audit"] { background: #e1dbf7; }
+.teamHistory .historyOverviewCard[data-open-history="rtl"] { background: #cdece5; }
+.teamHistory .historyOverviewCard:hover { border-color: #fff; box-shadow: 0 8px 22px #0003; }
+.teamHistory .historyOverviewCard:focus-visible { outline: 3px solid #9ecbff; outline-offset: 3px; }
+.teamHistory .historyOverviewCard strong { font-size: 22px; letter-spacing: -.025em; line-height: 1.18; }
+.teamHistory .historyCardAction { margin-top: auto; padding-top: 12px; font-weight: 700; }
+.teamHistory .historyTimeline { border-inline-start: 2px solid #3d5678; padding-inline-start: 16px; }
+.teamHistory .historyTimeline .historyEntry { position: relative; border-radius: 18px; }
+.teamHistory .historyTimeline .historyEntry::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -23px;
+  top: 25px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #18283f;
+  border-radius: 50%;
+  background: #9ac9ff;
+}
+.monthlyTeamReview .teamCatalogHeader {
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid #344e70;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #1d3553, #152439 75%);
+}
+.monthlyTeamReview .teamCatalogHeader h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -.035em;
+}
+.monthlyTeamReview .monthlyField {
+  border-radius: 18px;
+  background: linear-gradient(155deg, #192c46, #142239 70%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .teamHistory .historyOverviewCard { transition: none; }
+}

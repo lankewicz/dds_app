@@ -400,6 +400,15 @@ class ParquetStorageRepository:
         old = cls._ensure_key(current, spec).drop_duplicates("__repo_key", keep="last")
         old_idx = old.set_index("__repo_key", drop=False)
         new_idx = new.set_index("__repo_key", drop=False)
+        if spec.name == "ponto":
+            for coluna in ("Entrada registrada", "Saída registrada"):
+                if coluna in old_idx:
+                    anteriores = old_idx[coluna].reindex(new_idx.index)
+                    if coluna in new_idx:
+                        new_idx[coluna] = new_idx[coluna].fillna(anteriores)
+                    else:
+                        new_idx[coluna] = anteriores
+            new = new_idx.reset_index(drop=True)
         compare_columns = sorted((set(old.columns) | set(new.columns)) - {"__repo_key"})
         changed_keys: list[str] = []
         for key, row in new_idx.iterrows():

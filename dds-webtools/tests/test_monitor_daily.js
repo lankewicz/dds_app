@@ -52,8 +52,8 @@ const projection = stale => ({company:'ChicoEletro',empresa:'ChicoEletro',server
   assert.equal(result.dailyReferenceDate,'2026-11-23');
   assert.equal(result.dailyOutdated,false);
   assert.equal(result.items[0].dailySummary.services,7);
-  assert.equal(result.items[0].dailySummary.kmInformed,120);
-  assert.equal(result.items[0].dailySummary.kmAuthorized,108);
+  assert.equal(result.items[0].dailySummary.kmInformed,undefined);
+  assert.equal(result.items[0].dailySummary.kmAuthorized,undefined);
   assert.equal(result.items[1].dailySummary.services,null);
   assert.equal(result.items[0].rotalogSnapshot,null);
   assert.equal(result.items[0].estado,'HISTORICO_DIARIO');
@@ -74,7 +74,7 @@ const projection = stale => ({company:'ChicoEletro',empresa:'ChicoEletro',server
   assert.match(daily.syncLabel(result,()=>'-'),/Modo diário.*23\/11\/2026/);
   assert.throws(()=>daily.normalize(document('2026-11-23','Other'),'ChicoEletro','2026-11-23'));
   assert.throws(()=>daily.normalize(document('2026-11-23'),'ChicoEletro','2026-11-22'));
-  const invalid=document('2026-11-23'); invalid.resumoEquipes.registros[0].kmInformado=-1;
+  const invalid=document('2026-11-23'); invalid.resumoEquipes.registros[0].servicosExecutados=-1;
   assert.throws(()=>daily.normalize(invalid,'ChicoEletro','2026-11-23'));
   // Corrupt newest day: use older valid date with a warning.
   docs.set('2026-11-23','corrupt'); docs.set('2026-11-22',document('2026-11-22'));
@@ -94,12 +94,48 @@ const projection = stale => ({company:'ChicoEletro',empresa:'ChicoEletro',server
   vm.runInContext('ddsSequenceHtml = () => "<div>DDS preservado</div>";',context);
   const html=context.window.monitorCards.tile({...result.items[0],equipe:'<script>'});
   assert.ok(html.includes('&lt;script>')); assert.ok(!html.includes('<script>'));
-  assert.ok(html.includes('DDS preservado')); assert.ok(html.includes('KM informado'));
+  assert.ok(html.includes('DDS preservado')); assert.ok(!html.includes('KM informado'));
   assert.ok(!html.includes('EXECUCAO')); assert.ok(!html.includes('ART 66'));
   context.window.monitorCards.renderDailyKpis(result.items);
   assert.ok(elements.kpis.innerHTML.includes('7 serviços'));
+  assert.ok(!elements.kpis.innerHTML.includes('km'));
   assert.ok(!elements.kpis.innerHTML.includes('Equipes em aberto'));
   const signature=context.window.monitorCards.getTeamUpdateSignature(result.items[0]);
   assert.notEqual(signature,context.window.monitorCards.getTeamUpdateSignature({...result.items[0],dailySummary:{...result.items[0].dailySummary,services:8}}));
+  const historical = document('2026-11-21');
+  const completed = {equipe:'E1',protocolo:'123',inicioExecucao:'21/11/26 09:50',fimExecucao:'21/11/26 10:00'};
+  historical.servicos = [completed, {...completed,kmInformado:50},
+    {...completed,protocolo:'124',fimExecucao:'21/11/26 11:00'},
+    {equipe:'E1',protocolo:'125'}, {...completed,equipe:'E2'}];
+  docs.set(historical.data,historical);
+  const dates = await daily.listDates('ChicoEletro');
+  assert.equal(dates.includes('2026-11-24'),false);
+  assert.equal(dates.at(-1),'2026-11-21');
+  const history = await daily.readServiceHistory('ChicoEletro',historical.data,'e1');
+  assert.equal(history.total,7);
+  assert.equal(history.services.map(row=>row.protocol).join(','),'124,123');
+  assert.deepEqual(Object.keys(history.services[0]),['protocol','start','end']);
+  await assert.rejects(daily.readServiceHistory('Other',historical.data,'E1'));
+  docs.set('2026-11-23',document('2026-11-23'));
+  const inactive = key => ({...card(key), active:false, ddsHistory:[], ddsDays:[]});
+  const activityItems = [
+    inactive('E1'),
+    {...inactive('E2'),ddsDays:['2026-11-24'],ddsHistory:['ok']},
+    {...inactive('E3'),turnoInicio:'2026-11-24T07:00:00-03:00'},
+    {...inactive('E4'),turnoInicio:'2026-11-01T07:00:00-03:00'},
+    inactive('E5'),
+  ];
+  for (const stale of [true,false]) {
+    const classified = await daily.adapt({...projection(stale),items:activityItems},'ChicoEletro',true);
+    assert.equal(classified.items.map(item=>item.active).join(','),'true,true,true,false,false');
+    assert.equal(activityItems[0].active,false);
+  }
+  const fromDaily = await daily.adapt({company:'ChicoEletro',items:[],collectionFailed:true},'ChicoEletro');
+  assert.equal(fromDaily.monitorMode,'daily');
+  assert.equal(fromDaily.empresa,'ChicoEletro');
+  assert.equal(fromDaily.items.length,1);
+  assert.equal(fromDaily.items[0].teamKey,'E1');
+  assert.equal(fromDaily.items[0].dailySummary.services,7);
+  assert.equal(fromDaily.items[0].turnoInicio,null);
   console.log('OK: modo diário, volta automática, datas, métricas oficiais, cache, corrupção, isolamento, DDS e cartões.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

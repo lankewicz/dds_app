@@ -15,12 +15,14 @@ from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 
 from services.firestore_client import db
 from services.teams_service import clear_teams_cache, get_team, _read_equipment_map
+from services.team_assignment_history import (SUBCOLLECTION, build_month_record,
+    latest_month, month_values, validate_month, validate_effective_date, record_version)
 
 FIELDS = {
     'contract': 'Contrato', 'agency': 'Agência', 'city': 'Base / cidade',
     'workSchedule': 'Turno previsto', 'tablet': 'Tablet', 'tabletPhone': 'Nº Tablet',
     'electricians': 'Eletricistas', 'vehicleCode': 'Veículo observado',
-    'licensePlate': 'Placa', 'tracker': 'Rastreio', 'vehicleBlock': 'Bloqueio', 'insurance': 'Seguro',
+    'licensePlate': 'Placa', 'tracker': 'Rastreador', 'vehicleBlock': 'Bloqueio', 'insurance': 'Seguro',
 }
 
 
@@ -77,6 +79,10 @@ def current_values(team: dict) -> dict:
     equipment = team.get('equipment') or {}
     tablet = equipment.get('tablet') or {}
     result = {key: clean(team.get(key)) for key in FIELDS}
+    result['city'] = result['city'] or clean(team.get('cityBase') or team.get('cidadeBase'))
+    result['licensePlate'] = result['licensePlate'] or clean(team.get('plate'))
+    for key in ('teamType', 'displayName', 'base'):
+        result[key] = clean(team.get(key))
     result['workSchedule'] = clean(team.get('workScheduleNote')) or schedule_text(team.get('workSchedule'))
     result['tablet'] = clean(tablet.get('identifier'))
     result['tabletPhone'] = clean(tablet.get('phoneNumber'))
@@ -149,11 +155,13 @@ def merge_daily_summary(observation: dict, snapshot: dict, registry: dict, paylo
             if not any(belongs(assignment) for assignment in assignments):
                 continue
         values = {'agency': clean(row.get('agencia')), 'contract': clean(row.get('contrato')),
+                  'city': clean(row.get('cidadeBase') or row.get('cidade')),
+                  'licensePlate': clean(row.get('placa')), 'vehicleCode': clean(row.get('equipe')),
                   'tablet': clean(row.get('tablet')).replace('*', '').strip(),
                   'electricians': people([{'fullName': row.get(f'eletricista{i}Nome'),
                                            'registration': row.get(f'eletricista{i}Registro')} for i in (1, 2)])}
         candidates.append((provenance, values))
-    for field in ('agency', 'contract', 'tablet', 'electricians'):
+    for field in ('agency', 'contract', 'city', 'licensePlate', 'vehicleCode', 'tablet', 'electricians'):
         populated = [(meta, values[field]) for meta, values in candidates if values[field]]
         if field == 'electricians':
             populated = [(meta, value) for meta, value in populated if len(value) == 2 and all(p['registration'] for p in value)]
@@ -164,6 +172,8 @@ def merge_daily_summary(observation: dict, snapshot: dict, registry: dict, paylo
         signatures = {json.dumps(value, sort_keys=True, ensure_ascii=True) for _, value in newest}
         if len(signatures) != 1:
             observation.setdefault('warnings', []).append('Resumo diário com valores divergentes para ' + FIELDS[field] + '; confira a origem.')
+            observation.setdefault('conflicts', []).append({'field': field, 'operationalDate': day,
+                                                           'observedAt': newest[0][0].get('observedAt')})
             continue
         meta, value = newest[0]
         old_meta = observation['provenance'].get(field) or {}
@@ -312,21 +322,54 @@ def _signer():
     return URLSafeTimedSerializer(secret, salt='team-orange-review-v1')
 
 
-def create_review(team_key: str, empresa: str) -> dict:
+def create_review(team_key: str, empresa: str, month: str | None = None, import_context: str | None = None) -> dict:
+    context = None
+    if import_context:
+        from services.team_import_context import read_context
+        context = read_context(import_context, team_key, month)
+        month = context['monthKey']
+    elif month:
+        raise ValueError('Selecione o arquivo de produção para identificar a competência da conferência.')
     expected = os.getenv('ROTALOG_EMPRESA', 'ChicoEletro')
     if empresa.casefold() != expected.casefold():
         raise ValueError('Empresa sem fonte ROTALOG configurada para comparação.')
     team = get_team(team_key)
-    if not team:
+    if not team and not context:
         raise ValueError('Equipe não encontrada no cadastro.')
-    ref = db.collection('dds_teams').document(team['teamKey'])
+    if not team and not re.fullmatch(r'[A-Z0-9][A-Z0-9_-]{1,39}', team_key.upper()):
+        raise ValueError('Código da equipe inválido para cadastro.')
+    ref = db.collection('dds_teams').document(team['teamKey'] if team else team_key.upper())
     snap = ref.get()
     data = snap.to_dict() or {}
-    observation = load_observation(team['teamKey'], clean(data.get('rotalogTeamId')))
-    token = _signer().dumps({'id': uuid.uuid4().hex, 'teamKey': snap.id, 'empresa': empresa,
-                            'version': snap.update_time.isoformat(), 'observation': observation})
-    return {'teamKey': snap.id, 'current': current_values({**data, 'equipment': _read_equipment_map(data)}), 'observation': observation,
-            'labels': FIELDS, 'reviewToken': token}
+    if month:
+        validate_month(month)
+    try:
+        if month:
+            from services.team_month_observation import load_month_observation
+            observation = load_month_observation(snap.id, month, clean(data.get('rotalogTeamId')))
+        else:
+            observation = load_observation(team['teamKey'], clean(data.get('rotalogTeamId')))
+    except Exception:
+        if not month:
+            raise
+        observation = {'teamId': clean(data.get('rotalogTeamId')), 'monthKey': month, 'values': {}, 'available': {},
+                       'provenance': {}, 'warnings': ['Observação ROTALOG indisponível. Confira os dados manualmente.'], 'source': 'unavailable'}
+    current = current_values({**data, 'equipment': _read_equipment_map(data)})
+    signed = {'id': uuid.uuid4().hex, 'teamKey': snap.id, 'empresa': empresa,
+              'version': snap.update_time.isoformat() if snap.exists else None, 'observation': observation}
+    if context:
+        signed['importContext'] = context
+    record = None
+    if month:
+        record = latest_month(ref, month)
+        current = month_values(record, month, current)
+        signed.update(monthKey=month, current=current, monthVersion=record_version(record))
+    token = _signer().dumps(signed)
+    labels = {k: FIELDS[k] for k in ('city', 'contract', 'agency', 'electricians', 'vehicleCode', 'licensePlate', 'tracker', 'insurance', 'vehicleBlock')} if month else FIELDS
+    return {'teamKey': snap.id, 'current': current, 'observation': observation,
+            'labels': labels, 'reviewToken': token, 'monthKey': month,
+            'assignment': record, 'newTeam': not snap.exists,
+            'initialRegistryFallback': bool(month and not record), 'importContext': context}
 
 
 def validate_changes(changes: dict) -> dict:
@@ -344,15 +387,22 @@ def validate_changes(changes: dict) -> dict:
         else:
             if not isinstance(value, str) or len(value) > (1000 if key == 'workSchedule' else 200) or not clean(value):
                 raise ValueError('Valor inválido ou insuficiente para ' + FIELDS[key] + '.')
-            out[key] = value.strip()
+            if key == 'licensePlate':
+                from services.team_vehicle_fields import normalize_plate
+                out[key] = normalize_plate(value)
+            else:
+                out[key] = value.strip()
     return out
 
 
-def save_review(token: str, changes: dict, actor: str) -> dict:
+def save_review(token: str, changes: dict, actor: str, *, effective_from: str | None = None,
+                note: str = '', decision: str = 'confirmed') -> dict:
     try:
         review = _signer().loads(token, max_age=1800)
     except (BadSignature, SignatureExpired) as exc:
         raise ReviewConflict('A revisão expirou ou é inválida. Clique em Atualizar novamente.') from exc
+    if review.get('monthKey'):
+        return _save_month_review(review, changes, actor, effective_from, note, decision)
     changes = validate_changes(changes)
     ref = db.collection('dds_teams').document(review['teamKey'])
     digest = hashlib.sha256(json.dumps(changes, sort_keys=True, ensure_ascii=True).encode()).hexdigest()
@@ -405,6 +455,98 @@ def save_review(token: str, changes: dict, actor: str) -> dict:
                                   'observation': review['observation'], 'digest': digest,
                                   'decidedAt': firestore.SERVER_TIMESTAMP})
         return {'ok': True, 'teamKey': snap.id}
+    result = commit(db.transaction())
+    clear_teams_cache()
+    return result
+
+
+def _save_month_review(review, changes, actor, effective_from, note, decision):
+    month = validate_month(review['monthKey'])
+    if ((review.get('importContext') or {}).get('monthKey') != month
+            or review['observation'].get('monthKey') != month):
+        raise ReviewConflict('Atualize a conferência a partir do arquivo de produção antes de salvar.')
+    effective_from = validate_effective_date(month, effective_from)
+    today = datetime.now(ZoneInfo(os.getenv('DDS_TIMEZONE', 'America/Sao_Paulo'))).date().isoformat()
+    if effective_from > today:
+        raise ValueError('A conferência deve se referir a uma data já ocorrida.')
+    if decision not in ('confirmed', 'pending'):
+        raise ValueError('Decisão de conferência inválida.')
+    if decision == 'pending' and not note.strip():
+        raise ValueError('Informe o motivo da pendência.')
+    if set(changes) - {'city', 'contract', 'agency', 'electricians', 'vehicleCode', 'licensePlate', 'tracker', 'insurance', 'vehicleBlock'}:
+        raise ValueError('Campo não permitido na conferência mensal.')
+    changes = validate_changes(changes) if changes else {}
+    ref = db.collection('dds_teams').document(review['teamKey'])
+    monthly_ref = ref.collection(SUBCOLLECTION).document(month)
+    audit_ref = ref.collection('assignment_decisions').document(review['id'])
+    new_team = review['version'] is None
+    if new_team and decision != 'confirmed':
+        raise ValueError('Confirme os dados da equipe nova para cadastrá-la.')
+    digest = hashlib.sha256(json.dumps([changes, effective_from, note, decision], sort_keys=True).encode()).hexdigest()
+
+    @firestore.transactional
+    def commit(transaction):
+        audit = audit_ref.get(transaction=transaction)
+        if audit.exists:
+            if (audit.to_dict() or {}).get('digest') != digest:
+                raise ReviewConflict('Esta revisão já foi salva com outra decisão. Atualize a comparação.')
+            return {'ok': True, 'alreadySaved': True, 'teamKey': review['teamKey']}
+        snap = ref.get(transaction=transaction)
+        if (snap.update_time.isoformat() if snap.exists else None) != review['version']:
+            raise ReviewConflict('O cadastro ou a conferência mudou. Atualize a comparação antes de salvar.')
+        if new_team:
+            trash_ref = db.collection('monitor/trash/dds_teams').document(ref.id)
+            if trash_ref.get(transaction=transaction).exists:
+                raise ReviewConflict('Esta equipe está na lixeira. Restaure o cadastro antes de confirmar a competência.')
+        previous = latest_month(ref, month, transaction=transaction)
+        newest = latest_month(ref, '2099-12', transaction=transaction)
+        if record_version(previous) != review['monthVersion']:
+            raise ReviewConflict('Os dados mensais mudaram. Atualize a comparação antes de salvar.')
+        before = snap.to_dict() or {}
+        current = month_values(previous, month, current_values(before))
+        if decision == 'confirmed':
+            record = build_month_record(month=month, effective_from=effective_from, current=current,
+                                        changes=changes, previous=previous, actor=actor,
+                                        note=note, observation=review['observation'])
+        else:
+            record = {**(previous or {}), 'monthKey': month, 'status': 'pending',
+                      'values': current, 'closingValues': current, 'note': note.strip(), 'actorEmail': actor}
+        record['confirmedAt'] = firestore.SERVER_TIMESTAMP
+        if review.get('importContext'):
+            record['importContext'] = review['importContext']
+        patch = {'assignmentReviewedAt': firestore.SERVER_TIMESTAMP}
+        # An old month's correction must never roll today's registry back.
+        if decision == 'confirmed' and month == today[:7] and (not newest or newest['monthKey'] <= month):
+            closing = record['closingValues']
+            patch.update({k: closing[k] for k in ('city', 'contract', 'agency', 'electricians', 'vehicleCode', 'licensePlate', 'tracker', 'insurance', 'vehicleBlock') if k in closing})
+            patch.update(cityBase=closing.get('city'), plate=closing.get('licensePlate'),
+                         members=[p['fullName'] for p in closing.get('electricians', [])])
+            names = {name.casefold() for name in patch['members']}
+            if clean(before.get('motorista')).casefold() not in names:
+                patch['motorista'] = None
+            patch['coringas'] = [n for n in before.get('coringas', []) if isinstance(n, str) and n.casefold() in names]
+        if review['observation'].get('teamId'):
+            patch['rotalogTeamId'] = review['observation']['teamId']
+        if new_team:
+            from services.team_catalog_create import prepare_team
+            values = record['closingValues']
+            if not values.get('electricians'):
+                raise ValueError('Informe a composição para cadastrar a equipe.')
+            prepared = prepare_team({'empresa': review['empresa'], 'team': {**values, 'teamKey': ref.id},
+                                     'electricians': values['electricians'], 'vehicleCode': values.get('vehicleCode')})
+            transaction.create(ref, {**prepared, **patch, 'teamId': 'DDS-' + uuid.uuid4().hex.upper(),
+                                     'createdByEmail': actor, 'createdAt': firestore.SERVER_TIMESTAMP,
+                                     'updatedByEmail': actor, 'updatedAt': firestore.SERVER_TIMESTAMP,
+                                     'origin': 'production_review'})
+        else:
+            transaction.set(ref, patch, merge=True)
+        transaction.set(monthly_ref, record)
+        transaction.set(audit_ref, {'decision': decision, 'monthKey': month, 'effectiveFrom': effective_from,
+                                  'importContext': review.get('importContext'),
+                                  'actorEmail': actor, 'before': current, 'after': record['values'],
+                                  'note': note, 'observation': review['observation'], 'digest': digest,
+                                  'decidedAt': firestore.SERVER_TIMESTAMP})
+        return {'ok': True, 'teamKey': snap.id, 'monthKey': month, 'decision': decision}
     result = commit(db.transaction())
     clear_teams_cache()
     return result

@@ -7,11 +7,14 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from produtividade.services.producao_import_service import analyze_import_file, get_last_import_job
+from monitor.services.team_import_context import issue_context
 
 
 router = APIRouter()
@@ -28,16 +31,19 @@ async def preview_import(
     file: UploadFile = File(...),
     monthNumber: int | None = Form(None),
     year: int | None = Form(None),
+    ignoredTeamKeys: list[str] | None = Form(None),
 ):
     try:
         file_bytes = await file.read()
-        data = analyze_import_file(
+        data = await run_in_threadpool(analyze_import_file,
             file_name=file.filename or "importacao.xlsx",
             file_bytes=file_bytes,
             selected_month_number=monthNumber,
             selected_year=year,
+            ignored_team_keys=ignoredTeamKeys,
             commit=False,
         )
+        data['importContext'] = issue_context(data, hashlib.sha256(file_bytes).hexdigest())
         return JSONResponse(jsonable_encoder(data))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -51,15 +57,17 @@ async def execute_import(
     monthNumber: int | None = Form(None),
     year: int | None = Form(None),
     resolutions: str | None = Form(None),
+    ignoredTeamKeys: list[str] | None = Form(None),
 ):
     try:
         parsed_resolutions = json.loads(resolutions) if resolutions else {}
         file_bytes = await file.read()
-        data = analyze_import_file(
+        data = await run_in_threadpool(analyze_import_file,
             file_name=file.filename or "importacao.xlsx",
             file_bytes=file_bytes,
             selected_month_number=monthNumber,
             selected_year=year,
+            ignored_team_keys=ignoredTeamKeys,
             commit=True,
             resolutions=parsed_resolutions,
         )

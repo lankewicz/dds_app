@@ -10,6 +10,7 @@ const projection = {schemaVersion:1, company:'ChicoEletro', collectedAt:stamp, c
 const dateParts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo',
   year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date()).map(part=>[part.type,part.value]));
 const day = `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+const yesterday = new Date(Date.parse(`${day}T00:00:00Z`) - 86400000).toISOString().slice(0,10);
 const personnel = {schemaVersion:1, data:day, empresa:'ChicoEletro', registros:[{equipe:'e1', tablet:'CA231',
   eletricistas:[{registro:'123456', nome:'MATEUS COMPLETO'}, {registro:'654321', nome:'GUILHERME COMPLETO'}]}]};
 let orangeFails = false, backupFails = false, issued = 0, backups = 0, direct = 0;
@@ -32,6 +33,13 @@ const context = vm.createContext({URL,URLSearchParams,Map,Set,Date,Promise,JSON,
         return new Response(zlib.gzipSync(JSON.stringify(personnel)));
       }
       return new Response('',{status:404});
+    }
+    if (url.startsWith('https://orange.test/api/data/rotalog/quilometragem/diario')) {
+      if (!url.endsWith('.json.gz')) {
+        return Response.json({company:'ChicoEletro',entries:[{name:`${yesterday}.json.gz`,kind:'file'}]});
+      }
+      return Response.json({empresa:'ChicoEletro',data:yesterday,collectedAt:new Date().toISOString(),
+        resumoEquipes:{registros:[{equipe:'E1',servicosExecutados:3}]}});
     }
     if (url.startsWith('https://orange.test')) {
       direct++; assert.equal(options.credentials,'omit');
@@ -66,5 +74,13 @@ for (const file of ['hosting/orange-torre.js','hosting/monitor-direct.js'])
   await assert.rejects(context.window.orangeTorre.snapshot('monitor','ChicoEletro',validate));
   assert.equal(issued,1);
   await assert.rejects(context.window.orangeTorre.snapshot('monitor','Other',validate));
+  vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..','hosting/monitor-daily.js'),'utf8'),context);
+  // Reload the reader to simulate opening the page with no previous projection.
+  vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..','hosting/monitor-direct.js'),'utf8'),context);
+  const daily = await context.window.monitorDirect.turnos(new URLSearchParams({empresa:'ChicoEletro',active:'true'}));
+  assert.equal(daily.monitorMode,'daily');
+  assert.equal(daily.items[0].teamKey,'E1');
+  assert.equal(daily.items[0].dailySummary.services,3);
+  assert.equal((await context.window.monitorDirect.turnos(new URLSearchParams({empresa:'ChicoEletro',active:'false'}))).items.length,0);
   console.log('OK: projeção completa, filtros, isolamento, leitura direta, backup gzip privado e falha explícita.');
 })().catch(error=>{console.error(error);process.exitCode=1});

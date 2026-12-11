@@ -3,16 +3,17 @@
 
 <head>
 <style>.portal-loading body{visibility:hidden}[hidden]{display:none!important}</style>
-<script src="/static/hosting/portal.js?v=69499a21b2a3"></script>
+<script src="/static/hosting/portal.js?v=dd9eddaf8dee"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Portal DDS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles.css?v=69499a21b2a3">
-  <link rel="stylesheet" href="/static/messaging.css?v=69499a21b2a3">
-  <link rel="stylesheet" href="/static/css/team_catalog.css?v=69499a21b2a3">
+  <link rel="stylesheet" href="/static/styles.css?v=dd9eddaf8dee">
+  <link rel="stylesheet" href="/static/messaging.css?v=dd9eddaf8dee">
+  <link rel="stylesheet" href="/static/css/team_catalog.css?v=dd9eddaf8dee">
+  <link rel="stylesheet" href="/static/css/team_form_layout.css?v=dd9eddaf8dee">
   <link rel="icon" type="image/svg+xml" href="/static/favicon-monitor.svg">
   
   <!-- Firebase SDK -->
@@ -210,6 +211,11 @@
         <button class="modalClose" id="teamFormClose" type="button" aria-label="Fechar" style="margin-left: auto;">×</button>
       </header>
 
+      <nav class="teamFormTabs" role="tablist" aria-label="Seções da equipe">
+        <button id="teamFormTabCadastro" type="button" role="tab" aria-controls="teamFormPanelCadastro" aria-selected="true" data-team-form-tab="cadastro"><span>Equipe</span><small>Cadastro e integrantes</small></button>
+        <button id="teamFormTabEquipamentos" type="button" role="tab" aria-controls="teamFormPanelEquipamentos" aria-selected="false" tabindex="-1" data-team-form-tab="equipamentos"><span>Equipamentos</span><small>Dispositivos e presença DDS</small></button>
+        <button id="teamFormTabTurno" type="button" role="tab" aria-controls="teamFormPanelTurno" aria-selected="false" tabindex="-1" data-team-form-tab="turno"><span>Turno</span><small>Situação e atendimentos do dia</small></button>
+      </nav>
       <div class="modalBody teamFormBody">
         <div class="formNotice" id="teamFormNotice" hidden></div>
 
@@ -218,9 +224,11 @@
           <input type="hidden" id="formEmpresa" />
 
           <div class="teamFormSections">
-            <section class="modalSection formSection">
-              <div class="modalSectionTitle">Cadastro da Equipe</div>
-              <div class="formGrid">
+            <section class="teamOverview" id="teamFormPanelCadastro" role="tabpanel" aria-labelledby="teamFormTabCadastro">
+              <div class="teamWorkspace">
+              <section class="teamEditorCard teamBasicsCard">
+                <header class="teamCardHeading"><div><h3>Dados da equipe</h3><p>Identificação e local de atuação</p></div></header>
+                <div class="formGrid" data-team-basic-fields>
                 <label class="formField formFieldFull">
                   <span class="formLabel">Nome da equipe</span>
                   <input id="formDisplayName" type="text" placeholder="Ex.: Equipe CA001" />
@@ -317,10 +325,26 @@
                 </div>
 
                 <input id="formActive" type="hidden" value="true" />
+                </div>
+              </section>
+              <section class="teamEditorCard teamCrewCard">
+                <header class="teamCardHeading"><div><h3>Integrantes</h3><p>Composição e funções da equipe</p></div><span class="teamMemberCount" data-team-member-count>0 integrantes</span></header>
+                <div data-team-form-members></div>
+                <p class="teamCrewHint">Marque o motorista da equipe e os integrantes que atuam como coringa.</p>
+              </section>
+              <section class="teamEditorCard teamVehicleCard">
+                <header class="teamCardHeading"><div><h3>Veículo e proteção</h3><p>Placa, rastreador e situação do veículo</p></div></header>
+                <div class="formGrid" data-team-vehicle-fields></div>
+              </section>
               </div>
+              <div class="teamActionsBar" data-team-actions></div>
             </section>
 
-            <section class="modalSection formSection formSectionDark">
+            <section class="teamEquipmentPanel" id="teamFormPanelEquipamentos" role="tabpanel" aria-labelledby="teamFormTabEquipamentos" hidden>
+              <header class="teamPageHeading"><h3>Equipamentos da equipe</h3><p>Selecione um dispositivo para consultar ou editar os dados vinculados.</p></header>
+              <div class="formGrid" data-team-form-equipment></div>
+            </section>
+            <section class="teamShiftPanel" id="teamFormPanelTurno" role="tabpanel" aria-labelledby="teamFormTabTurno" hidden>
               <div class="turnoSectionHeader">
                 <div>
                   <div class="modalSectionTitle">Situação Atual do Turno</div>
@@ -359,6 +383,20 @@
                   <div class="popoverEmpty">Nenhum serviço registrado hoje</div>
                 </div>
               </div>
+
+              <details class="manualTurnoEditor" id="rtlServiceHistory">
+                <summary>Histórico de serviços executados no ROTALOG</summary>
+                <div class="formGrid manualTurnoFields">
+                  <label class="formField formFieldFull">
+                    <span class="formLabel">Data do diário</span>
+                    <select data-rtl-history-date disabled></select>
+                  </label>
+                  <div class="formFieldFull">
+                    <div data-rtl-history-status role="status"></div>
+                    <ul data-rtl-history-results hidden></ul>
+                  </div>
+                </div>
+              </details>
 
               <details class="manualTurnoEditor">
                 <summary>
@@ -764,7 +802,7 @@
 
 
   <div class="appFooter">
-    <span class="appVersion">v69499a21b2a3</span>
+    <span class="appVersion">vdd9eddaf8dee</span>
   </div>
 
   <!-- Modal de Confirmação de Lixeira -->
@@ -803,25 +841,29 @@
   </div>
 
   <script>
-    window.appVersion = "69499a21b2a3";
+    window.appVersion = "dd9eddaf8dee";
   </script>
-  <script src="/static/js/monitor_utils.js?v=69499a21b2a3"></script>
-  <script src="/static/hosting/orange-events-config.js?v=69499a21b2a3"></script>
-  <script src="/static/hosting/orange-torre.js?v=69499a21b2a3"></script>
-  <script src="/static/hosting/monitor-daily.js?v=69499a21b2a3"></script>
-  <script src="/static/hosting/monitor-direct.js?v=69499a21b2a3"></script>
-  <script src="/static/js/monitor_feed.js?v=69499a21b2a3"></script>
-  <script src="/static/js/monitor_config.js?v=69499a21b2a3"></script>
-  <script src="/static/js/monitor_cards.js?v=69499a21b2a3"></script>
-  <script src="/static/js/monitor_filters.js?v=69499a21b2a3"></script>
-  <script src="/static/app.js?v=69499a21b2a3"></script>
-  <script src="/static/team-form.js?v=69499a21b2a3"></script>
-  <script src="/static/team-catalog-data.js?v=69499a21b2a3"></script>
-  <script src="/static/team-orange-review.js?v=69499a21b2a3"></script>
-  <script src="/static/team-catalog-create.js?v=69499a21b2a3"></script>
-  <script src="/static/team-catalog.js?v=69499a21b2a3"></script>
-  <script src="/static/messaging.js?v=69499a21b2a3"></script>
-  <script src="/static/requests.js?v=69499a21b2a3"></script>
+  <script src="/static/js/monitor_utils.js?v=dd9eddaf8dee"></script>
+  <script src="/static/hosting/orange-events-config.js?v=dd9eddaf8dee"></script>
+  <script src="/static/hosting/orange-torre.js?v=dd9eddaf8dee"></script>
+  <script src="/static/hosting/monitor-daily.js?v=dd9eddaf8dee"></script>
+  <script src="/static/hosting/monitor-direct.js?v=dd9eddaf8dee"></script>
+  <script src="/static/js/monitor_feed.js?v=dd9eddaf8dee"></script>
+  <script src="/static/js/monitor_config.js?v=dd9eddaf8dee"></script>
+  <script src="/static/js/monitor_cards.js?v=dd9eddaf8dee"></script>
+  <script src="/static/js/monitor_filters.js?v=dd9eddaf8dee"></script>
+  <script src="/static/app.js?v=dd9eddaf8dee"></script>
+  <script src="/static/team-field-controls.js?v=dd9eddaf8dee"></script>
+  <script src="/static/team-form.js?v=dd9eddaf8dee"></script>
+  <script src="/static/team-catalog-data.js?v=dd9eddaf8dee"></script>
+  <script src="/static/city-autocomplete.js?v=dd9eddaf8dee"></script>
+  <script src="/static/team-history.js?v=dd9eddaf8dee"></script>
+  <script src="/static/team-orange-review.js?v=dd9eddaf8dee"></script>
+  <script src="/static/team-catalog-create.js?v=dd9eddaf8dee"></script>
+  <script src="/static/team-catalog.js?v=dd9eddaf8dee"></script>
+  <script src="/static/team-form-tabs.js?v=dd9eddaf8dee"></script>
+  <script src="/static/messaging.js?v=dd9eddaf8dee"></script>
+  <script src="/static/requests.js?v=dd9eddaf8dee"></script>
 </body>
 
 </html>

@@ -551,10 +551,8 @@ function dailyTile(item) {
       <div class="dailyTileReference">ROTALOG · ${esc(reference)}</div>
       <div class="dailyTileMetrics">
         <div>Serviços <strong>${esc(number(daily.services))}</strong></div>
-        <div>KM informado <strong>${esc(number(daily.kmInformed))}</strong></div>
-        <div>KM autorizado <strong>${esc(number(daily.kmAuthorized))}</strong></div>
       </div>
-      <div class="dailyTileNote">${daily.services === null ? 'Sem registro para esta equipe no diário.' : 'Resumo histórico; situação atual indisponível.'}</div>
+      ${daily.services === null ? '<div class="dailyTileNote">Sem registro no diário.</div>' : ''}
       ${dds}
     </div>
   </article>`;
@@ -563,13 +561,11 @@ function dailyTile(item) {
 function renderDailyKpis(items) {
   const target = document.getElementById('kpis');
   if (!target) return;
-  const matched = items.filter(item => item.dailySummary?.services !== null);
-  const sum = field => matched.reduce((total, item) => total + (item.dailySummary?.[field] || 0), 0);
+  const matched = items.filter(item => Number.isInteger(item.dailySummary?.services));
+  const total = matched.reduce((sum, item) => sum + item.dailySummary.services, 0);
   const number = value => new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 1}).format(value);
   target.innerHTML = `<div class="kpi">${matched.length} equipes com diário</div>`
-    + `<div class="kpi">${number(sum('services'))} serviços</div>`
-    + `<div class="kpi">${number(sum('kmInformed'))} km informados</div>`
-    + `<div class="kpi">${number(sum('kmAuthorized'))} km autorizados</div>`;
+    + `<div class="kpi">${number(total)} serviços</div>`;
 }
 
 function tile(item) {

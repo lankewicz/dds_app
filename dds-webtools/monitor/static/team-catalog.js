@@ -1,7 +1,7 @@
 /* Lista do cadastro e conferência manual de linhas copiadas do Excel. */
 (() => {
   const fields = { contract: 'Contrato', agency: 'Agência', city: 'Base / cidade',
-    workSchedule: 'Turno previsto', tracker: 'Rastreio', vehicleBlock: 'Bloqueio',
+    workSchedule: 'Turno previsto', tracker: 'Rastreador', vehicleBlock: 'Bloqueio',
     licensePlate: 'Placa', insurance: 'Seguro' };
   const grid = document.getElementById('formDisplayName')?.closest('.formGrid');
   for (const [key, title] of Object.entries(fields)) {
@@ -9,22 +9,26 @@
     label.className = 'formField';
     const span = document.createElement('span');
     span.className = 'formLabel'; span.textContent = title;
-    const input = document.createElement('input');
-    input.type = 'text'; input.dataset.teamMetadata = key;
+    const input = ['insurance', 'vehicleBlock'].includes(key) ? window.teamFieldControls.booleanSelect(key) : document.createElement(key === 'workSchedule' ? 'textarea' : 'input');
+    if (key === 'workSchedule') input.rows = 2;
+    if (input.tagName === 'INPUT') input.type = 'text'; input.dataset.teamMetadata = key;
     input.maxLength = key === 'workSchedule' ? 1000 : key === 'licensePlate' ? 20 : ['contract', 'vehicleBlock', 'insurance'].includes(key) ? 80 : 120;
     input.addEventListener('input', () => updateDirtyState());
+    input.addEventListener('change', () => updateDirtyState());
+    if (key === 'licensePlate') window.teamFieldControls.attachPlate(input);
     label.append(span, input); grid?.append(label);
+    if (key === 'city') window.cityAutocomplete?.attach(input);
   }
   const dialog = document.createElement('dialog');
   dialog.className = 'teamCatalog teamCatalogList';
   dialog.setAttribute('aria-labelledby', 'teamCatalogTitle');
   dialog.innerHTML = `<div class="teamCatalogHeader"><h2 id="teamCatalogTitle">Cadastro de equipes</h2><div class="teamCatalogHeaderActions"><button type="button" data-maximize class="btnSecondary" aria-pressed="false">Maximizar</button><button type="button" data-close class="btnSecondary">Fechar</button></div></div>
-    <p>Esta lista mostra o cadastro confirmado no Firebase. Clique em <strong>Atualizar com Orange Pi</strong> para comparar as observações recebidas e escolher os campos que deseja salvar.</p>
+    <p>Esta lista mostra o cadastro confirmado. Use <strong>Conferir mês do arquivo</strong> para comparar com os registros do ROTALOG da competência da planilha.</p>
     <div class="teamCatalogTools"><label>Buscar <input type="search" data-search placeholder="Veículo, eletricista, base, tablet ou placa"></label>
     <label>Situação <select data-status><option value="all">Todas</option><option value="active">Ativas</option><option value="inactive">Inativas</option></select></label>
     <label>Visualização <select data-layout><option value="compact">Resumo</option><option value="full">Todos os campos</option></select></label>
     <button type="button" data-reload class="btnSecondary">Recarregar lista</button></div>
-    <button type="button" data-new class="btnPrimary">Nova equipe</button>
+    <div class="teamCatalogTools"><button type="button" data-new class="btnPrimary">Nova equipe</button><button type="button" data-review-monthly class="btnSecondary">Conferir equipes deste filtro com arquivo</button></div>
     <details><summary>Conferir tabela do Excel</summary><p>Copie as 14 colunas, de VEÍCULO até SEGURO, e cole abaixo, com ou sem cabeçalhos. A conferência não grava os dados. Células vazias preservam o cadastro.</p>
     <label>Tabela copiada<textarea data-paste rows="4" placeholder="Cole aqui as células do Excel"></textarea></label>
     <button type="button" data-preview class="btnSecondary">Conferir tabela</button>
@@ -37,6 +41,13 @@
   const compactColumns = new Set(['actions', 'teamKey', 'agency', 'city', 'tablet', 'teamType', 'members', 'active']);
   columns.forEach((title, index) => { const th = document.createElement('th'); th.textContent = title; th.dataset.catalogColumn = columnKeys[index]; $('thead tr').append(th); });
   let saved = [], preview = null, loading = false;
+  $('[data-review-monthly]').addEventListener('click', () => {
+    const query = normalize($('[data-search]').value), status = $('[data-status]').value;
+    const keys = saved.filter(item => (!query || normalize(JSON.stringify(item)).includes(query)) &&
+      (status === 'all' || (status === 'active' ? item.active !== false : item.active === false))).map(item => item.teamKey);
+    if (!keys.length) return;
+    dialog.close(); window.teamOrangeReview.openQueue(keys);
+  });
   const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
   function draw() {
     const query = normalize($('[data-search]').value);
@@ -73,9 +84,13 @@
       td.append(button);
       if (!preview) {
         const update = document.createElement('button');
-        update.type = 'button'; update.className = 'btnSecondary'; update.textContent = 'Atualizar com Orange Pi';
+        update.type = 'button'; update.className = 'btnSecondary'; update.textContent = 'Conferir mês do arquivo';
         update.addEventListener('click', () => { dialog.close(); window.teamOrangeReview.open(item.teamKey); });
         td.append(update);
+        const history = document.createElement('button');
+        history.type = 'button'; history.className = 'btnSecondary'; history.textContent = 'Histórico da equipe';
+        history.addEventListener('click', () => { dialog.close(); window.teamHistory.open(item.teamKey); });
+        td.append(history);
       }
       td.className = 'teamCatalogActions';
       td.dataset.catalogColumn = 'actions';

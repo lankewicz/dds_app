@@ -1,6 +1,7 @@
 // Complete projections only: preserve card rules and DDS data produced by the collector.
 (() => {
   const personnelCache = new Map();
+  const lastMonitor = new Map();
 
   function validate(data, company) {
     if (!data || data.schemaVersion !== 1 || data.company !== company || !Array.isArray(data.items)
@@ -90,25 +91,45 @@
 
   async function turnos(params) {
     const company = params.get('empresa') || '';
-    const {data, source} = await window.orangeTorre.snapshot('monitor', company, validate);
-    const active = params.get('active');
-    const sector = params.get('setor');
+    const force = params.get('refresh') === 'manual';
+    let data, source;
+    try {
+      ({data, source} = await window.orangeTorre.snapshot('monitor', company, validate));
+      if (data.items.length) lastMonitor.set(company, data);
+      else data = {...(lastMonitor.get(company) || data), collectionFailed: true};
+    } catch (error) {
+      if (!window.monitorDaily) throw error;
+      data = {...(lastMonitor.get(company) || {company, items: []}), collectionFailed: true};
+      const fallback = await window.monitorDaily.adapt(data, company, force);
+      if (fallback.monitorMode !== 'daily') throw error;
+      return filterCards(fallback, params);
+    }
+    if (data.collectionFailed && !data.items.length && window.monitorDaily) {
+      return filterCards(await window.monitorDaily.adapt(data, company, force), params);
+    }
     let personnelByTeam = new Map();
     try {
-      personnelByTeam = await readDailyPersonnel(company, params.get('refresh') === 'manual');
+      personnelByTeam = await readDailyPersonnel(company, force);
     } catch (error) {
       console.warn('Dados de colaboradores do diário Rotalog indisponíveis:', error);
     }
-    const items = data.items.filter(item =>
-      (!['true', 'false'].includes(active) || item.active === (active === 'true'))
-      && (!sector || sector === 'TODOS' || String(item.setor || 'TODOS') === sector))
-      .map(item => ({
-        ...item,
-        copelTablet: personnelByTeam.get(String(item.teamKey || '').trim().toUpperCase())?.tablet || item.tablet,
-        copelPersonnel: personnelByTeam.get(String(item.teamKey || '').trim().toUpperCase())?.electricians || [],
-      }));
+    const items = data.items.map(item => ({
+      ...item,
+      copelTablet: personnelByTeam.get(String(item.teamKey || '').trim().toUpperCase())?.tablet || item.tablet,
+      copelPersonnel: personnelByTeam.get(String(item.teamKey || '').trim().toUpperCase())?.electricians || [],
+    }));
     const result = {...data, items, empresa: data.company, serverTime: data.collectedAt, dataSource: source};
-    return window.monitorDaily ? window.monitorDaily.adapt(result, company, params.get('refresh') === 'manual') : result;
+    const adapted = window.monitorDaily ? await window.monitorDaily.adapt(result, company, force) : result;
+    return filterCards(adapted, params);
+  }
+
+  function filterCards(data, params) {
+    const active = params.get('active');
+    const sector = params.get('setor');
+    const items = data.items.filter(item =>
+      (!sector || sector === 'TODOS' || String(item.setor || 'TODOS') === sector)
+      && (!['true', 'false'].includes(active) || item.active === (active === 'true')));
+    return {...data, items};
   }
   window.monitorDirect = {turnos, validate};
 })();

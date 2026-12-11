@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from typing import List
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+from services.team_vehicle_fields import normalize_plate
 
 
 class EquipmentPayload(BaseModel):
@@ -48,6 +49,11 @@ class TeamBasePayload(BaseModel):
     licensePlate: str | None = Field(default=None, max_length=20)
     vehicleBlock: str | None = Field(default=None, max_length=80)
     insurance: str | None = Field(default=None, max_length=80)
+
+    @field_validator('licensePlate', mode='before')
+    @classmethod
+    def format_license_plate(cls, value):
+        return normalize_plate(value)
 
 
 class TeamTurnoPayload(BaseModel):

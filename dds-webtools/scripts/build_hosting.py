@@ -15,7 +15,7 @@ PUBLIC = REPOSITORY / 'public'
 AREAS = {'fiscal': 'Fiscal / Boletim Cidades', 'monitor': 'Monitor de Turnos', 'vexpenses': 'VExpenses',
          'produtividade': 'Monitor de Produtividade', 'bdo': 'Boletim x Ponto',
          'controle_projetos': 'Controle de Projetos'}
-ASSET_EXTENSIONS = {'.js', '.css', '.svg', '.png', '.webp', '.jpg', '.jpeg',
+ASSET_EXTENSIONS = {'.js', '.css', '.csv', '.svg', '.png', '.webp', '.jpg', '.jpeg',
                     '.gif', '.ico', '.woff', '.woff2', '.ttf', '.avif'}
 
 

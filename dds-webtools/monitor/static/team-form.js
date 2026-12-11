@@ -167,18 +167,18 @@ function normalizeMembersText(value) {
 
 function createMemberRowHtml(name = "", isDriver = false, isCoringa = false) {
   return `
-    <div class="memberRow" style="display: flex; align-items: center; gap: 8px; width: 100%;">
-      <input type="text" class="memberInput" value="${escapeHtml(name)}" placeholder="Nome do integrante" style="flex: 1; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .10); color: #fff; border-radius: 14px; padding: 11px 12px; outline: none; font-size: 14px;">
+    <div class="memberRow">
+      <input type="text" class="memberInput" value="${escapeHtml(name)}" placeholder="Nome do integrante" aria-label="Nome do integrante">
       
-      <button type="button" class="btnDriverToggle ${isDriver ? 'active' : ''}" title="Motorista" style="background: transparent; border: none; cursor: pointer; padding: 6px; color: ${isDriver ? '#2196F3' : 'rgba(255,255,255,0.35)'}; display: flex; align-items: center; transition: color 0.2s;" onclick="toggleRowDriver(this)">
+      <button type="button" class="btnDriverToggle ${isDriver ? 'active' : ''}" title="Motorista" aria-pressed="${isDriver}" onclick="toggleRowDriver(this)"><span class="memberActionLabel">Motorista</span>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12,2C6.5,2 2,6.5 2,12C2,17.5 6.5,22 12,22C17.5,22 22,17.5 22,12C22,6.5 17.5,2 12,2M12,4C15.8,4 19,6.9 19.8,10.5H16.2C15.6,9 14,8 12,8C10,8 8.4,9 7.8,10.5H4.2C5,6.9 8.2,4 12,4M4.2,13.5H7.8C8.4,15 10,16 12,16C14,16 15.6,15 16.2,13.5H19.8C19,17.1 15.8,20 12,20C8.2,20 5,17.1 4.2,13.5Z"/></svg>
       </button>
       
-      <button type="button" class="btnCoringaToggle ${isCoringa ? 'active' : ''}" title="Coringa" style="background: transparent; border: none; cursor: pointer; padding: 6px; color: ${isCoringa ? '#4CAF50' : 'rgba(255,255,255,0.35)'}; display: flex; align-items: center; transition: color 0.2s;" onclick="toggleRowCoringa(this)">
+      <button type="button" class="btnCoringaToggle ${isCoringa ? 'active' : ''}" title="Coringa" aria-pressed="${isCoringa}" onclick="toggleRowCoringa(this)"><span class="memberActionLabel">Coringa</span>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M17,20A3,3 0 0,0 20,17A3,3 0 0,0 17,14A3,3 0 0,0 14,17A3,3 0 0,0 17,20M7,12A3,3 0 0,0 10,9A3,3 0 0,0 7,6A3,3 0 0,0 4,9A3,3 0 0,0 7,12M17,22H7C4.67,22 2,20.83 2,18.5V18H22V18.5C22,20.83 19.33,22 17,22M17,12A1,1 0 0,0 18,11V9H21L17,5L13,9H16V11A1,1 0 0,0 17,12M7,4A1,1 0 0,0 6,5V7H3L7,11L11,7H8V5A1,1 0 0,0 7,4Z"/></svg>
       </button>
       
-      <button type="button" class="btnRemoveMember" title="Remover" style="background: transparent; border: none; cursor: pointer; padding: 6px; color: rgba(244,67,54,0.7); display: flex; align-items: center; transition: color 0.2s;" onclick="removeMemberRow(this)">
+      <button type="button" class="btnRemoveMember" title="Remover integrante" aria-label="Remover integrante" onclick="removeMemberRow(this)">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/></svg>
       </button>
     </div>
@@ -192,11 +192,13 @@ window.toggleRowDriver = function(btn) {
   
   container.querySelectorAll(".btnDriverToggle").forEach(b => {
     b.classList.remove("active");
+    b.setAttribute('aria-pressed', 'false');
     b.style.color = "rgba(255,255,255,0.35)";
   });
   
   if (!isActive) {
     btn.classList.add("active");
+    btn.setAttribute('aria-pressed', 'true');
     btn.style.color = "#2196F3";
   }
   updateDirtyState();
@@ -204,6 +206,7 @@ window.toggleRowDriver = function(btn) {
 
 window.toggleRowCoringa = function(btn) {
   const isActive = btn.classList.contains("active");
+  btn.setAttribute('aria-pressed', String(!isActive));
   if (isActive) {
     btn.classList.remove("active");
     btn.style.color = "rgba(255,255,255,0.35)";
@@ -1319,8 +1322,17 @@ function equipmentSignature(value) {
 function renderEquipmentCards() {
   Object.entries(EQUIPMENT_META).forEach(([equipmentType, meta]) => {
     const equipment = normalizeEquipment(equipmentState?.[equipmentType] || {}, equipmentType);
-    const summary = equipment.identifier || equipment.summary || summarizeEquipment(equipment) || '';
+    const candidates = [equipment.identifier, summarizeEquipment(equipment), equipment.summary];
+    const summary = candidates.find(value => typeof value === 'string' && value.trim() && !/^(?:\{|\[|None$|null$)/.test(value.trim())) || '';
     if (meta.summaryEl) meta.summaryEl.textContent = summary || 'Nenhum equipamento vinculado';
+    const card = meta.summaryEl?.closest('.equipmentCard');
+    if (card) {
+      card.classList.toggle('hasEquipment', Boolean(summary));
+      if (!card.querySelector('.equipmentCardAction')) {
+        const action = document.createElement('span'); action.className = 'equipmentCardAction';
+        action.textContent = 'Ver e editar →'; card.append(action);
+      }
+    }
   });
   if (equipmentSummaryDds) {
     equipmentSummaryDds.textContent = 'Ver histórico (3 sem.)';
@@ -1380,7 +1392,7 @@ function fillForm(data) {
   formEmpresa.value = turno.empresa || data?.empresa || state().getEmpresa?.() || '';
   formDisplayName.value = team.displayName || formTeamKey.value;
   document.querySelectorAll('[data-team-metadata]').forEach(input => {
-    input.value = team[input.dataset.teamMetadata] || '';
+    window.teamFieldControls.setValue(input, team[input.dataset.teamMetadata] ?? '');
   });
   if (formTeamType) formTeamType.value = team.teamType || '';
   const container = document.getElementById("membersContainer");
@@ -1588,8 +1600,11 @@ function saveEquipmentEditor() {
 
 async function openTeamForm(teamKey) {
   if (!teamKey) return;
+  window.teamFormTabs?.reset();
   openTeamKey = teamKey;
   const currentItem = state().findItem ? state().findItem(teamKey) : null;
+  window.monitorDaily?.bindServiceHistory(state().getEmpresa?.(),
+    currentItem?.dailySummary?.vehicleCode || currentItem?.operacional?.veiculo || teamKey);
 
   // Limpa campos do formulário imediatamente para não mostrar dados da equipe anterior
   suspendDirtyTracking = true;
@@ -1674,6 +1689,8 @@ function closeTeamForm() {
 
 async function saveTeamForm() {
   if (saveInFlight) return;
+  const plateInput = document.querySelector('[data-team-metadata="licensePlate"]');
+  if (plateInput && !plateInput.reportValidity()) return;
   if (!currentDirty) {
     closeTeamForm();
     return;
@@ -1881,7 +1898,7 @@ window.teamForm = {
     if (!await openTeamForm(teamKey)) return;
     document.querySelectorAll('[data-team-metadata]').forEach(input => {
       const value = row[input.dataset.teamMetadata];
-      if (value) input.value = value;
+      if (value) window.teamFieldControls.setValue(input, value);
     });
     const mappedType = { 'NR-10': 'STC', EP: 'EP', LV: 'LINHA_VIVA' }[row.teamType];
     if (mappedType) formTeamType.value = mappedType;

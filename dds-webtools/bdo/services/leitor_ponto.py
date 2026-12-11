@@ -1,5 +1,6 @@
 # d:\programas\DDS\dds-webtools\bdo\services\leitor_ponto.py
 import unicodedata
+import re
 from io import StringIO, BytesIO
 import pandas as pd
 
@@ -98,6 +99,15 @@ def extrair_ponto_dataframe(file_bytes: bytes, filename: str) -> pd.DataFrame:
         "Extra 100%N": encontrar_coluna(df, ["Extra   100%N", "Extra 100%N", "EXTRA 100%N", "Extra 100% N"]),
         "Interjornada": encontrar_coluna(df, ["Interjornada", "INTERJORNADA", "Inter jornada"]),
     }
+    colunas_batidas = []
+    for numero in range(1, 4):
+        for tipo in ("Entrada", "Saída"):
+            opcoes = [f"{tipo} {numero}", f"{numero}ª {tipo}"]
+            if numero == 1:
+                opcoes.append(tipo)
+            coluna = encontrar_coluna(df, opcoes)
+            if coluna:
+                colunas_batidas.append((tipo, coluna))
 
     def texto_limpo(valor):
         if pd.isna(valor):
@@ -138,6 +148,22 @@ def extrair_ponto_dataframe(file_bytes: bytes, filename: str) -> pd.DataFrame:
                 },
                 "chave_unica": chave,
             }
+            if colunas_batidas:
+                batidas = {"Entrada": [], "Saída": []}
+                dia_batida = pd.Timestamp(data.date())
+                anterior = None
+                for tipo, coluna in colunas_batidas:
+                    hora = re.fullmatch(r"([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?", texto_limpo(linha[coluna]))
+                    if not hora:
+                        continue
+                    instante = dia_batida + pd.Timedelta(hours=int(hora[1]), minutes=int(hora[2]))
+                    if anterior is not None and instante < anterior:
+                        dia_batida += pd.Timedelta(days=1)
+                        instante += pd.Timedelta(days=1)
+                    batidas[tipo].append(instante.isoformat())
+                    anterior = instante
+                registro["Entrada registrada"] = next(iter(batidas["Entrada"]), "")
+                registro["Saída registrada"] = next(reversed(batidas["Saída"]), "")
             registros.append(registro)
         except Exception as e:
             ignorados += 1

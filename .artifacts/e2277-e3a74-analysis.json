@@ -1,0 +1,4885 @@
+{
+  "summary": [
+    {
+      "date": "2026-10-01",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-01.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "01/10/2026 | (30/09) 21:28 - (01/10) 22:51",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 4,
+      "kmInformado": 143.0,
+      "kmGlosadoCritico": 40.67,
+      "kmGlosadoParecer": 12.32,
+      "kmAutorizadoInicial": 54.81,
+      "kmRecuperadoParecer": 35.67,
+      "kmAutorizadoFinal": 90.48,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-02",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-02.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "02/10/2026 | 00:03 - 22:07",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 136.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 45.08,
+      "kmAutorizadoInicial": 96.67,
+      "kmRecuperadoParecer": 3.99,
+      "kmAutorizadoFinal": 100.66,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-03",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-03.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "03/10/2026 | (02/10) 22:08 - (03/10) 21:31",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 6,
+      "kmInformado": 141.0,
+      "kmGlosadoCritico": 13.5,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 19.89,
+      "kmRecuperadoParecer": 107.8,
+      "kmAutorizadoFinal": 127.69,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-04",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-04.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "04/10/2026 | 06:25 - 19:08",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 174.0,
+      "kmGlosadoCritico": 6.0,
+      "kmGlosadoParecer": 30.59,
+      "kmAutorizadoInicial": 76.46,
+      "kmRecuperadoParecer": 88.36,
+      "kmAutorizadoFinal": 164.82,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-05",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-05.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "05/10/2026 | 07:07 - 23:36",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 18,
+      "kmInformado": 159.0,
+      "kmGlosadoCritico": 53.34,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 57.71,
+      "kmRecuperadoParecer": 54.46,
+      "kmAutorizadoFinal": 112.17,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-06",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-06.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "06/10/2026 | (05/10) 23:24 - (06/10) 18:17",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 4,
+      "kmInformado": 61.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 59.23,
+      "kmRecuperadoParecer": 6.87,
+      "kmAutorizadoFinal": 66.1,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-07",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-07.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "07/10/2026 | 07:01 - 18:11",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 7,
+      "kmInformado": 154.0,
+      "kmGlosadoCritico": 23.0,
+      "kmGlosadoParecer": 19.47,
+      "kmAutorizadoInicial": 88.7,
+      "kmRecuperadoParecer": 24.9,
+      "kmAutorizadoFinal": 113.6,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-08",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-08.json.gz",
+      "equipe": "E2277",
+      "tablet": "CA224",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "08/10/2026 | 06:54 - 12:14",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 8,
+      "kmInformado": 37.0,
+      "kmGlosadoCritico": 5.17,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 21.98,
+      "kmRecuperadoParecer": 11.32,
+      "kmAutorizadoFinal": 33.3,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-11",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-11.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "11/10/2026 | 08:18 - 19:06",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 8,
+      "kmInformado": 239.0,
+      "kmGlosadoCritico": 27.33,
+      "kmGlosadoParecer": 44.0,
+      "kmAutorizadoInicial": 98.68,
+      "kmRecuperadoParecer": 70.82,
+      "kmAutorizadoFinal": 169.5,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-12",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-12.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "12/10/2026 | 06:24 - 22:43",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 9,
+      "kmInformado": 168.0,
+      "kmGlosadoCritico": 7.17,
+      "kmGlosadoParecer": 5.0,
+      "kmAutorizadoInicial": 159.09,
+      "kmRecuperadoParecer": 21.59,
+      "kmAutorizadoFinal": 180.68,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-13",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-13.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "13/10/2026 | (12/10) 22:43 - (13/10) 23:21",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 7,
+      "kmInformado": 135.0,
+      "kmGlosadoCritico": 7.17,
+      "kmGlosadoParecer": 13.38,
+      "kmAutorizadoInicial": 86.01,
+      "kmRecuperadoParecer": 30.6,
+      "kmAutorizadoFinal": 116.61,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-14",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-14.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "14/10/2026 | (13/10) 23:28 - (14/10) 23:27",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 10,
+      "kmInformado": 173.0,
+      "kmGlosadoCritico": 6.67,
+      "kmGlosadoParecer": 11.3,
+      "kmAutorizadoInicial": 160.39,
+      "kmRecuperadoParecer": 13.93,
+      "kmAutorizadoFinal": 174.32,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-15",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-15.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "15/10/2026 | (14/10) 23:32 - (15/10) 19:50",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 11,
+      "kmInformado": 166.0,
+      "kmGlosadoCritico": 11.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 141.67,
+      "kmRecuperadoParecer": 27.25,
+      "kmAutorizadoFinal": 168.92,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-16",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-16.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "16/10/2026 | 07:03 - 22:21",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 9,
+      "kmInformado": 148.0,
+      "kmGlosadoCritico": 32.33,
+      "kmGlosadoParecer": 23.01,
+      "kmAutorizadoInicial": 61.68,
+      "kmRecuperadoParecer": 30.98,
+      "kmAutorizadoFinal": 92.66,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-17",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-17.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "17/10/2026 | (16/10) 22:21 - (17/10) 00:51",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 2,
+      "kmInformado": 62.0,
+      "kmGlosadoCritico": 10.32,
+      "kmGlosadoParecer": 10.06,
+      "kmAutorizadoInicial": 41.62,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 41.62,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-19",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-19.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "19/10/2026 | 07:02 - 17:58",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 8,
+      "kmInformado": 116.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 18.16,
+      "kmAutorizadoInicial": 82.5,
+      "kmRecuperadoParecer": 15.49,
+      "kmAutorizadoFinal": 97.99,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-20",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-20.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "20/10/2026 | 07:05 - 18:33",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 6,
+      "kmInformado": 184.0,
+      "kmGlosadoCritico": 38.0,
+      "kmGlosadoParecer": 48.46,
+      "kmAutorizadoInicial": 104.54,
+      "kmRecuperadoParecer": 11.89,
+      "kmAutorizadoFinal": 116.43,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-21",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-21.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/10/2026 | 07:03 - 18:00",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 6,
+      "kmInformado": 160.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 33.04,
+      "kmAutorizadoInicial": 91.64,
+      "kmRecuperadoParecer": 35.32,
+      "kmAutorizadoFinal": 126.96,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-22",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-22.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "22/10/2026 | 07:02 - 18:03",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 5,
+      "kmInformado": 104.0,
+      "kmGlosadoCritico": 19.79,
+      "kmGlosadoParecer": 7.79,
+      "kmAutorizadoInicial": 75.91,
+      "kmRecuperadoParecer": 18.73,
+      "kmAutorizadoFinal": 94.64,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-23",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-23.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "23/10/2026 | 07:02 - 17:49",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 7,
+      "kmInformado": 118.0,
+      "kmGlosadoCritico": 2.67,
+      "kmGlosadoParecer": 4.71,
+      "kmAutorizadoInicial": 117.27,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 117.27,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-25",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-25.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-26",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-26.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "26/10/2026 | (25/10) 23:06 - (26/10) 22:26",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 10,
+      "kmInformado": 136.0,
+      "kmGlosadoCritico": 5.83,
+      "kmGlosadoParecer": 5.76,
+      "kmAutorizadoInicial": 131.67,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 131.67,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-27",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-27.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-28",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-28.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-29",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-29.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-30",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-30.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-31",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-31.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-03",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-03.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-05",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-05.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-07",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-07.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-08",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-08.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "VITOR",
+      "eletricista1Registro": "",
+      "eletricista1Nome": "VITOR",
+      "eletricista2": "WILLIAN",
+      "eletricista2Registro": "",
+      "eletricista2Nome": "WILLIAN",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 164.06,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 61.8,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-16",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-16.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "16/11/2026 | 09:25 - 23:44",
+      "eletricista1": "VITOR",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "WILLIAN",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 11,
+      "kmInformado": 126.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 177.56,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 177.56,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 2,
+      "kmEmAnalise": 17.9,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-17",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-17.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "17/11/2026 | (16/11) 23:46 - (17/11) 19:16",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 4,
+      "kmInformado": 98.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 55.85,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 55.85,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 5,
+      "kmEmAnalise": 53.7,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-18",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-18.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "18/11/2026 | 06:55 - 20:28",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 11,
+      "kmInformado": 189.0,
+      "kmGlosadoCritico": 23.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 133.94,
+      "kmRecuperadoParecer": 38.1,
+      "kmAutorizadoFinal": 172.04,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-19",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-19.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "19/11/2026 | 07:13 - 23:30",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 9,
+      "kmInformado": 144.0,
+      "kmGlosadoCritico": 11.33,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 83.41,
+      "kmRecuperadoParecer": 59.81,
+      "kmAutorizadoFinal": 143.22,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-20",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-20.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "20/11/2026 | (19/11) 23:32 - (20/11) 23:23",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 5,
+      "kmInformado": 205.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 149.89,
+      "kmRecuperadoParecer": 173.08,
+      "kmAutorizadoFinal": 322.97,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-21",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-21.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/11/2026 | (20/11) 14:21 - (21/11) 22:07",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 282.0,
+      "kmGlosadoCritico": 105.92,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 164.06,
+      "kmRecuperadoParecer": 61.81,
+      "kmAutorizadoFinal": 225.87,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-22",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-22.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "22/11/2026 | (21/11) 22:08 - (22/11) 23:37",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 7,
+      "kmInformado": 209.0,
+      "kmGlosadoCritico": 2.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 177.7,
+      "kmRecuperadoParecer": 49.88,
+      "kmAutorizadoFinal": 227.58,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-23",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-23.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "23/11/2026 | (22/11) 23:38 - (23/11) 20:18",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 11,
+      "kmInformado": 179.0,
+      "kmGlosadoCritico": 13.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 159.42,
+      "kmRecuperadoParecer": 36.9,
+      "kmAutorizadoFinal": 196.32,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-24",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-24.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "24/11/2026 | 07:10 - 14:27",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 6,
+      "kmInformado": 125.0,
+      "kmGlosadoCritico": 37.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 57.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 57.45,
+      "aguardandoJustificativa": 3,
+      "kmAguardandoJustificativa": 43.9,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    }
+  ],
+  "personnel": [
+    {
+      "date": "2026-10-01",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-01.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-02.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-03.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-04.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-05.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-06.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-07.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-08.json.gz",
+      "equipe": "E2277",
+      "tablet": "CA224",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-11.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-12.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-13.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-14.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-15.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-16.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-17",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-17.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-19.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-20.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-21.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-22",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-22.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-23.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-25",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-25.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-26.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "353586",
+          "nome": "VALDIR JOSE SCHERER DA ROSA"
+        },
+        {
+          "registro": "355201",
+          "nome": "DAIANE DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-27.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-28.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-29.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-30.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-31",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-10-31.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-03.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-05.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-07.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-08.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "",
+          "nome": "VITOR"
+        },
+        {
+          "registro": "",
+          "nome": "WILLIAN"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-16.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-17.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-18.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-19.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-20.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-21.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-22.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-23.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-24.json.gz",
+      "equipe": "E2277",
+      "tablet": "",
+      "eletricistas": [
+        {
+          "registro": "392224",
+          "nome": "VITOR DANIEL DA ROCHA ASTRISSI"
+        },
+        {
+          "registro": "397365",
+          "nome": "WILLIAN RUTSATZ DA SILVA"
+        }
+      ]
+    }
+  ],
+  "identities": {
+    "TEAM-72644FF19610": {
+      "teamId": "TEAM-72644FF19610",
+      "createdAt": "2026-09-25T07:02:00-03:00",
+      "vehicleAssignments": [
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-09-25T07:02:00-03:00",
+          "to": "2026-10-30T16:34:03.786951-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-10-30T16:34:03.786951-03:00",
+          "to": "2026-11-06T06:10:27.930344-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:10:27.930344-03:00",
+          "to": "2026-11-06T06:13:28.608733-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:13:28.608733-03:00",
+          "to": "2026-11-06T06:13:28.608733-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:13:28.608733-03:00",
+          "to": "2026-11-06T06:16:33.236732-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:16:33.236732-03:00",
+          "to": "2026-11-06T06:16:33.236732-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:16:33.236732-03:00",
+          "to": "2026-11-06T06:19:30.073458-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:19:30.073458-03:00",
+          "to": "2026-11-06T06:19:30.073458-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:19:30.073458-03:00",
+          "to": "2026-11-06T06:22:32.000957-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:22:32.000957-03:00",
+          "to": "2026-11-06T06:22:32.000957-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:22:32.000957-03:00",
+          "to": "2026-11-06T06:25:36.307648-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:25:36.307648-03:00",
+          "to": "2026-11-06T06:25:36.307648-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:25:36.307648-03:00",
+          "to": "2026-11-06T06:28:29.017321-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:28:29.017321-03:00",
+          "to": "2026-11-06T06:28:29.017321-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:28:29.017321-03:00",
+          "to": "2026-11-06T06:31:40.006375-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:31:40.006375-03:00",
+          "to": "2026-11-06T06:31:40.006375-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:31:40.006375-03:00",
+          "to": "2026-11-06T06:34:38.239423-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:34:38.239423-03:00",
+          "to": "2026-11-06T06:34:38.239423-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:34:38.239423-03:00",
+          "to": "2026-11-06T06:37:36.774409-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:37:36.774409-03:00",
+          "to": "2026-11-06T06:37:36.774409-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:37:36.774409-03:00",
+          "to": "2026-11-06T06:40:39.292353-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:40:39.292353-03:00",
+          "to": "2026-11-06T06:40:39.292353-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:40:39.292353-03:00",
+          "to": "2026-11-06T06:43:42.981804-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:43:42.981804-03:00",
+          "to": "2026-11-06T06:43:42.981804-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:43:42.981804-03:00",
+          "to": "2026-11-06T06:46:46.314657-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:46:46.314657-03:00",
+          "to": "2026-11-06T06:46:46.314657-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:46:46.314657-03:00",
+          "to": "2026-11-06T06:49:42.186380-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:49:42.186380-03:00",
+          "to": "2026-11-06T06:49:42.186380-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:49:42.186380-03:00",
+          "to": "2026-11-06T06:52:39.878166-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:52:39.878166-03:00",
+          "to": "2026-11-06T06:52:39.878166-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:52:39.878166-03:00",
+          "to": "2026-11-06T06:55:43.320263-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:55:43.320263-03:00",
+          "to": "2026-11-06T06:55:43.320263-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:55:43.320263-03:00",
+          "to": "2026-11-06T06:58:58.343221-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T06:58:58.343221-03:00",
+          "to": "2026-11-06T06:58:58.343221-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T06:58:58.343221-03:00",
+          "to": "2026-11-06T07:01:52.791669-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T07:01:52.791669-03:00",
+          "to": "2026-11-06T07:01:52.791669-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T07:01:52.791669-03:00",
+          "to": "2026-11-06T07:05:10.812540-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T07:05:10.812540-03:00",
+          "to": "2026-11-06T07:05:10.812540-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T07:05:10.812540-03:00",
+          "to": "2026-11-06T07:07:54.174400-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T07:07:54.174400-03:00",
+          "to": "2026-11-06T07:07:54.174400-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-06T07:07:54.174400-03:00",
+          "to": "2026-11-06T07:22:55.346323-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-06T07:22:55.346323-03:00",
+          "to": "2026-11-09T07:50:16.112014-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-09T07:50:16.112014-03:00",
+          "to": "2026-11-10T07:25:09.789499-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-10T07:25:09.789499-03:00",
+          "to": "2026-11-11T07:09:48.991322-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-11T07:09:48.991322-03:00",
+          "to": "2026-11-11T07:21:55.564324-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-11T07:21:55.564324-03:00",
+          "to": "2026-11-12T06:20:37.208242-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-12T06:20:37.208242-03:00",
+          "to": "2026-11-12T07:18:01.591911-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-12T07:18:01.591911-03:00",
+          "to": "2026-11-12T07:24:03.944559-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E2277",
+          "from": "2026-11-12T07:24:03.944559-03:00",
+          "to": "2026-11-12T07:27:04.041632-03:00",
+          "reason": "VEHICLE_CHANGED"
+        },
+        {
+          "vehicleCode": "E4A74",
+          "from": "2026-11-12T07:27:04.041632-03:00",
+          "to": null
+        }
+      ],
+      "memberAliases": [
+        {
+          "membersKey": "DAIANE|VALDIR",
+          "displayName": "VALDIR DAIANE",
+          "firstSeenAt": "2026-09-25T07:02:00-03:00"
+        },
+        {
+          "membersKey": "DAIANE",
+          "displayName": "DAIANE",
+          "firstSeenAt": "2026-10-08T06:56:15.468988-03:00"
+        }
+      ],
+      "updatedAt": "2026-11-12T07:27:04.041632-03:00",
+      "professionals": [
+        {
+          "professionalId": "353586",
+          "registration": "353586",
+          "fullName": "VALDIR JOSE SCHERER DA ROSA",
+          "firstSeenAt": "2026-09-25T07:02:00-03:00",
+          "lastSeenAt": "2026-11-11T07:03:00-03:00"
+        },
+        {
+          "professionalId": "355201",
+          "registration": "355201",
+          "fullName": "DAIANE DA SILVA",
+          "firstSeenAt": "2026-09-25T07:02:00-03:00",
+          "lastSeenAt": "2026-11-11T07:03:00-03:00"
+        },
+        {
+          "professionalId": "NAME:VALDIR",
+          "registration": "",
+          "fullName": "VALDIR",
+          "firstSeenAt": "2026-10-01T21:28:00-03:00",
+          "lastSeenAt": "2026-10-26T23:06:00-03:00"
+        },
+        {
+          "professionalId": "NAME:DAIANE",
+          "registration": "",
+          "fullName": "DAIANE",
+          "firstSeenAt": "2026-10-01T21:28:00-03:00",
+          "lastSeenAt": "2026-10-26T23:06:00-03:00"
+        }
+      ],
+      "crewHistory": [
+        {
+          "observedAt": "2026-08-11T07:06:00-03:00",
+          "shiftReference": "11/08/2026 | 07:06 - 18:17",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-12T07:06:00-03:00",
+          "shiftReference": "12/08/2026 | 07:06 - 18:30",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-13T06:02:00-03:00",
+          "shiftReference": "13/08/2026 | 06:02 - 17:48",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-14T07:06:00-03:00",
+          "shiftReference": "14/08/2026 | 07:06 - 18:09",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-15T07:03:00-03:00",
+          "shiftReference": "15/08/2026 | 07:03 - 20:07",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-16T07:14:00-03:00",
+          "shiftReference": "16/08/2026 | 07:14 - 19:06",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-17T07:04:00-03:00",
+          "shiftReference": "17/08/2026 | 07:04 - 23:59",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-18T00:00:00-03:00",
+          "shiftReference": "18/08/2026 | 00:00 - 22:37",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-19T22:37:00-03:00",
+          "shiftReference": "19/08/2026 | (18/08) 22:37 - (19/08) 17:49",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-21T07:04:00-03:00",
+          "shiftReference": "21/08/2026 | 07:04 - 17:50",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-22T08:17:00-03:00",
+          "shiftReference": "22/08/2026 | 08:17 - 20:32",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-24T07:04:00-03:00",
+          "shiftReference": "24/08/2026 | 07:04 - 10:24",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-25T07:00:00-03:00",
+          "shiftReference": "25/08/2026 | 07:00 - 17:56",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-26T07:05:00-03:00",
+          "shiftReference": "26/08/2026 | 07:05 - 17:55",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-27T07:03:00-03:00",
+          "shiftReference": "27/08/2026 | 07:03 - 17:50",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-28T07:04:00-03:00",
+          "shiftReference": "28/08/2026 | 07:04 - 18:40",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-29T09:04:00-03:00",
+          "shiftReference": "29/08/2026 | 09:04 - 20:01",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-30T07:03:00-03:00",
+          "shiftReference": "30/08/2026 | 07:03 - 19:30",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-08-31T07:08:00-03:00",
+          "shiftReference": "31/08/2026 | 07:08 - 18:36",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-01T07:05:00-03:00",
+          "shiftReference": "01/09/2026 | 07:05 - 19:47",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-02T20:52:00-03:00",
+          "shiftReference": "02/09/2026 | (01/09) 20:52 - (02/09) 23:13",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-03T23:13:00-03:00",
+          "shiftReference": "03/09/2026 | (02/09) 23:13 - (03/09) 23:55",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-08T07:06:00-03:00",
+          "shiftReference": "08/09/2026 | 07:06 - 18:40",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-09T13:17:00-03:00",
+          "shiftReference": "09/09/2026 | 13:17 - 17:57",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-10T07:13:00-03:00",
+          "shiftReference": "10/09/2026 | 07:13 - 17:45",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-11T06:57:00-03:00",
+          "shiftReference": "11/09/2026 | 06:57 - 20:42",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-12T06:59:00-03:00",
+          "shiftReference": "12/09/2026 | 06:59 - 13:49",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-13T07:04:00-03:00",
+          "shiftReference": "13/09/2026 | 07:04 - 23:19",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-15T07:06:00-03:00",
+          "shiftReference": "15/09/2026 | 07:06 - 23:55",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-16T13:05:00-03:00",
+          "shiftReference": "16/09/2026 | 13:05 - 18:24",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-17T07:06:00-03:00",
+          "shiftReference": "17/09/2026 | 07:06 - 23:29",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-18T23:35:00-03:00",
+          "shiftReference": "18/09/2026 | (17/09) 23:35 - (18/09) 19:55",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-19T09:20:00-03:00",
+          "shiftReference": "19/09/2026 | 09:20 - 19:52",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-21T07:03:00-03:00",
+          "shiftReference": "21/09/2026 | 07:03 - 17:47",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-22T07:04:00-03:00",
+          "shiftReference": "22/09/2026 | 07:04 - 17:59",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-23T07:11:00-03:00",
+          "shiftReference": "23/09/2026 | 07:11 - 17:52",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-24T07:07:00-03:00",
+          "shiftReference": "24/09/2026 | 07:07 - 18:11",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-25T07:02:00-03:00",
+          "shiftReference": "25/09/2026 | 07:02 - 18:17",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-27T10:10:00-03:00",
+          "shiftReference": "27/09/2026 | 10:10 - 23:21",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-28T23:22:00-03:00",
+          "shiftReference": "28/09/2026 | (27/09) 23:22 - (28/09) 23:45",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-29T23:46:00-03:00",
+          "shiftReference": "29/09/2026 | (28/09) 23:46 - (29/09) 23:31",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-09-30T23:37:00-03:00",
+          "shiftReference": "30/09/2026 | (29/09) 23:37 - (30/09) 17:06",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-01T21:28:00-03:00",
+          "shiftReference": "01/10/2026 | (30/09) 21:28 - (01/10) 22:51",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-01T21:28:00-03:00",
+          "shiftReference": "01/10/2026 | (30/09) 21:28 - (01/10) 22:51",
+          "vehicleCode": "E2277",
+          "crewKey": "NAME:DAIANE|NAME:VALDIR",
+          "professionalIds": [
+            "NAME:DAIANE",
+            "NAME:VALDIR"
+          ]
+        },
+        {
+          "observedAt": "2026-10-02T00:03:00-03:00",
+          "shiftReference": "02/10/2026 | 00:03 - 22:07",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-03T22:08:00-03:00",
+          "shiftReference": "03/10/2026 | (02/10) 22:08 - (03/10) 21:31",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-04T06:25:00-03:00",
+          "shiftReference": "04/10/2026 | 06:25 - 19:08",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-05T07:07:00-03:00",
+          "shiftReference": "05/10/2026 | 07:07 - 23:36",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-06T23:24:00-03:00",
+          "shiftReference": "06/10/2026 | (05/10) 23:24 - (06/10) 18:17",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-07T07:01:00-03:00",
+          "shiftReference": "07/10/2026 | 07:01 - 18:11",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-08T06:54:00-03:00",
+          "shiftReference": "08/10/2026 | 06:54 - 12:14",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-11T08:18:00-03:00",
+          "shiftReference": "11/10/2026 | 08:18 - 19:06",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-12T06:24:00-03:00",
+          "shiftReference": "12/10/2026 | 06:24 - 22:43",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-13T22:43:00-03:00",
+          "shiftReference": "13/10/2026 | (12/10) 22:43 - (13/10) 23:21",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-14T23:28:00-03:00",
+          "shiftReference": "14/10/2026 | (13/10) 23:28 - (14/10) 23:27",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-15T23:32:00-03:00",
+          "shiftReference": "15/10/2026 | (14/10) 23:32 - (15/10) 19:50",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-16T07:03:00-03:00",
+          "shiftReference": "16/10/2026 | 07:03 - 22:21",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-17T22:21:00-03:00",
+          "shiftReference": "17/10/2026 | (16/10) 22:21 - (17/10) 00:51",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-17T22:21:00-03:00",
+          "shiftReference": "17/10/2026 | (16/10) 22:21 - (17/10) 00:51",
+          "vehicleCode": "E2277",
+          "crewKey": "NAME:DAIANE|NAME:VALDIR",
+          "professionalIds": [
+            "NAME:DAIANE",
+            "NAME:VALDIR"
+          ]
+        },
+        {
+          "observedAt": "2026-10-19T07:02:00-03:00",
+          "shiftReference": "19/10/2026 | 07:02 - 17:58",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-20T07:05:00-03:00",
+          "shiftReference": "20/10/2026 | 07:05 - 18:33",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-21T07:03:00-03:00",
+          "shiftReference": "21/10/2026 | 07:03 - 18:00",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-22T07:02:00-03:00",
+          "shiftReference": "22/10/2026 | 07:02 - 18:03",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-23T07:02:00-03:00",
+          "shiftReference": "23/10/2026 | 07:02 - 17:49",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-25T06:58:00-03:00",
+          "shiftReference": "25/10/2026 | 06:58 - 23:05",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-26T23:06:00-03:00",
+          "shiftReference": "26/10/2026 | (25/10) 23:06 - (26/10) 22:26",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-26T23:06:00-03:00",
+          "shiftReference": "26/10/2026 | (25/10) 23:06 - (26/10) 22:26",
+          "vehicleCode": "E2277",
+          "crewKey": "NAME:DAIANE|NAME:VALDIR",
+          "professionalIds": [
+            "NAME:DAIANE",
+            "NAME:VALDIR"
+          ]
+        },
+        {
+          "observedAt": "2026-10-27T22:27:00-03:00",
+          "shiftReference": "27/10/2026 | (26/10) 22:27 - (27/10) 23:44",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-28T13:25:00-03:00",
+          "shiftReference": "28/10/2026 | 13:25 - 23:20",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-29T06:06:00-03:00",
+          "shiftReference": "29/10/2026 | 06:06 - 23:21",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-30T15:24:00-03:00",
+          "shiftReference": "30/10/2026 | 15:24 - 23:41",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-10-30T23:21:00-03:00",
+          "shiftReference": "30/10/2026 | (29/10) 23:21 - (30/10) 14:47",
+          "vehicleCode": "E2277",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-11-02T02:24:00-03:00",
+          "shiftReference": "02/11/2026 | 02:24 - 22:25",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-11-03T22:25:00-03:00",
+          "shiftReference": "03/11/2026 | (02/11) 22:25 - (03/11) 23:28",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-11-04T21:41:00-03:00",
+          "shiftReference": "04/11/2026 | (03/11) 21:41 - (04/11) 19:33",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-11-05T07:01:00-03:00",
+          "shiftReference": "05/11/2026 | 07:01 - 18:05",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-11-06T07:05:00-03:00",
+          "shiftReference": "06/11/2026 | 07:05 - 18:22",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-11-07T14:56:00-03:00",
+          "shiftReference": "07/11/2026 | 14:56 - 21:14",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-11-08T08:21:00-03:00",
+          "shiftReference": "08/11/2026 | 08:21 - 16:01",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-11-10T07:07:00-03:00",
+          "shiftReference": "10/11/2026 | 07:07 - 18:36",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        },
+        {
+          "observedAt": "2026-11-11T07:03:00-03:00",
+          "shiftReference": "11/11/2026 | 07:03 - 18:20",
+          "vehicleCode": "E4A74",
+          "crewKey": "353586|355201",
+          "professionalIds": [
+            "353586",
+            "355201"
+          ]
+        }
+      ],
+      "historyFiles": [
+        {
+          "operationalDate": "2026-10-02",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-02/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-03",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-03/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-04",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-04/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-05",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-05/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-06",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-06/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-07",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-07/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-08",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-08/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-11",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-11/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-12",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-12/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-13",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-13/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-14",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-14/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-15",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-15/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-16",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-16/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-17",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-17/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-19",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-19/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-20",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-20/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-21",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-21/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-22",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-22/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-23",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-23/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-25",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-25/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-26",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-26/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-27",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-27/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-28",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-28/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-29",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-29/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-29",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-10-29/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-10-30",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-10-30/E2277.json"
+        },
+        {
+          "operationalDate": "2026-10-30",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-10-30/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-02",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-02/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-03",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-03/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-04",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-04/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-05",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-05/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-06",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-11-06/E2277.json"
+        },
+        {
+          "operationalDate": "2026-11-06",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-06/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-07",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-07/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-08",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-08/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-09",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-11-09/E2277.json"
+        },
+        {
+          "operationalDate": "2026-11-10",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-11-10/E2277.json"
+        },
+        {
+          "operationalDate": "2026-11-10",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-10/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-11",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-11-11/E2277.json"
+        },
+        {
+          "operationalDate": "2026-11-11",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-11/E4A74.json"
+        },
+        {
+          "operationalDate": "2026-11-12",
+          "vehicleCode": "E2277",
+          "path": "daily/2026-11-12/E2277.json"
+        },
+        {
+          "operationalDate": "2026-11-12",
+          "vehicleCode": "E4A74",
+          "path": "daily/2026-11-12/E4A74.json"
+        }
+      ]
+    }
+  },
+  "current": {
+    "E2277": {
+      "schemaVersion": 3,
+      "teamKey": "E2277",
+      "teamId": "TEAM-72644FF19610",
+      "identitySource": null,
+      "identityResolution": null,
+      "operationalDate": "2026-11-12",
+      "updatedAt": "2026-11-12T07:24:03.944559-03:00",
+      "timezone": "America/Sao_Paulo",
+      "version": 3,
+      "conexao": {
+        "isOnline": true,
+        "status": "online",
+        "veiculo": "E2277",
+        "identificadorEquipamento": "E2277",
+        "colaborador": "DAIANE",
+        "origemResolucao": "VEICULO_COM_PREFIXO_EQUIPE"
+      },
+      "jornada": {
+        "turno": {
+          "status": "FECHADO",
+          "inicio": null,
+          "fim": null,
+          "duracaoMinutos": null,
+          "filaNaAbertura": null,
+          "vehicleCodeAtShiftOpen": "E2277"
+        },
+        "emIntervalo": false,
+        "intervaloAtual": null
+      },
+      "ordensServico": {
+        "atual": null
+      },
+      "executadosHoje": {
+        "comercial": 0,
+        "emergencia": 0
+      },
+      "fila": {
+        "emergencia": 0,
+        "comercial": 5
+      }
+    }
+  },
+  "missing": [
+    {
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-25.json.gz",
+      "error": "NotFound"
+    },
+    {
+      "path": "dados/chicoeletro/rotalog/eletricistas/diario/2026-11-25.json.gz",
+      "error": "NotFound"
+    }
+  ],
+  "errors": [],
+  "otherVehicles": [
+    {
+      "date": "2026-10-01",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-01.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "01/10/2026 | 08:40 - 23:35",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 5,
+      "kmInformado": 154.0,
+      "kmGlosadoCritico": 38.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 36.72,
+      "kmRecuperadoParecer": 99.61,
+      "kmAutorizadoFinal": 136.33,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-02",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-02.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "02/10/2026 | 11:08 - 22:27",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 10,
+      "kmInformado": 137.0,
+      "kmGlosadoCritico": 44.33,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 38.93,
+      "kmRecuperadoParecer": 65.02,
+      "kmAutorizadoFinal": 103.95,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-03",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-03.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "03/10/2026 | (02/10) 22:31 - (03/10) 20:27",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 8,
+      "kmInformado": 365.0,
+      "kmGlosadoCritico": 88.5,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 119.15,
+      "kmRecuperadoParecer": 162.11,
+      "kmAutorizadoFinal": 281.26,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-04",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-04.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "04/10/2026 | 07:05 - 23:26",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 16,
+      "kmInformado": 356.0,
+      "kmGlosadoCritico": 7.33,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 340.72,
+      "kmRecuperadoParecer": 50.06,
+      "kmAutorizadoFinal": 390.78,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-05",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-05.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "05/10/2026 | 10:07 - 20:42",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 23,
+      "kmInformado": 213.0,
+      "kmGlosadoCritico": 7.67,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 161.37,
+      "kmRecuperadoParecer": 63.15,
+      "kmAutorizadoFinal": 224.52,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-06",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-06.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "06/10/2026 | 07:25 - 23:49",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 17,
+      "kmInformado": 227.0,
+      "kmGlosadoCritico": 6.33,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 204.29,
+      "kmRecuperadoParecer": 76.74,
+      "kmAutorizadoFinal": 281.03,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-07",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-07.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "07/10/2026 | 10:44 - 22:21",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 9,
+      "kmInformado": 198.0,
+      "kmGlosadoCritico": 50.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 126.06,
+      "kmRecuperadoParecer": 25.51,
+      "kmAutorizadoFinal": 151.57,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-08",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-08.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "08/10/2026 | (07/10) 22:23 - (08/10) 02:44",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 4,
+      "kmInformado": 128.0,
+      "kmGlosadoCritico": 8.67,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 82.61,
+      "kmRecuperadoParecer": 44.9,
+      "kmAutorizadoFinal": 127.51,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-09",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-09.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "09/10/2026 | 06:44 - 20:37",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 12,
+      "kmInformado": 230.0,
+      "kmGlosadoCritico": 16.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 205.84,
+      "kmRecuperadoParecer": 25.63,
+      "kmAutorizadoFinal": 231.47,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-10",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-10.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "10/10/2026 | 06:45 - 22:54",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 12,
+      "kmInformado": 184.0,
+      "kmGlosadoCritico": 21.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 146.26,
+      "kmRecuperadoParecer": 50.83,
+      "kmAutorizadoFinal": 197.09,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-11",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-11.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "11/10/2026 | (10/10) 22:55 - (11/10) 23:50",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 3,
+      "kmInformado": 177.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 154.91,
+      "kmRecuperadoParecer": 107.9,
+      "kmAutorizadoFinal": 262.81,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-12",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-12.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "12/10/2026 | 01:16 - 23:57",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 12,
+      "kmInformado": 204.0,
+      "kmGlosadoCritico": 17.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 159.93,
+      "kmRecuperadoParecer": 29.8,
+      "kmAutorizadoFinal": 189.73,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-13",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-13.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "13/10/2026 | (12/10) 23:57 - (13/10) 23:59",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 4,
+      "kmInformado": 172.0,
+      "kmGlosadoCritico": 10.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 78.02,
+      "kmRecuperadoParecer": 89.43,
+      "kmAutorizadoFinal": 167.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-14",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-14.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "14/10/2026 | 00:01 - 20:00",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 9,
+      "kmInformado": 186.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 109.86,
+      "kmRecuperadoParecer": 78.19,
+      "kmAutorizadoFinal": 188.05,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-15",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-15.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "15/10/2026 | 06:44 - 20:01",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 12,
+      "kmInformado": 154.0,
+      "kmGlosadoCritico": 0.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 93.16,
+      "kmRecuperadoParecer": 61.72,
+      "kmAutorizadoFinal": 154.88,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-16",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-16.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "16/10/2026 | 06:48 - 23:03",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 11,
+      "kmInformado": 110.0,
+      "kmGlosadoCritico": 8.5,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 42.59,
+      "kmRecuperadoParecer": 59.63,
+      "kmAutorizadoFinal": 102.22,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-17",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-17.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "17/10/2026 | (16/10) 22:22 - (17/10) 09:04",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 4,
+      "kmInformado": 28.0,
+      "kmGlosadoCritico": 19.5,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 13.87,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 13.87,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-18",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-18.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "18/10/2026 | 06:47 - 23:02",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 9,
+      "kmInformado": 216.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 182.33,
+      "kmRecuperadoParecer": 56.98,
+      "kmAutorizadoFinal": 239.31,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-19",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-19.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "19/10/2026 | (18/10) 23:17 - (19/10) 21:36",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 8,
+      "kmInformado": 175.0,
+      "kmGlosadoCritico": 1.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 146.39,
+      "kmRecuperadoParecer": 32.91,
+      "kmAutorizadoFinal": 179.3,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-20",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-20.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "20/10/2026 | 08:37 - 22:45",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 7,
+      "kmInformado": 185.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 142.03,
+      "kmRecuperadoParecer": 53.46,
+      "kmAutorizadoFinal": 195.49,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-21",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-21.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "21/10/2026 | (20/10) 22:46 - (21/10) 23:52",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 7,
+      "kmInformado": 181.0,
+      "kmGlosadoCritico": 9.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 118.19,
+      "kmRecuperadoParecer": 82.16,
+      "kmAutorizadoFinal": 200.35,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-22",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-22.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "22/10/2026 | (21/10) 23:53 - (22/10) 23:14",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 9,
+      "kmInformado": 106.0,
+      "kmGlosadoCritico": 3.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 101.95,
+      "kmRecuperadoParecer": 25.39,
+      "kmAutorizadoFinal": 127.34,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-23",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-23.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "23/10/2026 | (22/10) 23:16 - (23/10) 23:14",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 7,
+      "kmInformado": 150.0,
+      "kmGlosadoCritico": 27.84,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 88.7,
+      "kmRecuperadoParecer": 44.64,
+      "kmAutorizadoFinal": 133.34,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-24",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-24.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "24/10/2026 | 14:39 - 21:00",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 5,
+      "kmInformado": 95.0,
+      "kmGlosadoCritico": 19.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 64.95,
+      "kmRecuperadoParecer": 13.65,
+      "kmAutorizadoFinal": 78.6,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-25",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-25.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-26",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-26.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "26/10/2026 | 07:04 - 21:28",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 12,
+      "kmInformado": 185.0,
+      "kmGlosadoCritico": 1.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 162.4,
+      "kmRecuperadoParecer": 38.69,
+      "kmAutorizadoFinal": 201.09,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-27",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-27.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-28",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-28.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-29",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-29.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-30",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-30.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-10-31",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-10-31.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-01",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-01.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "01/11/2026 | 08:05 - 18:58",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 9,
+      "kmInformado": 316.0,
+      "kmGlosadoCritico": 2.5,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 265.47,
+      "kmRecuperadoParecer": 65.13,
+      "kmAutorizadoFinal": 330.6,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-02",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-02.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "02/11/2026 | 02:24 - 22:25",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 16,
+      "kmInformado": 244.0,
+      "kmGlosadoCritico": 4.83,
+      "kmGlosadoParecer": 58.33,
+      "kmAutorizadoInicial": 191.4,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 191.4,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-02",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-02.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "02/11/2026 | (01/11) 22:04 - (02/11) 20:28",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 11,
+      "kmInformado": 145.0,
+      "kmGlosadoCritico": 12.58,
+      "kmGlosadoParecer": 53.34,
+      "kmAutorizadoInicial": 87.1,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 87.1,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-03",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-03.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-04",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-04.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "04/11/2026 | (03/11) 21:41 - (04/11) 19:33",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 7,
+      "kmInformado": 141.0,
+      "kmGlosadoCritico": 65.71,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 82.52,
+      "kmRecuperadoParecer": 15.65,
+      "kmAutorizadoFinal": 98.17,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-04",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-04.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "04/11/2026 | (03/11) 23:53 - (04/11) 19:59",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 11,
+      "kmInformado": 131.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 122.84,
+      "kmRecuperadoParecer": 14.25,
+      "kmAutorizadoFinal": 137.09,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-05",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-05.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-06",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-06.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "06/11/2026 | 07:05 - 18:22",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 5,
+      "kmInformado": 232.0,
+      "kmGlosadoCritico": 44.0,
+      "kmGlosadoParecer": 107.38,
+      "kmAutorizadoInicial": 91.57,
+      "kmRecuperadoParecer": 13.95,
+      "kmAutorizadoFinal": 105.52,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-06",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-06.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "06/11/2026 | (05/11) 18:23 - (06/11) 05:16",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 6,
+      "kmInformado": 97.0,
+      "kmGlosadoCritico": 6.83,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 80.28,
+      "kmRecuperadoParecer": 25.7,
+      "kmAutorizadoFinal": 105.98,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-07",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-07.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-08",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-08.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-09",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-09.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "09/11/2026 | 09:29 - 18:21",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 8,
+      "kmInformado": 208.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 111.51,
+      "kmRecuperadoParecer": 100.44,
+      "kmAutorizadoFinal": 211.95,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-10",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-10.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "10/11/2026 | 06:59 - 19:09",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 6,
+      "kmInformado": 252.0,
+      "kmGlosadoCritico": 65.76,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 188.71,
+      "kmRecuperadoParecer": 33.97,
+      "kmAutorizadoFinal": 222.68,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-10",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-10.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "10/11/2026 | 07:07 - 18:36",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 6,
+      "kmInformado": 175.0,
+      "kmGlosadoCritico": 9.0,
+      "kmGlosadoParecer": 30.98,
+      "kmAutorizadoInicial": 135.09,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 135.09,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-11",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-11.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "11/11/2026 | 07:03 - 18:20",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 10,
+      "kmInformado": 89.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 18.6,
+      "kmAutorizadoInicial": 54.35,
+      "kmRecuperadoParecer": 16.77,
+      "kmAutorizadoFinal": 71.12,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-11",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-11.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "11/11/2026 | 07:00 - 23:56",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 13,
+      "kmInformado": 378.0,
+      "kmGlosadoCritico": 4.34,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 254.84,
+      "kmRecuperadoParecer": 132.24,
+      "kmAutorizadoFinal": 387.08,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-12",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-12.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "12/11/2026 | 07:04 - 23:55",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 10,
+      "kmInformado": 147.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 29.08,
+      "kmAutorizadoInicial": 124.92,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 124.92,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-12",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-12.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "12/11/2026 | 10:55 - 20:17",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 3,
+      "kmInformado": 176.0,
+      "kmGlosadoCritico": 25.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 105.37,
+      "kmRecuperadoParecer": 108.56,
+      "kmAutorizadoFinal": 213.93,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-14",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-14.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "14/11/2026 | 00:05 - 23:14",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 8,
+      "kmInformado": 215.0,
+      "kmGlosadoCritico": 1.17,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 203.58,
+      "kmRecuperadoParecer": 30.76,
+      "kmAutorizadoFinal": 234.34,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-14",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-14.json.gz",
+      "equipe": "E3382",
+      "tablet": "CA150",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "14/11/2026 | 00:05 - 13:43",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista2Registro": "373178",
+      "eletricista2Nome": "MAIKO CRUZ DE BRITTO",
+      "servicosExecutados": 5,
+      "kmInformado": 43.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 27.16,
+      "kmRecuperadoParecer": 20.89,
+      "kmAutorizadoFinal": 48.05,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-14",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-14.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "14/11/2026 | (13/11) 23:18 - (14/11) 13:43",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 1,
+      "kmInformado": 16.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 16.0,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 16.0,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-15",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-15.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "15/11/2026 | 06:35 - 21:14",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 8,
+      "kmInformado": 218.0,
+      "kmGlosadoCritico": 18.83,
+      "kmGlosadoParecer": 2.99,
+      "kmAutorizadoInicial": 133.38,
+      "kmRecuperadoParecer": 64.76,
+      "kmAutorizadoFinal": 198.14,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-15",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-15.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "15/11/2026 | (14/11) 23:16 - (15/11) 22:22",
+      "eletricista1": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista1Registro": "392224",
+      "eletricista1Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2": "397365 - WILLIAN RUTSATZ DA SILVA",
+      "eletricista2Registro": "397365",
+      "eletricista2Nome": "WILLIAN RUTSATZ DA SILVA",
+      "servicosExecutados": 1,
+      "kmInformado": 66.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 38.66,
+      "kmRecuperadoParecer": 27.34,
+      "kmAutorizadoFinal": 66.0,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-15",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-15.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "15/11/2026 | 01:46 - 23:44",
+      "eletricista1": "373178 - MAIKO CRUZ DE BRITTO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "392224 - VITOR DANIEL DA ROCHA ASTRISSI",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 8,
+      "kmInformado": 194.0,
+      "kmGlosadoCritico": 1.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 186.24,
+      "kmRecuperadoParecer": 16.71,
+      "kmAutorizadoFinal": 202.95,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-16",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-16.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "16/11/2026 | (15/11) 21:15 - (16/11) 23:57",
+      "eletricista1": "VALDIR",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "DAIANE",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 9,
+      "kmInformado": 187.0,
+      "kmGlosadoCritico": 10.83,
+      "kmGlosadoParecer": 13.5,
+      "kmAutorizadoInicial": 129.43,
+      "kmRecuperadoParecer": 42.71,
+      "kmAutorizadoFinal": 172.14,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-16",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-16.json.gz",
+      "equipe": "E3382",
+      "tablet": "",
+      "agencia": "BSCCEL",
+      "contrato": "4600026988",
+      "turnoReferencia": "16/11/2026 | (15/11) 23:44 - (16/11) 02:15",
+      "eletricista1": "MAIKO",
+      "eletricista1Registro": "373178",
+      "eletricista1Nome": "MAIKO CRUZ DE BRITTO",
+      "eletricista2": "VITOR",
+      "eletricista2Registro": "392224",
+      "eletricista2Nome": "VITOR DANIEL DA ROCHA ASTRISSI",
+      "servicosExecutados": 5,
+      "kmInformado": 56.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 78.57,
+      "kmRecuperadoParecer": 8.14,
+      "kmAutorizadoFinal": 86.71,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-17",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-17.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "17/11/2026 | (16/11) 23:59 - (17/11) 23:11",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 18,
+      "kmInformado": 185.0,
+      "kmGlosadoCritico": 21.83,
+      "kmGlosadoParecer": 43.65,
+      "kmAutorizadoInicial": 135.72,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 135.72,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-18",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-18.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "18/11/2026 | (17/11) 23:12 - (18/11) 22:52",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 7,
+      "kmInformado": 236.0,
+      "kmGlosadoCritico": 7.5,
+      "kmGlosadoParecer": 60.1,
+      "kmAutorizadoInicial": 96.55,
+      "kmRecuperadoParecer": 71.85,
+      "kmAutorizadoFinal": 168.4,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-19",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-19.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "19/11/2026 | (18/11) 22:55 - (19/11) 18:40",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 4,
+      "kmInformado": 188.0,
+      "kmGlosadoCritico": 34.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 121.45,
+      "kmRecuperadoParecer": 32.55,
+      "kmAutorizadoFinal": 154.0,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-20",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-20.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "20/11/2026 | 06:36 - 20:14",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 5,
+      "kmInformado": 259.0,
+      "kmGlosadoCritico": 34.33,
+      "kmGlosadoParecer": 39.6,
+      "kmAutorizadoInicial": 154.97,
+      "kmRecuperadoParecer": 43.15,
+      "kmAutorizadoFinal": 198.12,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-21",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-21.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "21/11/2026 | 00:16 - 19:23",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 12,
+      "kmInformado": 80.0,
+      "kmGlosadoCritico": 1.66,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 91.45,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 91.45,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-23",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-23.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "23/11/2026 | 07:01 - 23:30",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 14,
+      "kmInformado": 150.0,
+      "kmGlosadoCritico": 22.5,
+      "kmGlosadoParecer": 31.23,
+      "kmAutorizadoInicial": 101.39,
+      "kmRecuperadoParecer": 22.11,
+      "kmAutorizadoFinal": 123.5,
+      "aguardandoJustificativa": 0,
+      "kmAguardandoJustificativa": 0.0,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    },
+    {
+      "date": "2026-11-24",
+      "path": "dados/chicoeletro/rotalog/quilometragem/diario/2026-11-24.json.gz",
+      "equipe": "E4A74",
+      "tablet": "",
+      "agencia": "BSCMED",
+      "contrato": "4600025149",
+      "turnoReferencia": "24/11/2026 | 12:09 - 18:56",
+      "eletricista1": "353586 - VALDIR JOSE SCHERER DA ROSA",
+      "eletricista1Registro": "353586",
+      "eletricista1Nome": "VALDIR JOSE SCHERER DA ROSA",
+      "eletricista2": "355201 - DAIANE DA SILVA",
+      "eletricista2Registro": "355201",
+      "eletricista2Nome": "DAIANE DA SILVA",
+      "servicosExecutados": 3,
+      "kmInformado": 96.0,
+      "kmGlosadoCritico": 0.0,
+      "kmGlosadoParecer": 0.0,
+      "kmAutorizadoInicial": 71.65,
+      "kmRecuperadoParecer": 0.0,
+      "kmAutorizadoFinal": 71.65,
+      "aguardandoJustificativa": 2,
+      "kmAguardandoJustificativa": 50.1,
+      "emAnalise": 0,
+      "kmEmAnalise": 0.0,
+      "alertas": 0
+    }
+  ]
+}

@@ -1812,35 +1812,59 @@ async function processarArquivos() {
             method: 'POST',
             body: formData
         });
-        const data = await resp.json();
+        const rawText = await resp.text();
+        let data = null;
+        try {
+            data = rawText ? JSON.parse(rawText) : null;
+        } catch (_) {
+            data = null;
+        }
 
         clearInterval(progressInterval);
-        progressBar.style.width = '100%';
-        loaderPercentText.textContent = '100%';
-        loaderStatusText.textContent = 'Processamento concluído!';
-        await new Promise(resolve => setTimeout(resolve, 200));
 
-        if (data.ok) {
-            uploadStatus.textContent = '✔ ' + data.message;
-            uploadStatus.className = 'upload-status success';
-            // Update data
-            ROWS = data.rows;
-            loseReservation('Arquivos importados. Selecione uma linha para começar.');
-            // Re-render full content if it was empty before
-            rebuildMainContent();
-            renderTable();
-            updateReservationControls();
-            if (currentId !== null) selectRow(currentId);
-            success = true;
-            showToast('Arquivos processados com sucesso!', 'success');
-            
-            // Increment universal counter for processed files
-            incrementUniversalCounter('boletins_processados', files.length);
-        } else {
-            uploadStatus.textContent = '✖ ' + data.message;
+        if (!resp.ok || !data) {
+            let errMsg = (data && data.message) ? data.message : '';
+            if (!errMsg) {
+                if (resp.status === 503 || resp.status === 504) {
+                    errMsg = `Tempo limite excedido no servidor (HTTP ${resp.status}). Tente novamente.`;
+                } else if (resp.status === 413) {
+                    errMsg = 'Arquivo muito grande para envio (HTTP 413).';
+                } else {
+                    errMsg = `Erro HTTP ${resp.status} ao processar arquivos.`;
+                }
+            }
+            uploadStatus.textContent = '✖ ' + errMsg;
             uploadStatus.className = 'upload-status error';
             uploadStatus.style.display = 'block';
             showToast('Erro no processamento', 'danger');
+        } else {
+            progressBar.style.width = '100%';
+            loaderPercentText.textContent = '100%';
+            loaderStatusText.textContent = 'Processamento concluído!';
+            await new Promise(resolve => setTimeout(resolve, 200));
+
+            if (data.ok) {
+                uploadStatus.textContent = '✔ ' + data.message;
+                uploadStatus.className = 'upload-status success';
+                // Update data
+                ROWS = data.rows;
+                loseReservation('Arquivos importados. Selecione uma linha para começar.');
+                // Re-render full content if it was empty before
+                rebuildMainContent();
+                renderTable();
+                updateReservationControls();
+                if (currentId !== null) selectRow(currentId);
+                success = true;
+                showToast('Arquivos processados com sucesso!', 'success');
+                
+                // Increment universal counter for processed files
+                incrementUniversalCounter('boletins_processados', files.length);
+            } else {
+                uploadStatus.textContent = '✖ ' + data.message;
+                uploadStatus.className = 'upload-status error';
+                uploadStatus.style.display = 'block';
+                showToast('Erro no processamento', 'danger');
+            }
         }
     } catch(e) {
         clearInterval(progressInterval);

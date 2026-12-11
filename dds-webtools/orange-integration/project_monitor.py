@@ -10,6 +10,25 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 
+def recent_daily_service_teams(root, company, today, load_json, resolve):
+    active = set()
+    for offset in range(1, 8):
+        day = (today - timedelta(days=offset)).isoformat()
+        path = root / 'rotalog/quilometragem/diario' / (day + '.json.gz')
+        document, state = load_json(path, {})
+        if state != 'ok' or document.get('data') != day:
+            continue
+        source_company = document.get('empresaKey') or document.get('empresa')
+        if str(source_company).strip().casefold() != company.strip().casefold():
+            continue
+        summary = document.get('resumoEquipes') or {}
+        for row in summary.get('registros') or []:
+            count = row.get('servicosExecutados')
+            if row.get('equipe') and type(count) is int and count > 0:
+                active.add(resolve(row['equipe']))
+    return active
+
+
 def run(collector, root, company, bucket):
     sys.path.insert(0, str(collector))
     from google.cloud import storage
@@ -60,7 +79,11 @@ def run(collector, root, company, bucket):
     index, state = load_json_with_status(root / 'rotalog/equipes/current/index.json.gz', {})
     if state != 'ok':
         raise ValueError('Collector index unavailable')
-    items, _ = compose_cards(index, inputs, company, now)
+    items, resolve = compose_cards(index, inputs, company, now)
+    daily_active = recent_daily_service_teams(root, company, now.date(), load_json_with_status, resolve)
+    for item in items:
+        if item['teamKey'] in daily_active:
+            item['active'] = True
     collected = timestamp(index['lastCollectedAt'])
     age = (now - collected).total_seconds()
     sources = {**inputs['sources'], 'rotalog': {'updatedAt': collected.isoformat(),

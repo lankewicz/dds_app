@@ -23,18 +23,21 @@
   for (const [key, title, maxLength, placeholder] of definitions) {
     const label = document.createElement('label'), span = document.createElement('span');
     span.textContent = title;
-    const field = document.createElement(key === 'teamType' || key === 'active' ? 'select' : 'input');
+    const boolean = ['insurance', 'vehicleBlock'].includes(key);
+    const field = boolean ? window.teamFieldControls.booleanSelect(key) : document.createElement(key === 'teamType' || key === 'active' ? 'select' : 'input');
     field.name = key;
     if (field.tagName === 'INPUT') {
       field.type = 'text'; field.maxLength = maxLength; field.placeholder = placeholder || 'Não informado';
       field.required = key === 'teamKey';
       if (key === 'teamKey' || key === 'vehicleCode') field.pattern = '[A-Za-z0-9][A-Za-z0-9_-]{1,39}';
-    } else {
+    } else if (!boolean) {
       const choices = key === 'active' ? [['true', 'Ativa'], ['false', 'Inativa']] :
         [['', 'Não definido'], ['STC', 'STC (NR-10)'], ['STC_CESTO', 'STC — Cesto'], ['EP', 'EP'], ['LINHA_VIVA', 'Linha viva'], ['ROCADA', 'Roçada'], ['CONSTRUCAO', 'Construção']];
       choices.forEach(([value, text]) => { const option = document.createElement('option'); option.value = value; option.textContent = text; field.append(option); });
     }
     label.append(span, field); $('[data-fields]').append(label); inputs.set(key, field);
+    if (key === 'city') window.cityAutocomplete?.attach(field);
+    if (key === 'licensePlate') window.teamFieldControls.attachPlate(field);
   }
   let busy = false, dirty = false, requestId = '', createdKey = '';
   const value = key => inputs.get(key).value.trim();

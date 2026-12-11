@@ -9,9 +9,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const executeBtn = document.getElementById('importExecuteBtn');
     const lastJobDiv = document.getElementById('importLastJob');
     const modalMeta = document.getElementById('importModalMeta');
+    monthSelect.disabled = true;
+    yearInput.readOnly = true;
+    yearInput.setAttribute('aria-readonly', 'true');
+    monthSelect.title = yearInput.title = 'Competência identificada no arquivo importado';
 
     // State
     let currentFile = null;
+    let analysis = null, previewGeneration = 0, executing = false;
+    const ignoredTeamKeys = new Set();
+    const vehicleOptions = document.createElement('div');
+    vehicleOptions.hidden = true;
+    document.getElementById('importIssuesList').after(vehicleOptions);
+    const reviewBtn = document.createElement('button');
+    reviewBtn.type = 'button'; reviewBtn.className = 'btn-secondary';
+    reviewBtn.textContent = 'Conferir equipes'; reviewBtn.disabled = true;
+    executeBtn.before(reviewBtn);
+    reviewBtn.addEventListener('click', () => {
+        if (!analysis || !window.teamOrangeReview) return;
+        if (!analysis.importContext) { showNotice('Analise o arquivo novamente para conferir a competência.', 'error'); return; }
+        const keys = analysis.reviewTeams.map(item => item.teamKey);
+        window.teamOrangeReview.openQueue(keys, analysis.detectedCompetencia.monthKey, () => runPreview(), null,
+            { token: analysis.importContext, fileName: analysis.fileName, reviewTeams: analysis.reviewTeams,
+                onIgnoreVehicle: key => {
+                    ignoredTeamKeys.add(key);
+                    renderVehicleOptions(analysis);
+                } });
+    });
 
     // Open/Close
     openBtn.addEventListener('click', () => {
@@ -27,17 +51,56 @@ document.addEventListener('DOMContentLoaded', () => {
     // File Selection -> Auto Preview
     fileInput.addEventListener('change', async (e) => {
         const file = e.target.files[0];
-        if (!file) return;
+        ignoredTeamKeys.clear();
+        vehicleOptions.replaceChildren();
+        vehicleOptions.hidden = true;
+        if (!file) {
+            ++previewGeneration; currentFile = null; analysis = null;
+            executeBtn.disabled = true; reviewBtn.disabled = true;
+            monthSelect.value = ''; yearInput.value = '';
+            document.getElementById('importDetectedSummary').textContent = 'Nenhum arquivo selecionado.';
+            document.getElementById('importSummaryGrid').hidden = true;
+            document.getElementById('importIssuesList').hidden = true;
+            if (modalMeta) modalMeta.textContent = 'Aguardando arquivo...';
+            return;
+        }
         currentFile = file;
         await runPreview();
     });
 
-    // Manual triggers for preview
-    [monthSelect, yearInput].forEach(el => {
-        el.addEventListener('change', () => {
-            if (currentFile) runPreview();
-        });
-    });
+    function importFormData() {
+        const formData = new FormData();
+        formData.append('file', currentFile);
+        for (const key of ignoredTeamKeys) formData.append('ignoredTeamKeys', key);
+        return formData;
+    }
+
+    function renderVehicleOptions(data) {
+        vehicleOptions.replaceChildren();
+        const options = [
+            ...ignoredTeamKeys,
+            ...data.reviewTeams.filter(team => !team.registered && !ignoredTeamKeys.has(team.teamKey)).map(team => team.teamKey)
+        ];
+        vehicleOptions.hidden = !options.length;
+        for (const key of options) {
+            const ignored = ignoredTeamKeys.has(key);
+            const row = document.createElement('p');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn-secondary';
+            button.textContent = ignored ? 'Reincluir ' + key : 'Ignorar ' + key + ' neste boletim';
+            if (ignored) row.append(key + ' será ignorado nesta importação. ');
+            button.addEventListener('click', () => {
+                if (executing) return;
+                if (ignored) ignoredTeamKeys.delete(key);
+                else ignoredTeamKeys.add(key);
+                renderVehicleOptions(data);
+                runPreview();
+            });
+            row.append(button);
+            vehicleOptions.append(row);
+        }
+    }
 
     async function loadLastJob() {
         try {
@@ -60,14 +123,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function runPreview() {
-        const formData = new FormData();
-        formData.append('file', currentFile);
-        if (monthSelect.value) formData.append('monthNumber', monthSelect.value);
-        if (yearInput.value) formData.append('year', yearInput.value);
+        if (executing) return;
+        const generation = ++previewGeneration;
+        const formData = importFormData();
 
         showNotice('Analisando arquivo...', 'info');
         if (modalMeta) modalMeta.textContent = 'Analisando arquivo...';
         executeBtn.disabled = true;
+        reviewBtn.disabled = true;
+        analysis = null;
+        monthSelect.value = ''; yearInput.value = '';
+        document.getElementById('importDetectedSummary').textContent = 'Lendo a competência do arquivo…';
+        document.getElementById('importSummaryGrid').hidden = true;
+        document.getElementById('importIssuesList').hidden = true;
 
         try {
             const res = await fetch('/api/producao/import/preview', {
@@ -75,15 +143,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: formData
             });
             const data = await res.json();
+            if (generation !== previewGeneration) return;
 
             if (!res.ok) throw new Error(data.detail || 'Erro na análise');
+            if ([...ignoredTeamKeys].some(key => !data.summary?.ignoredTeamKeys?.includes(key))) {
+                throw new Error('O servidor não aplicou a exclusão. Publique a versão atual do backend ou use Reincluir para continuar.');
+            }
 
             renderAnalysis(data);
-            executeBtn.disabled = false;
-            if (modalMeta) modalMeta.textContent = 'Pronto para importar';
+            renderVehicleOptions(data);
+            analysis = data;
+            executeBtn.disabled = !data.canImport;
+            reviewBtn.disabled = !data.reviewTeams?.length;
+            if (modalMeta) {
+                modalMeta.textContent = data.canImport ? 'Pronto para importar'
+                    : data.summary.documentsToUpsert ? 'Confirme as equipes pendentes' : 'Inclua pelo menos um veículo';
+            }
             hideNotice();
         } catch (e) {
+            if (generation !== previewGeneration) return;
             showNotice(e.message, 'error');
+            document.getElementById('importDetectedSummary').textContent = 'Análise do arquivo não concluída.';
             if (modalMeta) modalMeta.textContent = 'Erro na análise';
         }
     }
@@ -98,8 +178,8 @@ document.addEventListener('DOMContentLoaded', () => {
         summaryDiv.innerHTML = `<strong>Detectado no arquivo:</strong> ${det.label}`;
 
         // Fill selects if empty
-        if (!monthSelect.value) monthSelect.value = data.selectedCompetencia.monthNumber;
-        if (!yearInput.value) yearInput.value = data.selectedCompetencia.year;
+        monthSelect.value = data.detectedCompetencia.monthNumber;
+        yearInput.value = data.detectedCompetencia.year;
 
         // Summary Grid
         grid.hidden = false;
@@ -112,23 +192,26 @@ document.addEventListener('DOMContentLoaded', () => {
         // Issues
         if (data.warningsPreview && data.warningsPreview.length > 0) {
             issuesDiv.hidden = false;
-            issuesDiv.innerHTML = '<strong>Avisos:</strong><ul>' + 
-                data.warningsPreview.map(w => `<li>${w}</li>`).join('') + 
-                '</ul>';
+            issuesDiv.replaceChildren();
+            const title = document.createElement('strong'); title.textContent = 'Avisos:';
+            const list = document.createElement('ul');
+            data.warningsPreview.forEach(w => { const li = document.createElement('li'); li.textContent = w; list.append(li); });
+            issuesDiv.append(title, list);
         } else {
             issuesDiv.hidden = true;
         }
     }
 
     executeBtn.addEventListener('click', async () => {
+        if (executing || !analysis?.canImport) return;
         if (!confirm('Deseja confirmar a importação dos dados para o Firestore?')) return;
 
-        const formData = new FormData();
-        formData.append('file', currentFile);
-        if (monthSelect.value) formData.append('monthNumber', monthSelect.value);
-        if (yearInput.value) formData.append('year', yearInput.value);
+        const formData = importFormData();
 
         executeBtn.disabled = true;
+        reviewBtn.disabled = true;
+        executing = true;
+        [fileInput, monthSelect, yearInput].forEach(el => { el.disabled = true; });
         showNotice('Importando dados...', 'info');
         if (modalMeta) modalMeta.textContent = 'Importando...';
 
@@ -151,6 +234,10 @@ document.addEventListener('DOMContentLoaded', () => {
             showNotice(e.message, 'error');
             if (modalMeta) modalMeta.textContent = 'Erro na importação';
             executeBtn.disabled = false;
+            reviewBtn.disabled = false;
+            executing = false;
+            fileInput.disabled = false;
+            yearInput.disabled = false;
         }
     });
 

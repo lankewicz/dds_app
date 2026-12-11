@@ -46,6 +46,10 @@
     return [start, end].filter(v => typeof v === 'string' && v.trim()).join(' às ');
   }
   function sameValue(field, left, right) {
+    if (typeof window !== 'undefined' && window.teamFieldControls) {
+      if (['insurance', 'vehicleBlock'].includes(field)) { left = window.teamFieldControls.yesNo(field, left); right = window.teamFieldControls.yesNo(field, right); }
+      if (field === 'licensePlate') { left = window.teamFieldControls.plate(left); right = window.teamFieldControls.plate(right); }
+    }
     const normalize = value => String(value ?? '').trim().replace(/\s+/g, ' ').toUpperCase();
     if (field === 'electricians') {
       const signature = value => (Array.isArray(value) ? value : [])
