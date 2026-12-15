@@ -1,0 +1,27 @@
+.neon
+node_modules/
+.env.local
+.build/
+.env
+
+# Variáveis de ambiente
+.env.*
+!.env.example
+
+# Arquivos locais
+*.log
+*.db
+*.sqlite
+*.zip
+*.bak
+
+# Dados privados
+frota.json
+backups/
+uploads/
+
+# Arquivos gerados automaticamente
+dist/
+.cache/
+coverage/
+*.tsbuildinfo
