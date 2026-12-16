@@ -38,6 +38,16 @@ class FakeDb:
 
 
 class PortalAuthTests(unittest.TestCase):
+    def test_frota360_permissions(self):
+        self.assertEqual("Frota360", portal_auth.PORTAL_AREAS["frota360"])
+        for path in ("/frota360/", "/frota360/api/frota", "/frota360/api/backup", "/frota360/historico/001.js"):
+            self.assertEqual("frota360", portal_auth.required_permission_for_path(path))
+        reader = {"role": "user", "permissions": ["frota360"]}
+        self.assertTrue(portal_auth.has_permission(reader, "frota360"))
+        self.assertFalse(portal_auth.has_write_permission(reader, "frota360"))
+        reader["write_permissions"] = ["frota360"]
+        self.assertTrue(portal_auth.has_write_permission(reader, "frota360"))
+
     def test_active_user_is_authorized(self):
         db = FakeDb({"user@empresa.com": {"active": True, "role": "admin"}})
         user = portal_auth.authorize_portal_user(

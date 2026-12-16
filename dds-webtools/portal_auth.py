@@ -23,6 +23,7 @@ PORTAL_AREAS = {
     "produtividade": "Monitor de Produtividade",
     "bdo": "Boletim x Ponto",
     "controle_projetos": "Controle de Projetos",
+    "frota360": "Frota360",
 }
 
 DEFAULT_ROOT_EMAILS = {
@@ -39,6 +40,7 @@ _PATH_PERMISSIONS = (
     ("/boletim-x-ponto", "bdo"),
     ("/api/rotalog", "bdo"),
     ("/controle-projetos", "controle_projetos"),
+    ("/frota360", "frota360"),
     ("/monitor", "monitor"),
     ("/api/config", "monitor"),
     ("/api/crash-reports", "monitor"),

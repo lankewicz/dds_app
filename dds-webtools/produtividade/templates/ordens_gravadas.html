@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordens gravadas · DDS</title>
+<style>
+body{margin:3vw auto;padding:0 16px;max-width:1180px;font:15px system-ui;color:#182c48;background:#f6f8fc}
+a{color:#164dac}form{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+label{font-size:13px;font-weight:600;display:grid;gap:5px}
+input,button{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:6px}
+button{color:white;background:#184cc4;cursor:pointer}section{overflow:auto}
+table{border-collapse:collapse;width:100%;background:white;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:10px;text-align:right;white-space:nowrap;border-bottom:1px solid #dbe4ee}
+th{background:#173557;color:white}tr:hover{background:#edf4ff}p{line-height:1.55}
+</style>
+<a href="/produtividade/?ano={{ year }}">← Produtividade</a>
+<h1>Ordens gravadas</h1>
+<form>
+<label>Ano<input type="number" name="ano" min="2000" max="2099" value="{{ year }}"></label>
+<label>Contrato<input name="contrato" value="{{ contract }}"></label>
+<label>OS em qualquer período ou contrato<input name="os_numero" inputmode="numeric" pattern="[0-9]{1,40}" value="{{ number }}"></label>
+<button>Consultar</button><a href="?ano={{ year }}">Limpar</a>
+</form>
+{% if number %}
+<p>Consulta individual da OS {{ number }}.</p>
+{% else %}
+<p>O fechamento oficial tem prioridade. A diferença em US é o valor oficial menos a prévia da mesma placa, contrato e mês. O traço indica que não há correspondência. As duas fontes não são somadas.</p>
+{% endif %}
+{% if rows %}
+<section><table><thead><tr><th>Mês</th><th>Contrato</th><th>Placa</th>
+{% if number %}<th>BMD</th><th>Início</th><th>Serviço</th>{% else %}<th>OS</th>{% endif %}
+<th>Km</th><th>Prévia (R$)</th><th>Prévia (US)</th>
+{% if not number %}<th>Oficial (US)</th><th>Diferença (US)</th>{% endif %}</tr></thead>
+<tbody>{% for row in rows %}
+<tr><td>{{ row.competencia.strftime('%m/%Y') }}</td><td>{{ row.contrato }}</td><td>{{ row.placa or ('Ajustes' if row.ajuste else 'Sem placa') }}</td>
+{% if number %}<td>{{ row.bmd }}</td><td>{{ row.inicio.strftime('%d/%m/%Y %H:%M') }}</td><td>{{ row.servico }}</td>{% else %}<td>{{ row.ordens }}</td>{% endif %}
+<td>{{ row.km|format_number }}</td><td>{{ row.valor|format_number }}</td><td>{{ row.us|format_number }}</td>
+{% if not number %}<td>{{ row.definitiva|format_number if row.definitiva is defined else '—' }}</td><td>{{ row.diferenca|format_number if row.diferenca is defined else '—' }}</td>{% endif %}</tr>
+{% endfor %}</tbody></table></section>
+{% else %}<p>Nenhuma ordem encontrada.</p>{% endif %}</html>

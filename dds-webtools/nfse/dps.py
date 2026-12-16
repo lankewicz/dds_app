@@ -60,7 +60,7 @@ class DpsData:
     emitido_em: Optional[datetime] = None
 
 
-def validar_dados_dps(data: DpsData) -> None:
+def validar_dados_dps(data: DpsData, allow_producao: bool = False) -> None:
     if len(_digits(data.cnpj_prestador)) != 14:
         raise ValueError("CNPJ do prestador deve conter 14 digitos.")
     if not _digits(data.inscricao_municipal):
@@ -69,16 +69,18 @@ def validar_dados_dps(data: DpsData) -> None:
         raise ValueError("CNPJ do tomador deve conter 14 digitos.")
     if len(_digits(data.municipio_emissao_ibge)) != 7 or len(_digits(data.municipio_prestacao_ibge)) != 7:
         raise ValueError("Codigos IBGE devem conter 7 digitos.")
-    if data.ambiente != 2:
-        raise ValueError("Este projeto temporario permite gerar DPS apenas com tpAmb=2 (homologacao).")
+    if data.ambiente not in (1, 2):
+        raise ValueError("Ambiente DPS invalido (use 1=producao ou 2=homologacao).")
+    if data.ambiente == 1 and not allow_producao:
+        raise ValueError("Emissao em producao (tpAmb=1) bloqueada: ative ALLOW_PRODUCTION_EMISSION=true.")
     if not 1 <= len(data.serie) <= 5 or data.serie in {str(n) for n in range(49990, 50000)}:
         raise ValueError("Serie DPS invalida ou reservada.")
     if data.numero <= 0 or data.numero > 999999999999999:
         raise ValueError("Numero da DPS deve possuir de 1 a 15 digitos.")
 
 
-def gerar_id_dps(data: DpsData) -> str:
-    validar_dados_dps(data)
+def gerar_id_dps(data: DpsData, allow_producao: bool = False) -> str:
+    validar_dados_dps(data, allow_producao=allow_producao)
     return (
         "DPS"
         + _digits(data.municipio_emissao_ibge)
@@ -89,11 +91,11 @@ def gerar_id_dps(data: DpsData) -> str:
     )
 
 
-def gerar_xml_dps(data: DpsData) -> bytes:
-    validar_dados_dps(data)
+def gerar_xml_dps(data: DpsData, allow_producao: bool = False) -> bytes:
+    validar_dados_dps(data, allow_producao=allow_producao)
     emitted = data.emitido_em or datetime.now().astimezone()
     root = etree.Element(f"{{{NFSE_NS}}}DPS", nsmap=NSMAP, versao="1.01")
-    info = etree.SubElement(root, f"{{{NFSE_NS}}}infDPS", Id=gerar_id_dps(data))
+    info = etree.SubElement(root, f"{{{NFSE_NS}}}infDPS", Id=gerar_id_dps(data, allow_producao=allow_producao))
     _tag(info, "tpAmb", data.ambiente)
     _tag(info, "dhEmi", emitted.isoformat(timespec="seconds"))
     _tag(info, "verAplic", "FISCAL-TESTE 1.0")

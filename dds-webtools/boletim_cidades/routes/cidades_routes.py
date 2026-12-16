@@ -1,5 +1,6 @@
 # D:\programas\DDS\dds-webtools\boletim_cidades\routes\cidades_routes.py
 from __future__ import annotations
+import asyncio
 import os
 import json
 import re
@@ -17,8 +18,7 @@ from fastapi.templating import Jinja2Templates
 from pypdf import PdfReader, PdfWriter
 from pydantic import BaseModel, Field, ValidationError
 from boletim_cidades.services import reservas
-
-from google.cloud import firestore, storage
+from nfse import db as fiscal_db
 
 # --- paths ---
 _MODULE_DIR = Path(__file__).resolve().parent.parent
@@ -27,26 +27,16 @@ _ISS_CSV = _DATA_DIR / "iss.csv"
 _ISS_OVERRIDES = _DATA_DIR / "iss_overrides.json"
 _PARQUET = _DATA_DIR / "_dados.parquet"
 
-# --- Cloud Storage Config ---
-_GCS_BUCKET_NAME = os.getenv("GCS_BUCKET_NAME", "fiscal-app-ae0ce-dados")
-_GCS_PARQUET_BLOB = "boletim_cidades/_dados.parquet"
-
 # --- templates (Jinja2) ---
 templates = Jinja2Templates(directory=str(_MODULE_DIR / "templates"))
 
 router = APIRouter()
+_EMISSAO_QUEUE_LOCK = asyncio.Lock()
 
 
 # =====================================================================
 # Helpers
 # =====================================================================
-def _get_firestore_db():
-    try:
-        return firestore.Client(project=os.getenv("FISCAL_FIRESTORE_PROJECT") or None)
-    except Exception:
-        return None
-
-
 def _load_overrides_local() -> dict:
     try:
         if _ISS_OVERRIDES.exists():
@@ -76,31 +66,20 @@ def _load_overrides() -> dict:
     global _overrides_cache, _overrides_cache_time
     import time
     now = time.time()
-    
-    # 30-second cache check
-    if _overrides_cache is not None and (now - _overrides_cache_time) < 30.0:
-        return _overrides_cache
 
-    # 1. Load local cache as default fallback
+    # 1. Neon SQL (fonte primaria)
+    if fiscal_db.is_configured():
+        try:
+            sql_overrides = fiscal_db.load_iss_overrides()
+            if sql_overrides is not None:
+                _overrides_cache = sql_overrides
+                _overrides_cache_time = now
+                return sql_overrides
+        except Exception as e:
+            print(f"Aviso Neon overrides: {e}")
+
+    # 2. Fallback local (apenas quando Neon nao configurado)
     local_data = _load_overrides_local()
-    
-    # 2. Try Firestore
-    try:
-        db = _get_firestore_db()
-        if db:
-            doc_ref = db.collection("boletim_cidades").document("iss_overrides")
-            doc = doc_ref.get()
-            if doc.exists:
-                db_data = doc.to_dict() or {}
-                if db_data:
-                    # Sync local cache
-                    _save_overrides_local(db_data)
-                    _overrides_cache = db_data
-                    _overrides_cache_time = now
-                    return db_data
-    except Exception as e:
-        print(f"Error loading overrides from Firestore: {e}")
-        
     _overrides_cache = local_data
     _overrides_cache_time = now
     return local_data
@@ -112,24 +91,14 @@ def _save_overrides(overrides: dict):
     _overrides_cache = overrides
     _overrides_cache_time = time.time()
 
-    # 1. Save to local cache
+    if fiscal_db.is_configured():
+        try:
+            fiscal_db.replace_iss_overrides(overrides)
+            return
+        except Exception as e:
+            print(f"Aviso Neon ao salvar overrides: {e}")
+
     _save_overrides_local(overrides)
-    
-    # 2. Save to Firestore
-    try:
-        db = _get_firestore_db()
-        if db:
-            doc_ref = db.collection("boletim_cidades").document("iss_overrides")
-            doc_ref.set(overrides)
-    except Exception as e:
-        print(f"Error saving overrides to Firestore: {e}")
-
-
-def _get_storage_client():
-    try:
-        return storage.Client()
-    except Exception:
-        return None
 
 
 def _load_parquet_local() -> pd.DataFrame:
@@ -162,30 +131,17 @@ def _load_parquet() -> pd.DataFrame:
     global _parquet_cache, _parquet_cache_time
     import time
     now = time.time()
-    if _parquet_cache is not None and (now - _parquet_cache_time) < 30.0:
-        return _parquet_cache.copy()
 
-    # 1. Tenta carregar do Cloud Storage se configurado
-    try:
-        client = _get_storage_client()
-        if client and _GCS_BUCKET_NAME:
-            bucket = client.bucket(_GCS_BUCKET_NAME)
-            blob = bucket.blob(_GCS_PARQUET_BLOB)
-            if blob.exists():
-                data_bytes = blob.download_as_bytes()
-                df = pd.read_parquet(io.BytesIO(data_bytes))
-                if "Copiado" in df.columns:
-                    df["Copiado"] = df["Copiado"].astype(bool)
-                if "NF_Emitida" in df.columns:
-                    df["NF_Emitida"] = df["NF_Emitida"].astype(bool)
-                _save_parquet_local(df)
-                _parquet_cache = df
-                _parquet_cache_time = now
-                return df.copy()
-    except Exception as e:
-        print(f"Aviso GCS: Nao foi possivel carregar Parquet do bucket: {e}")
+    # 1. Neon SQL (fonte primaria)
+    if fiscal_db.is_configured():
+        try:
+            df_sql = fiscal_db.load_boletim_df()
+            if df_sql is not None:
+                return df_sql
+        except Exception as e:
+            print(f"Aviso Neon: falha ao carregar boletins SQL: {e}")
 
-    # 2. Fallback para arquivo local
+    # 2. Fallback local (apenas quando Neon nao configurado)
     df = _load_parquet_local()
     _parquet_cache = df
     _parquet_cache_time = now
@@ -198,21 +154,14 @@ def _save_parquet(df: pd.DataFrame):
     _parquet_cache = df.copy()
     _parquet_cache_time = time.time()
 
-    # 1. Salva localmente
-    _save_parquet_local(df)
+    if fiscal_db.is_configured():
+        try:
+            fiscal_db.replace_boletim_df(df)
+            return
+        except Exception as e:
+            print(f"Aviso Neon: falha ao salvar lote no SQL: {e}")
 
-    # 2. Sincroniza no Cloud Storage
-    try:
-        client = _get_storage_client()
-        if client and _GCS_BUCKET_NAME:
-            buf = io.BytesIO()
-            df.to_parquet(buf, index=False)
-            buf.seek(0)
-            bucket = client.bucket(_GCS_BUCKET_NAME)
-            blob = bucket.blob(_GCS_PARQUET_BLOB)
-            blob.upload_from_file(buf, content_type="application/octet-stream")
-    except Exception as e:
-        print(f"Aviso GCS: Erro ao sincronizar Parquet no bucket: {e}")
+    _save_parquet_local(df)
 
 
 def _df_to_rows(df: pd.DataFrame, overrides: dict) -> list[dict]:
@@ -352,18 +301,18 @@ async def get_dashboard(request: Request, empresa_id: Optional[str] = None):
     empresas = listar_empresas()
     empresa_ativa = obter_empresa(empresa_id) if empresa_id else obter_empresa_padrao()
 
-    # Load universal counters from Firestore
+    # Load universal counters (Neon SQL)
     counters = {"nf_emitidas": 0, "boletins_processados": 0}
-    try:
-        db = _get_firestore_db()
-        if db:
-            doc = db.collection("boletim_cidades").document("universal_counters").get()
-            if doc.exists:
-                d = doc.to_dict() or {}
-                counters["nf_emitidas"] = d.get("nf_emitidas", 0)
-                counters["boletins_processados"] = d.get("boletins_processados", 0)
-    except Exception:
-        pass
+    if fiscal_db.is_configured():
+        try:
+            sql_cnt = fiscal_db.get_counters()
+            if sql_cnt is not None:
+                counters = sql_cnt
+        except Exception:
+            pass
+
+    from boletim_cidades.services.nfse_service import obter_ambiente_operacional
+    nfse_ambiente, nfse_provedor = obter_ambiente_operacional()
 
     return templates.TemplateResponse(
         request=request,
@@ -381,13 +330,15 @@ async def get_dashboard(request: Request, empresa_id: Optional[str] = None):
             "counters": counters,
             "active_boletim": active_boletim,
             "active_contrato": active_contrato,
+            "nfse_ambiente": nfse_ambiente,
+            "nfse_provedor": nfse_provedor,
         }
     )
 
 
 @router.post("/boletim-cidades/api/processar")
-async def processar_pdfs(files: list[UploadFile] = File(...)):
-    """Recebe boletins PDF e pedidos BMD em XLS/XLSX."""
+async def processar_pdfs(request: Request, files: list[UploadFile] = File(...)):
+    """Recebe boletins PDF e pedidos BMD em XLS/XLSX e salva no historico de lotes."""
     try:
         from boletim_cidades.extrator.importacao import processar_arquivos
         from starlette.concurrency import run_in_threadpool
@@ -398,7 +349,14 @@ async def processar_pdfs(files: list[UploadFile] = File(...)):
         if df_new.empty:
             return JSONResponse({"ok": False, "message": "Nenhum dado extraído dos arquivos."})
 
-        _save_parquet(df_new)
+        user = getattr(request.state, "portal_user", None) or {}
+        importado_por = str(user.get("email") or user.get("name") or "")
+        nomes_arquivos = [nome for nome, _ in arquivos if nome]
+
+        if fiscal_db.is_configured():
+            fiscal_db.replace_boletim_df(df_new, arquivos=nomes_arquivos, importado_por=importado_por)
+        else:
+            _save_parquet(df_new)
         overrides = _load_overrides()
         rows = _df_to_rows(df_new, overrides)
 
@@ -415,6 +373,42 @@ async def processar_pdfs(files: list[UploadFile] = File(...)):
         return JSONResponse({"ok": False, "message": str(e)}, status_code=400)
     except Exception as e:
         return JSONResponse({"ok": False, "message": f"Erro: {str(e)}"}, status_code=500)
+
+
+@router.get("/boletim-cidades/api/lotes")
+async def listar_lotes_boletim(limit: int = 50):
+    """Retorna o histórico de boletins importados salvo no Neon SQL."""
+    if not fiscal_db.is_configured():
+        return JSONResponse({"ok": True, "lotes": [], "fonte": "parquet"})
+    try:
+        lotes = fiscal_db.listar_lotes(limit=limit) or []
+        return JSONResponse({"ok": True, "lotes": lotes, "fonte": "neon_sql"})
+    except Exception as exc:
+        return JSONResponse({"ok": False, "message": str(exc)}, status_code=500)
+
+
+@router.post("/boletim-cidades/api/lotes/{lote_id}/ativar")
+async def ativar_lote_boletim(lote_id: int):
+    """Reativa um lote anterior do histórico para consulta ou continuação de emissão."""
+    if not fiscal_db.is_configured():
+        return JSONResponse({"ok": False, "message": "Banco Neon SQL não configurado."}, status_code=400)
+    try:
+        total = fiscal_db.ativar_lote(lote_id)
+        if total <= 0:
+            return JSONResponse({"ok": False, "message": "Lote não encontrado."}, status_code=404)
+        df = _load_parquet()
+        overrides = _load_overrides()
+        rows = _df_to_rows(df, overrides) if not df.empty else []
+        return JSONResponse({
+            "ok": True,
+            "message": f"Lote #{lote_id} reativado com {total} registros.",
+            "rows": rows,
+            "total_rows": len(df),
+            "copied_rows": int(df["Copiado"].sum()) if not df.empty else 0,
+            "pending_rows": int((~df["Copiado"]).sum()) if not df.empty else 0,
+        })
+    except Exception as exc:
+        return JSONResponse({"ok": False, "message": str(exc)}, status_code=500)
 
 
 @router.get("/boletim-cidades/api/dados")
@@ -447,8 +441,11 @@ async def marcar_copiado(request: Request):
         return JSONResponse({"ok": False, "message": "Sem dados."})
 
     _linha_reservada(df, body, request)
-    df.loc[df["ID"] == row_id, "Copiado"] = True
-    _save_parquet(df)
+    if fiscal_db.is_configured():
+        fiscal_db.update_boletim_copiado(int(row_id), True)
+    else:
+        df.loc[df["ID"] == row_id, "Copiado"] = True
+        _save_parquet(df)
 
     # Salvar override se fornecido
     if override_codigo and override_value:
@@ -470,8 +467,11 @@ async def marcar_pendente(request: Request):
         return JSONResponse({"ok": False, "message": "Sem dados."})
 
     _linha_reservada(df, body, request)
-    df.loc[df["ID"] == row_id, "Copiado"] = False
-    _save_parquet(df)
+    if fiscal_db.is_configured():
+        fiscal_db.update_boletim_copiado(int(row_id), False)
+    else:
+        df.loc[df["ID"] == row_id, "Copiado"] = False
+        _save_parquet(df)
 
     return JSONResponse({"ok": True})
 
@@ -516,23 +516,14 @@ async def salvar_override(request: Request):
 
 @router.get("/boletim-cidades/api/counters")
 async def get_counters():
-    """Retorna os contadores universais do Firestore."""
-    try:
-        db = _get_firestore_db()
-        if db:
-            doc_ref = db.collection("boletim_cidades").document("universal_counters")
-            doc = doc_ref.get()
-            if doc.exists:
-                data = doc.to_dict() or {}
-                return JSONResponse({
-                    "ok": True,
-                    "counters": {
-                        "nf_emitidas": data.get("nf_emitidas", 0),
-                        "boletins_processados": data.get("boletins_processados", 0)
-                    }
-                })
-    except Exception:
-        pass
+    """Retorna os contadores universais (Neon SQL)."""
+    if fiscal_db.is_configured():
+        try:
+            sql_cnt = fiscal_db.get_counters()
+            if sql_cnt is not None:
+                return JSONResponse({"ok": True, "counters": sql_cnt})
+        except Exception:
+            pass
     return JSONResponse({
         "ok": True,
         "counters": {
@@ -544,59 +535,31 @@ async def get_counters():
 
 @router.post("/boletim-cidades/api/counters/increment")
 async def increment_counter(request: Request):
-    """Incrementa de forma atômica um contador no Firestore."""
+    """Incrementa de forma atômica um contador no Neon SQL."""
     body = await request.json()
     counter = body.get("counter")
     amount = int(body.get("amount", 1))
     
     if counter not in ("nf_emitidas", "boletins_processados"):
         return JSONResponse({"ok": False, "message": "Contador inválido."})
-        
-    try:
-        db = _get_firestore_db()
-        if db:
-            doc_ref = db.collection("boletim_cidades").document("universal_counters")
-            # Tenta update atômico
-            doc_ref.update({
-                counter: firestore.Increment(amount)
-            })
-            updated = doc_ref.get().to_dict() or {}
-            return JSONResponse({
-                "ok": True,
-                "counters": {
-                    "nf_emitidas": updated.get("nf_emitidas", 0),
-                    "boletins_processados": updated.get("boletins_processados", 0)
-                }
-            })
-    except Exception:
-        # Se falhar porque não existe, inicializa com set(merge=True)
+
+    if fiscal_db.is_configured():
         try:
-            db = _get_firestore_db()
-            if db:
-                doc_ref = db.collection("boletim_cidades").document("universal_counters")
-                doc_ref.set({
-                    "nf_emitidas": amount if counter == "nf_emitidas" else 0,
-                    "boletins_processados": amount if counter == "boletins_processados" else 0
-                }, merge=True)
-                updated = doc_ref.get().to_dict() or {}
-                return JSONResponse({
-                    "ok": True,
-                    "counters": {
-                        "nf_emitidas": updated.get("nf_emitidas", 0),
-                        "boletins_processados": updated.get("boletins_processados", 0)
-                    }
-                })
+            updated = fiscal_db.increment_counter(counter, amount)
+            if updated is not None:
+                return JSONResponse({"ok": True, "counters": updated})
         except Exception as ex:
             return JSONResponse({"ok": False, "message": str(ex)}, status_code=500)
-            
-    return JSONResponse({"ok": False, "message": "Firestore indisponível."})
+
+    return JSONResponse({"ok": False, "message": "Banco Neon SQL indisponível."}, status_code=503)
 
 
 @router.post("/boletim-cidades/api/emitir-nfe")
 async def emitir_nfe(request: Request):
-    """Processa a emissão de NFS-e para um registro de boletim."""
+    """Processa a emissão de NFS-e para um registro de boletim em fila sequencial com trava anti-duplicidade."""
     try:
         from boletim_cidades.services.nfse_service import emitir_nfse
+        from starlette.concurrency import run_in_threadpool
     except ImportError:
         return JSONResponse({"ok": False, "message": "Módulo de serviço NFS-e não disponível."}, status_code=500)
 
@@ -605,73 +568,115 @@ async def emitir_nfe(request: Request):
     if row_id is None:
         return JSONResponse({"ok": False, "message": "ID do registro não fornecido."}, status_code=400)
 
-    df = _load_parquet()
-    if df.empty or row_id not in df["ID"].values:
-        return JSONResponse({"ok": False, "message": "Registro não encontrado."}, status_code=404)
+    # Fila sequencial (FIFO): garante que em instância única cada emissão conclua antes da próxima iniciar
+    async with _EMISSAO_QUEUE_LOCK:
+        df = _load_parquet()
+        if df.empty or row_id not in df["ID"].values:
+            return JSONResponse({"ok": False, "message": "Registro não encontrado."}, status_code=404)
 
-    # Localizar a linha do DataFrame
-    mask = df["ID"] == row_id
-    row_data = df[mask].iloc[0]
-    _linha_reservada(df, body, request)
+        # Localizar a linha do DataFrame
+        mask = df["ID"] == row_id
+        row_data = df[mask].iloc[0]
+        _linha_reservada(df, body, request)
 
-    overrides = _load_overrides()
-    codigo_muni = str(row_data.get("CodigoMunicipio", "")).strip()
-    aliq_val = float(body.get("aliquota_iss") or row_data.get("ALIQ_ISS") or 0.0)
+        # Bloqueio definitivo contra reemissão da mesma linha ou duplo clique
+        if bool(row_data.get("NF_Emitida", False)):
+            nf_existente = str(row_data.get("NF_Numero") or "").strip()
+            return JSONResponse(
+                {
+                    "ok": False,
+                    "message": f"Esta linha já possui NFS-e emitida{f' (Nº {nf_existente})' if nf_existente else ''}.",
+                },
+                status_code=409,
+            )
 
-    payload_dados = {
-        "boletim": str(row_data.get("Boletim", "")),
-        "contrato": str(row_data.get("Contrato", "")),
-        "valor_servicos": float(body.get("valor") or row_data.get("Valor_num") or 0.0),
-        "aliquota_iss": aliq_val,
-        "codigo_municipio": codigo_muni,
-        "tomador_cnpj": str(body.get("tomador_cnpj", "")).strip(),
-        "tomador_razao": str(body.get("tomador_razao", "Tomador de Serviços")).strip(),
-        "item_lista_servico": str(body.get("item_lista_servico", "07.02")).strip(),
-        "discriminacao": str(body.get("discriminacao") or f"Prestação de Serviços referente ao Boletim: {row_data.get('Boletim', '')} / Pedido: {row_data.get('Pedido', '')}").strip(),
-    }
+        if fiscal_db.is_configured():
+            claimed, claim_msg = fiscal_db.claim_boletim_emissao(int(row_id))
+            if not claimed:
+                return JSONResponse({"ok": False, "message": claim_msg}, status_code=409)
 
-    res_nfse = emitir_nfse(payload_dados)
+        overrides = _load_overrides()
+        codigo_muni = str(row_data.get("CodigoMunicipio", "")).strip()
+        if not codigo_muni and isinstance(row_data.get("d_fiscal", ""), str):
+            m = re.search(r"(\d{7})", row_data["d_fiscal"])
+            if m:
+                codigo_muni = m.group(1)
+        aliq_val = float(body.get("aliquota_iss") or row_data.get("ALIQ_ISS") or 0.0)
+        usuario_email, _ = _operador(request)
 
-    if res_nfse.get("ok"):
-        # Atualizar no DataFrame
-        for col in ["NF_Emitida", "NF_Numero", "NF_PdfUrl", "NF_Status", "Copiado"]:
-            if col not in df.columns:
-                df[col] = None
+        payload_dados = {
+            "boletim_registro_id": int(row_id),
+            "boletim": str(row_data.get("Boletim", "")),
+            "contrato": str(row_data.get("Contrato", "")),
+            "pedido": str(row_data.get("Pedido", "")),
+            "municipio": str(row_data.get("Municipio", "")),
+            "periodo": str(row_data.get("Periodo", "")),
+            "valor_servicos": float(body.get("valor") or row_data.get("Valor_num") or 0.0),
+            "aliquota_iss": aliq_val,
+            "codigo_municipio": codigo_muni,
+            "tomador_cnpj": str(body.get("tomador_cnpj", "")).strip(),
+            "tomador_razao": str(body.get("tomador_razao", "")).strip(),
+            "item_lista_servico": str(body.get("item_lista_servico", "07.05")).strip(),
+            "discriminacao": str(body.get("discriminacao") or f"Prestação de Serviços referente ao Boletim: {row_data.get('Boletim', '')} / Pedido: {row_data.get('Pedido', '')}").strip(),
+            "usuario": usuario_email,
+        }
 
-        df.loc[mask, "NF_Emitida"] = True
-        df.loc[mask, "NF_Numero"] = str(res_nfse.get("numero_nf", ""))
-        df.loc[mask, "NF_PdfUrl"] = str(res_nfse.get("pdf_url", ""))
-        df.loc[mask, "NF_Status"] = str(res_nfse.get("status", "autorizada"))
-        df.loc[mask, "Copiado"] = True
-
-        _save_parquet(df)
-
-        # Incrementa contador universal no Firestore se autorizada
-        updated_counters = {}
         try:
-            db = _get_firestore_db()
-            if db:
-                doc_ref = db.collection("boletim_cidades").document("universal_counters")
-                doc_ref.set({"nf_emitidas": firestore.Increment(1)}, merge=True)
-                updated_counters = (doc_ref.get().to_dict() or {})
-        except Exception:
-            pass
+            res_nfse = await run_in_threadpool(emitir_nfse, payload_dados)
+        except Exception as exc:
+            if fiscal_db.is_configured():
+                fiscal_db.marcar_boletim_emissao_erro(int(row_id), "erro")
+            return JSONResponse({"ok": False, "message": f"Erro ao processar emissão: {exc}"}, status_code=500)
 
-        rows = _df_to_rows(df, overrides)
-        updated_row = next((r for r in rows if r["id"] == row_id), None)
+        if res_nfse.get("ok"):
+            # Atualizar no DataFrame (para retorno imediato) e persistir atomicamente no Neon SQL
+            for col in ["NF_Emitida", "NF_Numero", "NF_PdfUrl", "NF_Status", "Copiado"]:
+                if col not in df.columns:
+                    df[col] = None
 
-        return JSONResponse({
-            "ok": True,
-            "message": res_nfse.get("mensagem", "NFS-e emitida com sucesso!"),
-            "row": updated_row,
-            "result": res_nfse,
-            "counters": updated_counters
-        })
-    else:
-        return JSONResponse({
-            "ok": False,
-            "message": res_nfse.get("mensagem", "Falha ao emitir NFS-e.")
-        }, status_code=400)
+            df.loc[mask, "NF_Emitida"] = True
+            df.loc[mask, "NF_Numero"] = str(res_nfse.get("numero_nf", ""))
+            df.loc[mask, "NF_PdfUrl"] = str(res_nfse.get("pdf_url", ""))
+            df.loc[mask, "NF_Status"] = str(res_nfse.get("status", "autorizada"))
+            df.loc[mask, "Copiado"] = True
+
+            if fiscal_db.is_configured():
+                fiscal_db.update_boletim_nfse(
+                    int(row_id),
+                    nf_emitida=True,
+                    nf_numero=str(res_nfse.get("numero_nf", "")),
+                    nf_pdf_url=str(res_nfse.get("pdf_url", "")),
+                    nf_status=str(res_nfse.get("status", "autorizada")),
+                    copiado=True,
+                )
+            else:
+                _save_parquet(df)
+
+            # Incrementa contador universal no Neon SQL
+            updated_counters = {}
+            if fiscal_db.is_configured():
+                try:
+                    updated_counters = fiscal_db.increment_counter("nf_emitidas", 1) or {}
+                except Exception:
+                    pass
+
+            rows = _df_to_rows(df, overrides)
+            updated_row = next((r for r in rows if r["id"] == row_id), None)
+
+            return JSONResponse({
+                "ok": True,
+                "message": res_nfse.get("mensagem", "NFS-e emitida com sucesso!"),
+                "row": updated_row,
+                "result": res_nfse,
+                "counters": updated_counters
+            })
+        else:
+            if fiscal_db.is_configured():
+                fiscal_db.marcar_boletim_emissao_erro(int(row_id), str(res_nfse.get("status") or "rejeitada"))
+            return JSONResponse({
+                "ok": False,
+                "message": res_nfse.get("mensagem", "Falha ao emitir NFS-e.")
+            }, status_code=400)
 
 
 @router.get("/boletim-cidades/api/nfse/pdf-simulado/{ref}", response_class=HTMLResponse)

@@ -8,8 +8,6 @@ from fastapi.staticfiles import StaticFiles
 def install(app):
     if getattr(app.state, "fiscal_installed", False):
         return
-    os.environ.setdefault("FISCAL_FIRESTORE_PROJECT", "fiscal-app-ae0ce")
-    os.environ.setdefault("GCS_BUCKET_NAME", "fiscal-app-ae0ce-dados")
     import portal_auth
 
     portal_auth.PORTAL_AREAS["fiscal"] = "Fiscal / Boletim Cidades"

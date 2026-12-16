@@ -11,7 +11,7 @@ from fastapi.responses import HTMLResponse, StreamingResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 import pandas as pd
 
-from google.cloud import firestore
+from nfse import db as fiscal_db
 from nfse.config import nfse_settings
 from nfse.calculator import calcular_tributos_nfse
 from nfse.validator import validar_rascunho_nfse
@@ -23,49 +23,37 @@ templates = Jinja2Templates(directory=str(_MODULE_DIR / "templates"))
 
 router = APIRouter()
 
-# In-memory storage / cache simulation integrated with Firestore
+# In-memory storage fallback (quando Neon SQL nao esta configurado)
 _pedidos_store = []
 _rascunhos_store = {}
 _nfse_store = {}
 _auditoria_store = []
 
-def _get_firestore_db():
-    try:
-        return firestore.Client(project=os.getenv("FISCAL_FIRESTORE_PROJECT") or None)
-    except Exception:
-        return None
 
 def _sync_pedido_firestore(pedido: dict):
-    try:
-        db = _get_firestore_db()
-        if db:
-            db.collection("nfse_pedidos").document(str(pedido["id"])).set(pedido, merge=True)
-    except Exception as e:
-        print(f"Aviso Firestore: erro ao salvar pedido: {e}")
+    return None
+
 
 def _sync_rascunho_firestore(pedido_id: int, rascunho: dict):
-    try:
-        db = _get_firestore_db()
-        if db:
-            db.collection("nfse_rascunhos").document(str(pedido_id)).set(rascunho, merge=True)
-    except Exception as e:
-        print(f"Aviso Firestore: erro ao salvar rascunho: {e}")
+    return None
+
 
 def _sync_auditoria_firestore(log_entry: dict):
-    try:
-        db = _get_firestore_db()
-        if db:
-            db.collection("nfse_auditoria").document(str(log_entry["id"])).set(log_entry, merge=True)
-    except Exception as e:
-        print(f"Aviso Firestore: erro ao salvar auditoria: {e}")
+    if fiscal_db.is_configured():
+        try:
+            fiscal_db.registrar_auditoria(
+                acao=str(log_entry.get("acao") or "EVENTO"),
+                entidade=str(log_entry.get("entidade") or "NFSe"),
+                entidade_id=str(log_entry.get("entidade_id") or ""),
+                usuario=str(log_entry.get("usuario") or ""),
+                detalhes=log_entry,
+            )
+        except Exception:
+            pass
+
 
 def _sync_nfse_firestore(numero_nfse: str, nota: dict):
-    try:
-        db = _get_firestore_db()
-        if db:
-            db.collection("nfse_emitidas").document(str(numero_nfse)).set(nota, merge=True)
-    except Exception as e:
-        print(f"Aviso Firestore: erro ao salvar nfse: {e}")
+    return None
 
 def _require_test_auth(request: Request) -> str:
     configured_code = nfse_settings.TEST_AUTH_CODE.strip()
@@ -83,24 +71,7 @@ def _init_demo_data():
     if _pedidos_store:
         return
 
-    # 1. Tenta carregar do Firestore se disponível
-    try:
-        db = _get_firestore_db()
-        if db:
-            p_docs = list(db.collection("nfse_pedidos").stream())
-            if p_docs:
-                _pedidos_store = sorted([d.to_dict() for d in p_docs], key=lambda x: x.get("id", 0))
-                r_docs = list(db.collection("nfse_rascunhos").stream())
-                _rascunhos_store = {int(d.id): d.to_dict() for d in r_docs if d.id.isdigit()}
-                a_docs = list(db.collection("nfse_auditoria").stream())
-                _auditoria_store = sorted([d.to_dict() for d in a_docs], key=lambda x: x.get("id", 0))
-                n_docs = list(db.collection("nfse_emitidas").stream())
-                _nfse_store = {d.id: d.to_dict() for d in n_docs}
-                return
-    except Exception as e:
-        print(f"Aviso Firestore NFS-e: {e}")
-
-    # 2. Inicializa os dados padrão
+    # Inicializa os dados padrão (somente fallback offline quando Neon SQL nao esta em uso)
     test_notes = [
         {"id": 1, "nfse_num": "4226", "mun": "CORBELIA", "ibge": "4106308", "bruto": "677.23", "aliq_iss": "5.00", "inss": "23.70", "pedido_num": "PED-4226", "boletim": "BOL-2026-01", "contrato": "4600025149"},
         {"id": 2, "nfse_num": "4227", "mun": "CORONEL DOMINGOS SOARES", "ibge": "4106456", "bruto": "2335.09", "aliq_iss": "3.00", "inss": "81.73", "pedido_num": "PED-4227", "boletim": "BOL-2026-01", "contrato": "4600025149"},
@@ -201,36 +172,43 @@ def _init_demo_data():
             "aprovado": (status == "Aprovado")
         }
 
-    try:
-        db = _get_firestore_db()
-        if db:
-            for p in _pedidos_store:
-                db.collection("nfse_pedidos").document(str(p["id"])).set(p, merge=True)
-            for r_id, r in _rascunhos_store.items():
-                db.collection("nfse_rascunhos").document(str(r_id)).set(r, merge=True)
-    except Exception as e:
-        print(f"Aviso ao semear Firestore: {e}")
-
 from nfse.empresas import listar_empresas, salvar_empresa, obter_empresa, obter_empresa_padrao
 
 @router.get("/boletim-cidades/nfse", response_class=HTMLResponse)
 async def get_nfse_dashboard(request: Request, empresa_id: Optional[str] = None):
-    _init_demo_data()
     empresas = listar_empresas()
     empresa_ativa = obter_empresa(empresa_id) if empresa_id else obter_empresa_padrao()
-    
+
+    from boletim_cidades.services.nfse_service import obter_ambiente_operacional
+    nfse_ambiente, nfse_provedor = obter_ambiente_operacional()
+
+    emissoes = []
+    auditoria = []
+    if fiscal_db.is_configured():
+        try:
+            emissoes = fiscal_db.listar_emissoes_nfse(limit=300) or []
+            auditoria = fiscal_db.listar_auditoria(limit=200) or []
+        except Exception as exc:
+            print(f"Aviso Neon ao carregar Painel NFS-e: {exc}")
+    else:
+        _init_demo_data()
+        emissoes = list(_nfse_store.values())
+        auditoria = list(_auditoria_store)
+
     return templates.TemplateResponse(
         request=request,
         name="index_nfse.html",
         context={
-            "page_title": f"NFS-e Manager - {empresa_ativa.get('razao_social', 'Multi-Empresa')}",
-            "pedidos_json": json.dumps(_pedidos_store, ensure_ascii=False),
-            "rascunhos_json": json.dumps(_rascunhos_store, ensure_ascii=False),
+            "page_title": f"Painel NFS-e - {empresa_ativa.get('razao_social', 'Multi-Empresa')}",
+            "emissoes_json": json.dumps(emissoes, ensure_ascii=False),
+            "auditoria_json": json.dumps(auditoria, ensure_ascii=False),
             "empresas_json": json.dumps(empresas, ensure_ascii=False),
             "empresa_ativa_json": json.dumps(empresa_ativa, ensure_ascii=False),
             "emissor_cnpj": empresa_ativa.get("cnpj"),
             "emissor_razao": empresa_ativa.get("razao_social"),
-            "ambiente": "simulacao local"
+            "ambiente": nfse_ambiente,
+            "provedor": nfse_provedor,
+            "neon_ativo": fiscal_db.is_configured(),
         }
     )
 
@@ -361,7 +339,27 @@ async def api_emitir_nfse(payload: dict, request: Request):
 
 @router.get("/api/nfse/auditoria")
 async def api_listar_auditoria():
+    if fiscal_db.is_configured():
+        try:
+            sql_logs = fiscal_db.listar_auditoria(limit=200)
+            if sql_logs is not None:
+                return JSONResponse(content=sql_logs)
+        except Exception:
+            pass
     return JSONResponse(content=_auditoria_store)
+
+
+@router.get("/api/nfse/emissoes")
+async def api_listar_emissoes(limit: int = Query(default=200, ge=1, le=1000)):
+    """Lista todas as NFS-e emitidas/simuladas salvas no Neon SQL."""
+    if fiscal_db.is_configured():
+        try:
+            items = fiscal_db.listar_emissoes_nfse(limit=limit)
+            if items is not None:
+                return JSONResponse(content={"ok": True, "fonte": "neon_sql", "emissoes": items})
+        except Exception as exc:
+            return JSONResponse(content={"ok": False, "mensagem": str(exc)}, status_code=500)
+    return JSONResponse(content={"ok": True, "fonte": "memoria", "emissoes": list(_nfse_store.values())})
 
 @router.get("/api/nfse/homologacao/status")
 async def api_status_homologacao(request: Request):

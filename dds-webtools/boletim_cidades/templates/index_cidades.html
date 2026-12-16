@@ -224,7 +224,7 @@ body {
     display: flex;
     gap: 16px;
     align-items: stretch;
-    height: 670px;
+    min-height: 670px;
 }
 .panel {
     border: 1px solid var(--border);
@@ -238,6 +238,7 @@ body {
     min-width: 0;
     display: flex;
     flex-direction: column;
+    max-height: 760px;
 }
 .detail-panel { flex: 5; min-width: 0; }
 .panel-title {
@@ -727,6 +728,7 @@ hr.sep { border: 0; border-top: 1px solid var(--border); margin: 8px 0; }
             <span class="brand-text">Boletim Cidades <span class="brand-accent">Financeiro</span></span>
         </div>
         <div style="display: flex; gap: 8px;">
+            <button class="btn-theme" id="btn-lotes-trigger" onclick="openLotesModal()" style="font-weight: 600;">📚 Histórico de Boletins</button>
             <button class="btn-theme" id="btn-import-trigger" onclick="toggleUploadArea()" style="font-weight: 600;">📥 Importar Boletins</button>
             <button class="btn-theme" id="btn-theme" onclick="toggleTheme()">🌙 Dark Mode</button>
         </div>
@@ -1113,7 +1115,7 @@ hr.sep { border: 0; border-top: 1px solid var(--border); margin: 8px 0; }
     <div class="modal-content" style="background: var(--card) !important; border: 1px solid var(--border); border-radius: 12px; width: 90%; max-width: 620px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 16px;">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
             <div>
-                <h3 style="margin: 0; font-size: 1.2rem; color: var(--text); display: flex; align-items: center; gap: 8px;">⚡ Emissão de NFS-e <span style="font-size: 0.75rem; background: #0284c7; color: white; padding: 2px 8px; border-radius: 4px;">API REST</span></h3>
+                <h3 style="margin: 0; font-size: 1.2rem; color: var(--text); display: flex; align-items: center; gap: 8px;">⚡ Emissão de NFS-e <span id="nfse-env-badge" style="font-size: 0.72rem; background: {{ '#dc2626' if nfse_ambiente == 'producao' else ('#d97706' if nfse_ambiente == 'homologacao' else '#0284c7') }}; color: white; padding: 2px 8px; border-radius: 4px; text-transform: uppercase;">{{ nfse_ambiente or 'simulacao' }}</span></h3>
                 <small style="color: var(--text-muted);">Confirme os dados de tributação e do tomador antes de transmitir.</small>
             </div>
             <button onclick="closeNfseModal()" style="background: transparent; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-muted); font-weight: bold;">&times;</button>
@@ -1135,17 +1137,17 @@ hr.sep { border: 0; border-top: 1px solid var(--border); margin: 8px 0; }
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     <div>
                         <label class="lbl" style="font-size: 0.8rem; font-weight: 600;">CNPJ / CPF do Tomador</label>
-                        <input type="text" id="nfse-tomador-cnpj" placeholder="00.000.000/0001-91" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 0.85rem;">
+                        <input type="text" id="nfse-tomador-cnpj" value="04.370.282/0001-70" placeholder="00.000.000/0001-91" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 0.85rem;">
                     </div>
                     <div>
                         <label class="lbl" style="font-size: 0.8rem; font-weight: 600;">Código do Serviço (LC 116/03)</label>
-                        <input type="text" id="nfse-codigo-servico" value="07.02" placeholder="Ex: 07.02" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 0.85rem;">
+                        <input type="text" id="nfse-codigo-servico" value="07.05" placeholder="Ex: 07.05" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 0.85rem;">
                     </div>
                 </div>
 
                 <div>
                     <label class="lbl" style="font-size: 0.8rem; font-weight: 600;">Razão Social do Tomador</label>
-                    <input type="text" id="nfse-tomador-razao" placeholder="Nome / Razão Social do Cliente" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 0.85rem;">
+                    <input type="text" id="nfse-tomador-razao" value="COPEL DISTRIBUICAO S.A." placeholder="Nome / Razão Social do Cliente" style="width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 0.85rem;">
                 </div>
 
                 <div>
@@ -1160,6 +1162,25 @@ hr.sep { border: 0; border-top: 1px solid var(--border); margin: 8px 0; }
             <button id="btn-confirm-nfse" onclick="confirmEmitirNfse()" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem; background: #0284c7; color: white; font-weight: 700; display: flex; align-items: center; gap: 6px;">
                 <span id="nfse-btn-icon">⚡</span> Transmitir & Emitir NFS-e
             </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Histórico de Boletins Importados -->
+<div id="lotes-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(3px);">
+    <div class="modal-content" style="background: var(--card) !important; border: 1px solid var(--border); border-radius: 12px; width: 92%; max-width: 860px; max-height: 85vh; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+            <div>
+                <h3 style="margin: 0; font-size: 1.15rem; color: var(--text); display: flex; align-items: center; gap: 8px;">📚 Histórico de Boletins Importados <span style="font-size: 0.72rem; background: #0f766e; color: white; padding: 2px 8px; border-radius: 4px;">NEON SQL</span></h3>
+                <small style="color: var(--text-muted);">Consulte lotes anteriores sem perder o histórico ou reabra um boletim para continuar a emissão.</small>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button onclick="loadLotesHistory()" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;">🔄 Atualizar</button>
+                <button onclick="closeLotesModal()" style="background: transparent; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-muted); font-weight: bold;">&times;</button>
+            </div>
+        </div>
+        <div id="lotes-modal-body" style="overflow-y: auto; flex: 1; min-height: 180px;">
+            <div style="text-align: center; padding: 32px; color: var(--text-muted);">Carregando histórico...</div>
         </div>
     </div>
 </div>
@@ -1272,6 +1293,20 @@ function recalc() {
     document.getElementById('det-preview').textContent = gerarTexto(row, document.getElementById('det-aliq').value, res);
 }
 
+function clearDetailFields() {
+    ['det-aliq', 'det-base', 'det-iss', 'det-ret', 'det-inss', 'det-ir', 'det-csll', 'det-cofins', 'det-pis', 'det-soma-fed'].forEach(fieldId => {
+        const el = document.getElementById(fieldId);
+        if (el) el.value = '';
+    });
+    const preview = document.getElementById('det-preview');
+    if (preview) preview.textContent = '';
+    document.querySelectorAll('.btn-copy-field:not(#btn-save-aliq):not(#btn-cancel-aliq)').forEach(btn => {
+        btn.textContent = '📋';
+        btn.style.opacity = '';
+        btn.classList.remove('copied');
+    });
+}
+
 async function selectRow(id) {
     if (reservationState.busy) return false;
     // Check if there is a pending unsaved change
@@ -1284,10 +1319,13 @@ async function selectRow(id) {
 
     const row = ROWS.find(r => r.id === id);
     if (!row) return false;
+    // Limpa imediatamente os campos da cidade anterior antes de reservar/carregar a nova
+    clearDetailFields();
     reservationState.busy = true;
     updateReservationControls();
     try {
         await reserveRow(row);
+        currentId = id;
     } catch (error) {
         showToast(error.message, 'warning');
         return false;
@@ -1295,7 +1333,6 @@ async function selectRow(id) {
         reservationState.busy = false;
         updateReservationControls();
     }
-    currentId = id;
     document.querySelectorAll('#tbl-body tr').forEach(tr => {
         tr.classList.toggle('selected', parseInt(tr.dataset.id) === id);
     });
@@ -1570,6 +1607,11 @@ function openNfseModal() {
         showToast('Nenhum registro selecionado.', 'danger');
         return;
     }
+    if (row.nf_emitida) {
+        showToast(`Esta linha já possui NFS-e emitida${row.nf_numero ? ' (Nº ' + row.nf_numero + ')' : ''}.`, 'info');
+        if (row.nf_pdf_url) window.open(row.nf_pdf_url, '_blank');
+        return;
+    }
     
     document.getElementById('nfse-info-boletim').textContent = row.boletim || '-';
     document.getElementById('nfse-info-contrato').textContent = row.contrato || '-';
@@ -1578,8 +1620,9 @@ function openNfseModal() {
     document.getElementById('nfse-info-aliq').textContent = aliqVal + '%';
     document.getElementById('nfse-info-valor').textContent = fmtValor(row.valor || 0);
 
-    // Preenche defaults
-    document.getElementById('nfse-discriminacao').value = `Prestação de serviços técnicos referente ao Boletim: ${row.boletim || ''} / Contrato: ${row.contrato || ''} / Pedido: ${row.pedido || ''}`;
+    // Preenche discriminacao usando exatamente o texto gerado no painel (Sintetico/Analitico)
+    const previewText = (document.getElementById('det-preview')?.textContent || '').trim();
+    document.getElementById('nfse-discriminacao').value = previewText || `Prestação de serviços técnicos referente ao Boletim: ${row.boletim || ''} / Contrato: ${row.contrato || ''} / Pedido: ${row.pedido || ''}`;
     
     const modal = document.getElementById('nfse-modal');
     if (modal) modal.style.display = 'flex';
@@ -1649,6 +1692,104 @@ async function confirmEmitirNfse() {
     } finally {
         if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
         if (icon) icon.textContent = '⚡';
+    }
+}
+
+function openLotesModal() {
+    const modal = document.getElementById('lotes-modal');
+    if (modal) modal.style.display = 'flex';
+    loadLotesHistory();
+}
+
+function closeLotesModal() {
+    const modal = document.getElementById('lotes-modal');
+    if (modal) modal.style.display = 'none';
+}
+
+function _escapeHtmlLote(str) {
+    return String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function loadLotesHistory() {
+    const body = document.getElementById('lotes-modal-body');
+    if (!body) return;
+    body.innerHTML = '<div style="text-align: center; padding: 32px; color: var(--text-muted);">Carregando histórico de boletins...</div>';
+    try {
+        const resp = await fetch('/boletim-cidades/api/lotes', { cache: 'no-store' });
+        const data = await resp.json();
+        if (!data.ok) {
+            body.innerHTML = `<div style="text-align: center; padding: 28px; color: var(--red);">${_escapeHtmlLote(data.message || 'Erro ao carregar histórico.')}</div>`;
+            return;
+        }
+        const lotes = data.lotes || [];
+        if (!lotes.length) {
+            body.innerHTML = '<div style="text-align: center; padding: 36px; color: var(--text-muted);">Nenhum boletim importado no histórico ainda.<br><small>Importe um boletim PDF ou XLSX para começar o controle histórico no Neon SQL.</small></div>';
+            return;
+        }
+        const cards = lotes.map(lote => {
+            const ativo = lote.status === 'ativo';
+            const dt = lote.created_at ? new Date(lote.created_at).toLocaleString('pt-BR') : '-';
+            const total = Number(lote.total_registros || 0);
+            const copiados = Number(lote.copiados || 0);
+            const emitidas = Number(lote.nf_emitidas || 0);
+            const pct = total > 0 ? Math.round((copiados / total) * 100) : 0;
+            const arquivos = Array.isArray(lote.arquivos) && lote.arquivos.length
+                ? lote.arquivos.map(_escapeHtmlLote).join(', ')
+                : 'Sem nome de arquivo';
+            const badge = ativo
+                ? '<span style="background: var(--green-muted); color: var(--green); padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;">ATIVO</span>'
+                : '<span style="background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600;">ARQUIVADO</span>';
+            const acao = ativo
+                ? '<span style="font-size: 0.78rem; color: var(--green); font-weight: 600;">✔ Em tela</span>'
+                : `<button onclick="reativarLote(${Number(lote.id)})" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.78rem; flex: none;">📂 Reabrir Lote</button>`;
+            return `
+                <div style="border: 1px solid ${ativo ? 'var(--green)' : 'var(--border)'}; border-radius: 10px; padding: 14px; margin-bottom: 10px; background: var(--bg-subtle); display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <strong style="font-size: 0.92rem; color: var(--text);">Lote #${Number(lote.id)}</strong>
+                            ${badge}
+                            <span style="font-size: 0.84rem; color: var(--text);">Boletim: <strong>${_escapeHtmlLote(lote.boletim || '-')}</strong></span>
+                            <span style="font-size: 0.84rem; color: var(--text-muted);">| Contrato: ${_escapeHtmlLote(lote.contrato || '-')}</span>
+                            ${lote.periodo ? `<span style="font-size: 0.8rem; color: var(--text-muted);">| Período: ${_escapeHtmlLote(lote.periodo)}</span>` : ''}
+                        </div>
+                        <div>${acao}</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted);">
+                        <div>📅 ${dt}${lote.importado_por ? ` · 👤 ${_escapeHtmlLote(lote.importado_por)}` : ''}</div>
+                        <div style="color: var(--text); font-weight: 700;">Total: ${fmtValor(lote.valor_total || 0)}</div>
+                    </div>
+                    <div style="font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${arquivos}">📄 ${arquivos}</div>
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.78rem;">
+                        <div style="flex: 1; height: 7px; background: var(--border); border-radius: 999px; overflow: hidden;">
+                            <div style="width: ${pct}%; height: 100%; background: var(--green);"></div>
+                        </div>
+                        <span style="color: var(--text); font-weight: 600;">${copiados}/${total} concluídos (${pct}%)</span>
+                        <span style="color: var(--accent); font-weight: 600;">⚡ ${emitidas} NFS-e</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        body.innerHTML = cards;
+    } catch (err) {
+        console.error(err);
+        body.innerHTML = '<div style="text-align: center; padding: 28px; color: var(--red);">Erro ao consultar histórico de boletins.</div>';
+    }
+}
+
+async function reativarLote(loteId) {
+    try {
+        const resp = await fetch(`/boletim-cidades/api/lotes/${loteId}/ativar`, { method: 'POST' });
+        const data = await resp.json();
+        if (!data.ok) {
+            showToast(data.message || 'Não foi possível reabrir o lote.', 'danger');
+            return;
+        }
+        showToast(data.message || `Lote #${loteId} reaberto!`, 'success');
+        closeLotesModal();
+        window.location.reload();
+    } catch (err) {
+        console.error(err);
+        showToast('Erro de comunicação ao reabrir lote.', 'danger');
     }
 }
 
@@ -2008,7 +2149,13 @@ function rebuildMainContent() {
                     <hr class="sep">
                     <div><label class="lbl">Formato de Cópia</label><div class="radio-row"><label><input type="radio" name="fmt" value="Analitico"> Analítico</label><label><input type="radio" name="fmt" value="Sintetico" checked> Sintético</label></div></div>
                     <div><div id="det-preview" class="preview" title="Clique para copiar"></div><div class="copy-hint">Clique no texto para copiar</div></div>
-                    <div class="btn-row"><button class="btn btn-primary" id="btn-copied">Marcar como Copiado (✔)</button><button class="btn btn-secondary" id="btn-pending">Marcar como Pendente</button></div>
+                    <div class="btn-row" style="flex-direction: column; gap: 8px;">
+                        <button class="btn btn-primary" id="btn-emitir-nfse" onclick="openNfseModal()" style="background: #0284c7; color: white; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;">⚡ Emitir NFS-e</button>
+                        <div style="display: flex; gap: 8px; width: 100%;">
+                            <button class="btn btn-primary" id="btn-copied" style="flex: 1;">Marcar como Copiado (✔)</button>
+                            <button class="btn btn-secondary" id="btn-pending" style="flex: 1;">Marcar como Pendente</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>`;

@@ -1,3 +1,4 @@
+import {monthlyPrices,lookupModel} from './prices.mjs'
 import http from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {randomUUID} from 'node:crypto'
@@ -25,8 +26,10 @@ async function backup(data){
   return {key,verified:true}
  }finally{if(test)await s3.send(new DeleteObjectCommand(params))}
 }
+import {validDocuments,duplicateTeam} from './documents.mjs'
 function valid(rows){
- return Array.isArray(rows)&&new Set(rows.map(x=>x?.id)).size===rows.length&&rows.every(x=>x&&typeof x.m==='string'&&[x.id,x.v,x.i].every(n=>Number.isSafeInteger(n)&&n>=0))
+ if(Array.isArray(rows)&&rows.some(row=>!row||!validDocuments(row)))return false
+ return Array.isArray(rows)&&!duplicateTeam(rows)&&new Set(rows.map(x=>x?.id)).size===rows.length&&rows.every(x=>x&&typeof x.m==='string'&&[x.id,x.v,x.i].every(n=>Number.isSafeInteger(n)&&n>=0))
 }
 let origin
 const server=http.createServer(async(req,res)=>{
@@ -35,6 +38,15 @@ const server=http.createServer(async(req,res)=>{
   if(req.headers.host!==new URL(origin).host)return send(403,{})
   const path=req.url.split('?')[0]
   if(req.method==='GET'){
+   if(path.startsWith('/api/catalogo/')){
+    const [, , ,month,code]=path.split('/')
+    const model=await lookupModel(month,code)
+    return model?send(200,model):send(404,{})
+   }
+   if(path.startsWith('/api/referencias/')){
+    const prices=await monthlyPrices(path.split('/').at(-1))
+    return prices?send(200,prices):send(404,{})
+   }
    if(path==='/api/frota')return send(200,await snapshot())
    const html=path==='/'||path==='/index.html'
    if(!html&&!/^\/(precos|historico\/\d{3})\.js$/.test(path))return send(404,{})

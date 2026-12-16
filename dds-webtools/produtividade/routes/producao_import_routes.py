@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import hashlib
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -43,6 +43,8 @@ async def preview_import(
             ignored_team_keys=ignoredTeamKeys,
             commit=False,
         )
+        if data.get("kind") == "orders":
+            return JSONResponse(jsonable_encoder(data))
         data['importContext'] = issue_context(data, hashlib.sha256(file_bytes).hexdigest())
         return JSONResponse(jsonable_encoder(data))
     except ValueError as exc:
@@ -53,6 +55,7 @@ async def preview_import(
 
 @router.post("/api/producao/import/execute")
 async def execute_import(
+    request: Request,
     file: UploadFile = File(...),
     monthNumber: int | None = Form(None),
     year: int | None = Form(None),
@@ -69,6 +72,7 @@ async def execute_import(
             selected_year=year,
             ignored_team_keys=ignoredTeamKeys,
             commit=True,
+            actor=(getattr(request.state, "portal_user", None) or {}).get("email"),
             resolutions=parsed_resolutions,
         )
         return JSONResponse(jsonable_encoder(data))

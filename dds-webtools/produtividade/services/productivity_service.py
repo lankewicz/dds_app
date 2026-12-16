@@ -1,3 +1,4 @@
+from produtividade.services.city_names import canonical_city
 from datetime import datetime
 from google.cloud import firestore
 from monitor.services.firestore_client import db
@@ -81,7 +82,17 @@ def get_productivity_matrix(year: int = None, city: str = None, region: str = No
     Retorna os dados formatados em matriz.
     """
     try:
-        data = list_productivity_data(year=year, city=city, region=region, agency=agency, contract=contract)
+        data = list_productivity_data(year=year, region=region, agency=agency, contract=contract)
+        # Agrupamento apenas na apresentação. Preserve a cidade original do Firestore.
+        missing_city = "Sem localização"
+        data = [{**d, "cityBase": canonical_city(d.get("cityBase")) or missing_city}
+                for d in data if d.get("teamKey")]
+        cities = sorted({d["cityBase"] for d in data}, key=lambda name: (name == missing_city, name.casefold()))
+        city = canonical_city(city)
+        if city in cities:
+            data = [d for d in data if d.get("cityBase") == city]
+        else:
+            city = None
         
         if not data:
             return {"months": [], "teams": [], "matrix": {}}
@@ -124,6 +135,8 @@ def get_productivity_matrix(year: int = None, city: str = None, region: str = No
                     "total_sa": 0
                 }
             
+            if mk >= teams_map[tk].get("lastMonth", ""):
+                teams_map[tk].update(lastMonth=mk, cityBase=d.get("cityBase"))
             teams_map[tk]["total_sum"] += val
             teams_map[tk]["count"] += 1
             teams_map[tk]["total_servicos"] += total_serv
@@ -137,6 +150,9 @@ def get_productivity_matrix(year: int = None, city: str = None, region: str = No
             
             matrix[mk][tk] = {
                 "val": round(val, 2),
+                "cityBase": d.get("cityBase"),
+                "totalValue": metrics.get("totalValue"),
+                "workDays": metrics.get("workDays"),
                 "servicos": total_serv,
                 "emergenciais": serv_emerg,
                 "comerciais": serv_com,
@@ -194,6 +210,8 @@ def get_productivity_matrix(year: int = None, city: str = None, region: str = No
         return {
             "months": sorted_months,
             "teams": sorted_teams,
+            "cities": cities,
+            "selected_city": city,
             "matrix": matrix,
             "rankings": monthly_rankings
         }

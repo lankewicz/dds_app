@@ -103,6 +103,7 @@ def analyze_import_file(
     selected_month_number: int | None = None,
     selected_year: int | None = None,
     commit: bool = False,
+    actor: str | None = None,
     preview_limit: int = 10,
     resolutions: dict[str, str] | None = None,
     ignored_team_keys: list[str] | None = None,
@@ -112,6 +113,24 @@ def analyze_import_file(
 
     workbook = openpyxl.load_workbook(BytesIO(file_bytes), data_only=True)
     worksheet = workbook[workbook.sheetnames[0]]
+
+    if str(worksheet["A1"].value or "").strip().upper() == "BMD":
+        import hashlib
+        from produtividade.services.ordens_repository import process
+        from produtividade.services.ordens import preview, render_report
+
+        def history(month):
+            query = db.collection(TARGET_COLLECTION).where(filter=FieldFilter("monthKey", "==", month))
+            return [doc.to_dict() for doc in query.select(["teamKey", "plate"]).stream()]
+
+        details = []
+        data = preview(worksheet, history, plate_identity, details=details)
+        if ((selected_month_number is not None and selected_month_number != data["month"])
+                or (selected_year is not None and selected_year != data["year"])):
+            raise ValueError("Competência diferente do período das ordens.")
+        data["report"] = render_report(data)
+        process(data, details, hashlib.sha256(file_bytes).hexdigest(), commit, actor)
+        return data
 
     detected_year, detected_month_abbr = parse_filter_month_year(normalize_text(worksheet["A1"].value))
     detected_month_number = MONTHS[detected_month_abbr]

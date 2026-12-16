@@ -1,4 +1,4 @@
-param(
+﻿param(
     [ValidateSet("1", "0")]
     [string]$Target
 )
@@ -48,6 +48,13 @@ function Deploy-Admin {
     if ($LASTEXITCODE -eq 0) {
         $AdminSecrets += ",TORRE_SIGNING_KEY=orange-events-signing-key:latest"
     }
+    gcloud secrets describe DDS_FISCAL_DATABASE_URL --project=$Project *> $null
+    if ($LASTEXITCODE -eq 0) {
+        $AdminSecrets += ",FISCAL_DATABASE_URL=DDS_FISCAL_DATABASE_URL:latest"
+    } else {
+        Write-Host "Secret DDS_FISCAL_DATABASE_URL ausente: o Fiscal rodará sem Neon SQL." -ForegroundColor Yellow
+    }
+    $AdminSecrets += ",DDS_PRODUCAO_DATABASE_URL=DDS_PRODUCAO_DATABASE_URL:1"
     gcloud run deploy $AdminService `
         --image=$Image `
         --region=$Region `
@@ -62,7 +69,7 @@ function Deploy-Admin {
         --cpu-throttling `
         --service-account=$ServiceAccount `
         --env-vars-file="$SourceDirectory/env.yaml" `
-        --set-secrets=$AdminSecrets
+        --update-secrets="$AdminSecrets,/secrets/frota/config.env=DDS_FROTA360_CONFIG:latest"
     Assert-LastCommand "deploy do site"
 }
 

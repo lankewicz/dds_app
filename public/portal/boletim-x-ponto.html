@@ -2,7 +2,7 @@
 <html class="portal-loading" data-portal-permission="bdo" data-portal-page="boletim-x-ponto" lang="pt-BR">
 <head>
 <style>.portal-loading body{visibility:hidden}[hidden]{display:none!important}</style>
-<script src="/static/hosting/portal.js?v=dd9eddaf8dee"></script>
+<script src="/static/hosting/portal.js?v=6b8993dae7b2"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Boletim x Ponto - DDS Webtools</title>
@@ -851,7 +851,7 @@
 
     #comparisonTable {
       table-layout: fixed;
-      min-width: 1320px;
+      min-width: 1480px;
     }
 
     #comparisonTable th,
@@ -880,8 +880,31 @@
     }
 
     #comparisonTable tr.groupHeader th:nth-child(1) { width: 86px; }
-    #comparisonTable tr.groupHeader th:nth-child(2) { width: 68px; }
-    #comparisonTable tr.groupHeader th:nth-child(3) { width: 68px; }
+    #comparisonTable tr.groupHeader th:nth-child(2) { width: 215px; }
+    #comparisonTable tr.groupHeader th:nth-child(3) { width: 72px; }
+    #comparisonTable td.td-espelho-rotalog {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.3;
+    }
+    #comparisonTable td.td-espelho-rotalog details summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #comparisonTable td.td-espelho-rotalog [data-rhid-dia] {
+      margin-top: 4px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    #comparisonTable td.td-espelho-rotalog [role="status"] {
+      margin-top: 3px;
+      font-size: 10.5px;
+      color: #475569;
+    }
     #comparisonTable tr.groupHeader th.th-boletim { background: #285f91; border-color: #3977ad; }
     #comparisonTable tr.groupHeader th.th-ponto { background: #24705c; border-color: #36917a; }
     #comparisonTable tr.groupHeader th.th-diferenca { background: #8a5a19; border-color: #aa762d; }
@@ -1540,44 +1563,451 @@
 
   <!-- Modal Popup Relação de Nomes -->
   <style>
-    #espelhoMensal { width:min(1200px,96vw); max-height:90vh; padding:20px; border:0; border-radius:12px; color:var(--text,#172033); background:var(--bg,#f2f5f9); }
-    #espelhoMensal::backdrop { background:#0f172a99; }
-    #espelhoMensal header, #espelhoMensal form { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
-    #espelhoMensal h2, #espelhoMensal h3 { margin:0; }
-    .espelho-mensal-folhas { overflow:auto; }
-    .espelho-mensal-grade { display:grid; grid-template-columns:repeat(2,minmax(320px,1fr)); gap:16px; align-items:start; min-width:660px; }
-    .espelho-mensal-grade section { background:#fff; color:#172033; border:1px solid #ccd5e1; border-radius:8px; padding:12px; min-width:0; overflow-x:auto; }
-    .espelho-mensal-grade table { width:100%; border-collapse:collapse; }
-    .espelho-mensal-grade th, .espelho-mensal-grade td { height:36px; box-sizing:border-box; padding:0 8px; text-align:left; white-space:nowrap; border-bottom:1px solid #e2e8f0; }
-    .espelho-mensal-grade tr:nth-child(even) td { background:#f1f5f9; }
+    #espelhoMensal {
+      width: min(1440px, 97vw);
+      max-height: 92vh;
+      padding: 20px 22px;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      color: #0f172a;
+      background: #f8fafc;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    }
+    #espelhoMensal[open] {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #espelhoMensal::backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(2px); }
+    #espelhoMensal header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    #espelhoMensal h2, #espelhoMensal h3 { margin: 0; color: #0f172a; }
+    .espelho-mensal-subtitulo {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #475569;
+      font-weight: 600;
+    }
+    #espelhoMensalForm {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .espelho-mensal-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    #espelhoMensalForm label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: #475569;
+    }
+    #espelhoMensalMes {
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .espelho-mensal-barra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .espelho-mensal-resumo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .espelho-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+    }
+    .espelho-pill-rhid { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .espelho-pill-rotalog { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .espelho-pill-div { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .espelho-filtros {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .espelho-filtro-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .espelho-filtro-btn:hover { background: #e2e8f0; }
+    .espelho-filtro-btn.ativo {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+    #espelhoMensalStatus {
+      margin: 0;
+      font-size: 12px;
+      color: #475569;
+      min-height: 16px;
+    }
+    #espelhoMensalStatus:empty { display: none; }
+    .espelho-mensal-folhas {
+      overflow: auto;
+      flex: 1 1 auto;
+      min-height: 220px;
+    }
+    .espelho-mensal-grade {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(460px, 1fr));
+      gap: 14px;
+      align-items: start;
+      min-width: 940px;
+    }
+    .espelho-mensal-grade section {
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .espelho-secao-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .espelho-secao-rhid .espelho-secao-topo { background: #ecfdf5; border-bottom-color: #a7f3d0; }
+    .espelho-secao-rhid h3 { color: #065f46; font-size: 14px; }
+    .espelho-secao-rotalog .espelho-secao-topo { background: #eff6ff; border-bottom-color: #bfdbfe; }
+    .espelho-secao-rotalog h3 { color: #1e40af; font-size: 14px; }
+    .espelho-secao-dica { font-size: 11px; color: #475569; font-weight: 500; }
+    .espelho-tabela-wrap { overflow-x: auto; }
+    .espelho-mensal-grade table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .espelho-mensal-grade thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 700;
+      height: 34px;
+      padding: 0 8px;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .espelho-mensal-grade tbody tr {
+      cursor: pointer;
+      transition: background-color 0.12s, opacity 0.12s;
+    }
+    .espelho-mensal-grade tbody tr.espelho-fds td { background: #f8fafc; }
+    .espelho-mensal-grade tbody tr.espelho-hover td { background: #e0f2fe !important; }
+    .espelho-mensal-grade tbody tr.espelho-inativa { opacity: 0.58; }
+    .espelho-mensal-grade tbody tr.espelho-inativa:hover,
+    .espelho-mensal-grade tbody tr.espelho-inativa.espelho-hover { opacity: 1; }
+    .espelho-secao-rhid tbody tr.espelho-ativa td { background: #ecfdf5; }
+    .espelho-secao-rhid tbody tr.espelho-ativa td:first-child { box-shadow: inset 4px 0 0 #10b981; }
+    .espelho-secao-rotalog tbody tr.espelho-ativa td { background: #eff6ff; }
+    .espelho-secao-rotalog tbody tr.espelho-ativa td:first-child { box-shadow: inset 4px 0 0 #2563eb; }
+    .espelho-mensal-grade tbody tr.espelho-desabilitada { cursor: not-allowed; }
+    .espelho-mensal-grade tbody td {
+      min-height: 44px;
+      height: 44px;
+      box-sizing: border-box;
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .espelho-col-sel { width: 34px; text-align: center !important; }
+    .espelho-col-sel input[type="radio"] {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: #059669;
+    }
+    .espelho-secao-rotalog .espelho-col-sel input[type="radio"] { accent-color: #2563eb; }
+    .espelho-data-cell { font-variant-numeric: tabular-nums; font-weight: 600; color: #0f172a; }
+    .espelho-dow {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+    .espelho-hora-destaque {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .espelho-hora-vazia { color: #94a3b8; font-weight: 500; }
+    .espelho-dia-seguinte {
+      font-size: 10px;
+      font-weight: 700;
+      color: #7c3aed;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: 3px;
+    }
+    .espelho-batidas-chips {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .espelho-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: #334155;
+    }
+    .espelho-delta {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .espelho-delta-ok { background: #dcfce7; color: #166534; }
+    .espelho-delta-warn { background: #fef3c7; color: #92400e; }
+    .espelho-delta-alert { background: #fee2e2; color: #991b1b; }
+    .espelho-detalhe-sec {
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.3;
+    }
+    .espelho-tag-manter {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .espelho-tag-rhid { background: #d1fae5; color: #065f46; }
+    .espelho-tag-rotalog { background: #dbeafe; color: #1e40af; }
+    .espelho-tag-aviso {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .espelho-mensal-rodape {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #64748b;
+      padding-top: 4px;
+      border-top: 1px solid #e2e8f0;
+    }
   </style>
   <dialog id="espelhoMensal" aria-labelledby="espelhoMensalTitulo">
     <header>
-      <h2 id="espelhoMensalTitulo">Espelhos mensais</h2>
+      <div>
+        <h2 id="espelhoMensalTitulo">Espelhos mensais · Ponto (RHiD) × Trabalho Efetivo (ROTALOG)</h2>
+        <p id="espelhoMensalFuncionario" class="espelho-mensal-subtitulo"></p>
+      </div>
       <button class="btn btnSecondary" type="button" id="fecharEspelhoMensal">Fechar</button>
     </header>
-    <p id="espelhoMensalFuncionario"></p>
     <form id="espelhoMensalForm">
-      <label>Mês <input id="espelhoMensalMes" type="month" required></label>
-      <button class="btn btnPrimary" type="submit">Consultar mês</button>
-      <button class="btn btnSecondary" type="button" id="espelhoMensalConta">Conta e vínculo RHiD</button>
+      <div class="espelho-mensal-controles">
+        <label>Mês <input id="espelhoMensalMes" type="month" required></label>
+        <button class="btn btnPrimary" type="submit">Consultar mês</button>
+        <button class="btn btnSecondary" type="button" id="espelhoMensalConta">Conta e vínculo RHiD</button>
+      </div>
+      <div class="espelho-mensal-controles">
+        <button class="btn btnSecondary" type="button" id="espelhoResetarPadrao" title="Seleciona o Ponto (RHiD) para todos os dias do mês">Restaurar padrão (Ponto)</button>
+      </div>
     </form>
+    <div class="espelho-mensal-barra">
+      <div class="espelho-mensal-resumo" id="espelhoMensalResumo">
+        <span class="espelho-pill espelho-pill-rhid" id="espelhoResumoRhid">Ponto (RHiD): 0 dias</span>
+        <span class="espelho-pill espelho-pill-rotalog" id="espelhoResumoRotalog">ROTALOG: 0 dias</span>
+        <span class="espelho-pill espelho-pill-div" id="espelhoResumoDiv">Divergências (&gt;15 min): 0 dias</span>
+      </div>
+      <div class="espelho-filtros" role="group" aria-label="Filtrar dias do espelho">
+        <button type="button" class="espelho-filtro-btn ativo" data-espelho-filtro="todos">Todos os dias</button>
+        <button type="button" class="espelho-filtro-btn" data-espelho-filtro="divergencias">Só divergências</button>
+        <button type="button" class="espelho-filtro-btn" data-espelho-filtro="rotalog">Selecionados ROTALOG</button>
+      </div>
+    </div>
     <p id="espelhoMensalStatus" role="status"></p>
     <div class="espelho-mensal-folhas">
       <div class="espelho-mensal-grade">
-        <section aria-label="Folha RHiD">
-          <h3>RHiD · Marcações de ponto</h3>
-          <table><thead><tr><th>Data</th><th>Batidas</th></tr></thead><tbody id="espelhoMensalRhid"></tbody></table>
+        <section class="espelho-secao-rhid" aria-label="Folha RHiD">
+          <div class="espelho-secao-topo">
+            <h3>RHiD · Registro de Ponto</h3>
+            <span class="espelho-secao-dica">Padrão · clique na linha para manter</span>
+          </div>
+          <div class="espelho-tabela-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="espelho-col-sel" title="Manter Ponto (RHiD)">Usar</th>
+                  <th>Data</th>
+                  <th>Entrada</th>
+                  <th>Saída</th>
+                  <th>Batidas</th>
+                </tr>
+              </thead>
+              <tbody id="espelhoMensalRhid"></tbody>
+            </table>
+          </div>
         </section>
-        <section aria-label="Folha ROTALOG">
-          <h3>ROTALOG · Horários de turno</h3>
-          <table><thead><tr><th>Data</th><th>Início → fim</th></tr></thead><tbody id="espelhoMensalRotalog"></tbody></table>
+        <section class="espelho-secao-rotalog" aria-label="Folha ROTALOG">
+          <div class="espelho-secao-topo">
+            <h3>ROTALOG · Início e Fim Efetivo</h3>
+            <span class="espelho-secao-dica">Clique na linha para adotar no dia</span>
+          </div>
+          <div class="espelho-tabela-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="espelho-col-sel" title="Manter ROTALOG">Usar</th>
+                  <th>Data</th>
+                  <th>Início efetivo</th>
+                  <th>Fim efetivo</th>
+                  <th>Turnos / Atividade</th>
+                </tr>
+              </thead>
+              <tbody id="espelhoMensalRotalog"></tbody>
+            </table>
+          </div>
         </section>
       </div>
     </div>
+    <footer class="espelho-mensal-rodape">
+      <span>Δ = ROTALOG − RHiD (ex.: −18m = ROTALOG antes do ponto · +18m = ROTALOG depois do ponto)</span>
+      <span>Modo visualização · a seleção fica ativa nesta sessão para conferência</span>
+    </footer>
   </dialog>
-  <dialog id="rhidDialog" style="border:0;border-radius:12px;padding:24px;width:min(420px,90vw)">
-    <h2>Conta e vínculo RHiD</h2>
+  <style>
+    #rhidDialog {
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 22px 24px;
+      width: min(560px, 94vw);
+      color: #0f172a;
+      background: #f8fafc;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    }
+    #rhidDialog::backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(2px); }
+    #rhidDialog h2 { margin: 0 0 12px; color: #0f172a; font-size: 18px; }
+    #rhidDialog form { display: flex; flex-direction: column; gap: 12px; }
+    #rhidDialog label { display: flex; flex-direction: column; gap: 4px; color: #334155; font-size: 11px; }
+    #rhidDialog input, #rhidDialog select {
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .rhid-bloco {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rhid-bloco-titulo {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+    .rhid-bloco-rhid { border-left: 4px solid #10b981; }
+    .rhid-bloco-rotalog { border-left: 4px solid #2563eb; }
+    .rhid-campos-linha {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px;
+    }
+    .rhid-meta {
+      margin: 0;
+      font-size: 12px;
+      color: #475569;
+      background: #f1f5f9;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+    .rhid-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    #rhidAviso { margin: 10px 0 0; font-size: 12.5px; color: #334155; min-height: 18px; }
+  </style>
+  <dialog id="rhidDialog">
+    <h2>Conta e vínculo · RHiD ↔ ROTALOG</h2>
     <form id="rhidLogin">
       <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
       <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
@@ -1585,70 +2015,225 @@
       <button class="btn btnPrimary">Entrar no RHiD</button>
     </form>
     <form id="rhidVinculo" hidden>
-      <p id="rhidFuncionario"></p>
-      <label>Funcionário no RHiD <select id="rhidPessoa" required></select></label>
+      <p id="rhidFuncionario" class="rhid-meta"></p>
+      <div class="rhid-bloco rhid-bloco-rhid">
+        <p class="rhid-bloco-titulo">1. Funcionário no RHiD (Nome e CPF)</p>
+        <label>Cadastro RHiD
+          <select id="rhidPessoa" required></select>
+        </label>
+        <p id="rhidPessoaResumo" class="rhid-meta" hidden></p>
+      </div>
+      <div class="rhid-bloco rhid-bloco-rotalog">
+        <p class="rhid-bloco-titulo">2. Funcionário e Registro no ROTALOG</p>
+        <label>Selecionar do ROTALOG
+          <select id="rhidRotalogSelect"></select>
+        </label>
+        <div class="rhid-campos-linha">
+          <label>Registro (Matrícula)
+            <input type="text" id="rhidRotalogRegistro" placeholder="Ex: 12345">
+          </label>
+          <label>Nome no ROTALOG
+            <input type="text" id="rhidRotalogNome" placeholder="Ex: JOAO DA SILVA">
+          </label>
+        </div>
+      </div>
       <button class="btn btnPrimary">Confirmar vínculo</button>
     </form>
     <p role="status" id="rhidAviso"></p>
-    <button class="btn btnSecondary" type="button" id="rhidTrocar" hidden>Trocar conta</button>
-    <button class="btn btnSecondary" type="button" onclick="document.getElementById('rhidDialog').close()">Fechar</button>
+    <div class="rhid-acoes">
+      <button class="btn btnSecondary" type="button" id="rhidTrocar" hidden>Trocar conta</button>
+      <button class="btn btnSecondary" type="button" onclick="document.getElementById('rhidDialog').close()">Fechar</button>
+    </div>
   </dialog>
+  <style>
+    .mapping-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .mapping-tab-btn {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mapping-tab-btn.ativo {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+    .mapping-rhid-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    .mapping-rhid-resumo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .mapping-rhid-filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .mapping-rhid-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .mapping-status-badge {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .mapping-status-ok { background: #dcfce7; color: #166534; }
+    .mapping-status-sug { background: #dbeafe; color: #1e40af; }
+    .mapping-status-pend { background: #fef3c7; color: #92400e; }
+    #mappingRhidTable select {
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      width: 100%;
+      min-width: 220px;
+    }
+    #mappingRhidTable td { vertical-align: middle; }
+  </style>
   <div class="modal" id="mappingModal">
-    <div class="modalContent glassCard">
+    <div class="modalContent glassCard" style="max-width: 1220px; width: 96vw;">
       <div class="modalHeader">
         <h3 class="cardTitle" style="border:none; padding:0; margin:0;">
-          <span>⚙️</span> Gerenciar Relação de Nomes
+          <span>⚙️</span> Relação e Confirmação de Nomes (Boletim ↔ RHiD)
         </h3>
         <button class="btn btnSecondary" style="padding:6px 12px; font-size:16px;" id="btnCloseMapping">×</button>
       </div>
-      
+
       <div class="modalBody">
-        <!-- Form de inserção/edição -->
-        <div class="formGrid" style="background: rgba(15, 23, 42, 0.3); padding: 16px; border-radius: 8px; border: 1px solid var(--glass-border);">
-          <div class="formGroup">
-            <label for="mapNomeBoletim">Nome no Boletim</label>
-            <input type="text" id="mapNomeBoletim" placeholder="Ex: JOAO DA SILVA">
+        <div class="mapping-tabs" role="tablist">
+          <button type="button" class="mapping-tab-btn ativo" data-mapping-tab="rhid">Confirmar Boletim ↔ RHiD</button>
+          <button type="button" class="mapping-tab-btn" data-mapping-tab="manual">Tabela manual (Relação de Nomes)</button>
+        </div>
+
+        <div id="mappingPaneRhid">
+          <div id="mappingRhidLoginBanner" class="mapping-rhid-banner" hidden>
+            <span>Entre no RHiD para carregar os nomes completos e CPFs e confirmar os vínculos com o Boletim.</span>
+            <button type="button" class="btn btnPrimary" id="btnMappingEntrarRhid">Entrar no RHiD</button>
           </div>
-          <div class="formGroup">
-            <label for="mapNomePonto">Nome no Ponto</label>
-            <input type="text" id="mapNomePonto" placeholder="Ex: Joao Silva">
-          </div>
-          <div class="formGroup">
-            <label for="mapCPF">CPF Ponto</label>
-            <input type="text" id="mapCPF" placeholder="Ex: 000.000.000-00">
-          </div>
-          <div class="formGroup">
-            <label for="mapPIS">PIS Ponto</label>
-            <input type="text" id="mapPIS" placeholder="Ex: 000.00000.00-0">
-          </div>
-          <div class="formGroup fullWidth" style="display:flex; justify-content:flex-end; margin-top:8px;">
-            <button class="btn btnPrimary" id="btnSaveMapping" style="width:150px;">
-              <span>💾</span> Salvar Vínculo
-            </button>
+
+          <div id="mappingRhidConteudo" hidden>
+            <div class="mapping-rhid-toolbar">
+              <div class="mapping-rhid-resumo">
+                <span class="espelho-pill espelho-pill-rhid" id="mappingRhidResumoConf">Confirmados: 0</span>
+                <span class="espelho-pill espelho-pill-rotalog" id="mappingRhidResumoSug">Sugeridos: 0</span>
+                <span class="espelho-pill espelho-pill-div" id="mappingRhidResumoPend">Pendentes: 0</span>
+              </div>
+              <div class="mapping-rhid-filtros">
+                <button type="button" class="espelho-filtro-btn ativo" data-mapping-filtro="todos">Todos</button>
+                <button type="button" class="espelho-filtro-btn" data-mapping-filtro="pendentes">Pendentes / Sugeridos</button>
+                <button type="button" class="espelho-filtro-btn" data-mapping-filtro="confirmados">Confirmados</button>
+                <button type="button" class="btn btnPrimary" id="btnConfirmarSugeridosRhid" style="padding:6px 12px; font-size:12px;">✓ Confirmar sugeridos exatos</button>
+              </div>
+            </div>
+
+            <div class="formGroup" style="margin-bottom: 10px;">
+              <input type="text" id="inputSearchMappingRhid" placeholder="🔎 Filtrar por nome no Boletim, nome no RHiD, CPF ou registro...">
+            </div>
+
+            <div class="modalTableContainer">
+              <table id="mappingRhidTable" style="width:100%; background:#fff; color:#0f172a; border-collapse:collapse;">
+                <thead>
+                  <tr style="background:#1e293b; color:#fff;">
+                    <th style="text-align:left; position:sticky; top:0; padding:8px;">Nome no Boletim</th>
+                    <th style="text-align:left; position:sticky; top:0; padding:8px;">Nome Completo no RHiD · CPF</th>
+                    <th style="text-align:left; position:sticky; top:0; padding:8px;">ROTALOG (Registro - Nome)</th>
+                    <th style="text-align:center; position:sticky; top:0; padding:8px; width:115px;">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="mappingRhidTableBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
-        <!-- Filtro/Busca na tabela -->
-        <div class="formGroup">
-          <input type="text" id="inputSearchMapping" placeholder="🔎 Pesquisar na tabela de relações...">
-        </div>
+        <div id="mappingPaneManual" hidden>
+          <!-- Form de inserção/edição -->
+          <div class="formGrid" style="background: rgba(15, 23, 42, 0.3); padding: 16px; border-radius: 8px; border: 1px solid var(--glass-border);">
+            <div class="formGroup">
+              <label for="mapNomeBoletim">Nome no Boletim</label>
+              <input type="text" id="mapNomeBoletim" placeholder="Ex: JOAO DA SILVA">
+            </div>
+            <div class="formGroup">
+              <label for="mapNomePonto">Nome no Ponto (Completo)</label>
+              <input type="text" id="mapNomePonto" placeholder="Ex: Joao Silva">
+            </div>
+            <div class="formGroup">
+              <label for="mapCPF">CPF Ponto</label>
+              <input type="text" id="mapCPF" placeholder="Ex: 000.000.000-00">
+            </div>
+            <div class="formGroup">
+              <label for="mapPIS">PIS Ponto</label>
+              <input type="text" id="mapPIS" placeholder="Ex: 000.00000.00-0">
+            </div>
+            <div class="formGroup fullWidth" style="display:flex; justify-content:flex-end; margin-top:8px;">
+              <button class="btn btnPrimary" id="btnSaveMapping" style="width:150px;">
+                <span>💾</span> Salvar Vínculo
+              </button>
+            </div>
+          </div>
 
-        <!-- Tabela com scroll -->
-        <div class="modalTableContainer">
-          <table id="mappingTable" style="background:transparent;">
-            <thead>
-              <tr style="background:#1e293b;">
-                <th style="text-align:left; position:sticky; top:0;">Nome Boletim</th>
-                <th style="text-align:left; position:sticky; top:0;">Nome Ponto Mapeado</th>
-                <th style="text-align:left; position:sticky; top:0;">CPF Ponto</th>
-                <th style="text-align:left; position:sticky; top:0;">PIS Ponto</th>
-                <th style="text-align:center; position:sticky; top:0; width:80px;">Ações</th>
-              </tr>
-            </thead>
-            <tbody id="mappingTableBody">
-              <!-- Inserido dinamicamente via JS -->
-            </tbody>
-          </table>
+          <!-- Filtro/Busca na tabela -->
+          <div class="formGroup" style="margin-top: 10px;">
+            <input type="text" id="inputSearchMapping" placeholder="🔎 Pesquisar na tabela de relações...">
+          </div>
+
+          <!-- Tabela com scroll -->
+          <div class="modalTableContainer">
+            <table id="mappingTable" style="background:transparent;">
+              <thead>
+                <tr style="background:#1e293b;">
+                  <th style="text-align:left; position:sticky; top:0;">Nome Boletim</th>
+                  <th style="text-align:left; position:sticky; top:0;">Nome Ponto Mapeado</th>
+                  <th style="text-align:left; position:sticky; top:0;">CPF Ponto</th>
+                  <th style="text-align:left; position:sticky; top:0;">PIS Ponto</th>
+                  <th style="text-align:center; position:sticky; top:0; width:80px;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="mappingTableBody">
+                <!-- Inserido dinamicamente via JS -->
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -2016,7 +2601,44 @@
     // Renderiza a tabela HTML unificada
     let rhidToken = "";
     let funcionarioRhid = "";
+    let rhidPessoasCache = [];
+    let rhidRotalogListaCache = [];
+    const rhidVinculosCache = new Map();
     const rhidEl = id => document.getElementById(id);
+
+    function formatarCpf(cpf) {
+      const d = String(cpf || "").replace(/\D+/g, "");
+      if (d.length !== 11) return d || "Sem CPF";
+      return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+    }
+
+    function normalizarTextoComparacao(nome) {
+      return String(nome || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z0-9]+/g, " ")
+        .trim()
+        .toUpperCase();
+    }
+
+    function atualizarResumoPessoaRhid() {
+      const id = Number(rhidEl("rhidPessoa").value);
+      const pessoa = rhidPessoasCache.find(p => p.id === id);
+      const resumo = rhidEl("rhidPessoaResumo");
+      if (!pessoa) {
+        resumo.hidden = true;
+        resumo.textContent = "";
+        return;
+      }
+      resumo.hidden = false;
+      resumo.textContent = `RHiD · ${pessoa.nome} · CPF: ${formatarCpf(pessoa.cpf)} · ID: ${pessoa.id}`;
+    }
+
+    function aplicarSelecaoRotalogNoForm(registro, nome) {
+      rhidEl("rhidRotalogRegistro").value = registro || "";
+      rhidEl("rhidRotalogNome").value = nome || "";
+    }
+
     async function chamarRhid(rota, dados) {
       const headers = {"X-RHiD-Token": rhidToken};
       const opcoes = {headers, cache: "no-store"};
@@ -2049,24 +2671,89 @@
         rhidEl("rhidAviso").textContent = "Selecione um funcionário no relatório para vincular.";
         return;
       }
-      rhidEl("rhidAviso").textContent = "Carregando funcionários…";
+      rhidEl("rhidAviso").textContent = "Carregando cadastros do RHiD e do ROTALOG…";
       try {
-        const dados = await chamarRhid("pessoas?funcionario=" + encodeURIComponent(funcionario));
+        const qs = new URLSearchParams({ funcionario });
+        if (elements.dataIni.value) qs.set("data_ini", elements.dataIni.value);
+        if (elements.dataFim.value) qs.set("data_fim", elements.dataFim.value);
+        const dados = await chamarRhid("pessoas?" + qs.toString());
         if (funcionario !== funcionarioRhid || !rhidToken) return;
+
+        rhidPessoasCache = dados.pessoas || [];
+        rhidRotalogListaCache = dados.rotalog_funcionarios || [];
+        if (dados.vinculo) rhidVinculosCache.set(funcionario, dados.vinculo);
+
         const lista = rhidEl("rhidPessoa");
-        lista.replaceChildren(new Option("Selecione um funcionário", ""));
-        for (const p of dados.pessoas) lista.add(new Option(p.nome + " · " + p.id, p.id));
-        const normalizar = nome => nome.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toUpperCase();
-        const iguais = dados.pessoas.filter(p => normalizar(p.nome) === normalizar(funcionario));
-        lista.value = dados.confirmado ?? (iguais.length === 1 ? iguais[0].id : "");
-        rhidEl("rhidFuncionario").textContent = "Funcionário no DDS · " + funcionario;
+        lista.replaceChildren(new Option("Selecione um funcionário no RHiD", ""));
+        for (const p of rhidPessoasCache) {
+          const cpfTxt = p.cpf ? `CPF ${formatarCpf(p.cpf)}` : `ID ${p.id}`;
+          lista.add(new Option(`${p.nome} · ${cpfTxt}`, p.id));
+        }
+
+        const sugestaoCpf = String(dados.sugestao_cpf || "").replace(/\D+/g, "");
+        const porCpf = sugestaoCpf
+          ? rhidPessoasCache.filter(p => p.cpf && p.cpf === sugestaoCpf)
+          : [];
+        const iguaisNome = rhidPessoasCache.filter(
+          p => normalizarTextoComparacao(p.nome) === normalizarTextoComparacao(funcionario)
+        );
+        lista.value = dados.confirmado
+          ?? (porCpf.length === 1 ? porCpf[0].id : (iguaisNome.length === 1 ? iguaisNome[0].id : ""));
+        atualizarResumoPessoaRhid();
+
+        const rotalogSelect = rhidEl("rhidRotalogSelect");
+        rotalogSelect.replaceChildren(new Option("Selecione ou digite abaixo (opcional)", ""));
+        rhidRotalogListaCache.forEach((item, idx) => {
+          rotalogSelect.add(new Option(item.label, String(idx)));
+        });
+
+        const vinculo = dados.vinculo || {};
+        let rotalogReg = vinculo.rotalog_registro || "";
+        let rotalogNome = vinculo.rotalog_nome || "";
+        let idxSelecionado = "";
+        if (rotalogReg || rotalogNome) {
+          const idx = rhidRotalogListaCache.findIndex(item =>
+            (rotalogReg && item.registro === rotalogReg)
+            || (rotalogNome && normalizarTextoComparacao(item.nome) === normalizarTextoComparacao(rotalogNome))
+          );
+          if (idx >= 0) idxSelecionado = String(idx);
+        } else {
+          const pessoaSel = rhidPessoasCache.find(p => p.id === Number(lista.value));
+          const alvoNorm = normalizarTextoComparacao(pessoaSel?.nome || funcionario);
+          const idx = rhidRotalogListaCache.findIndex(item => normalizarTextoComparacao(item.nome) === alvoNorm);
+          if (idx >= 0) {
+            idxSelecionado = String(idx);
+            rotalogReg = rhidRotalogListaCache[idx].registro;
+            rotalogNome = rhidRotalogListaCache[idx].nome;
+          } else {
+            rotalogNome = funcionario;
+          }
+        }
+        rotalogSelect.value = idxSelecionado;
+        aplicarSelecaoRotalogNoForm(rotalogReg, rotalogNome);
+
+        rhidEl("rhidFuncionario").textContent = "Funcionário selecionado no DDS · " + funcionario;
         rhidEl("rhidVinculo").hidden = false;
-        rhidEl("rhidAviso").textContent = dados.confirmado ? "Vínculo confirmado · ID " + dados.confirmado : "Confira o nome e o ID antes de confirmar.";
+        if (dados.confirmado) {
+          const rTxt = vinculo.rotalog_registro || vinculo.rotalog_nome
+            ? ` · ROTALOG: ${[vinculo.rotalog_registro, vinculo.rotalog_nome].filter(Boolean).join(" - ")}`
+            : "";
+          rhidEl("rhidAviso").textContent = `Vínculo confirmado · ID RHiD ${dados.confirmado}${rTxt}`;
+        } else {
+          rhidEl("rhidAviso").textContent = "Confira o Nome/CPF do RHiD e o Registro/Nome do ROTALOG antes de confirmar.";
+        }
       } catch (erro) {
         rhidEl("rhidLogin").hidden = !!rhidToken;
         rhidEl("rhidAviso").textContent = erro.message;
       }
     }
+    rhidEl("rhidPessoa").onchange = atualizarResumoPessoaRhid;
+    rhidEl("rhidRotalogSelect").onchange = () => {
+      const idx = rhidEl("rhidRotalogSelect").value;
+      if (idx === "") return;
+      const item = rhidRotalogListaCache[Number(idx)];
+      if (item) aplicarSelecaoRotalogNoForm(item.registro, item.nome);
+    };
     rhidEl("abrirRhid").onclick = () => abrirRhid(elements.selectFuncionario.value);
     rhidEl("rhidTrocar").onclick = () => { rhidToken = ""; abrirRhid(funcionarioRhid); };
     rhidEl("rhidLogin").onsubmit = async evento => {
@@ -2078,22 +2765,47 @@
       try {
         rhidToken = (await chamarRhid("login", dados)).token;
         await abrirRhid(funcionarioRhid);
+        if (elements.mappingModal.classList.contains("show")) {
+          rhidEl("rhidDialog").close();
+          await loadMappingRhid();
+        }
       } catch (erro) { rhidEl("rhidAviso").textContent = erro.message; }
       finally { form.querySelector("button").disabled = false; }
     };
     rhidEl("rhidVinculo").onsubmit = async evento => {
       evento.preventDefault();
+      const pessoaId = Number(rhidEl("rhidPessoa").value);
+      const pessoa = rhidPessoasCache.find(p => p.id === pessoaId);
+      const rotalogRegistro = rhidEl("rhidRotalogRegistro").value.trim();
+      const rotalogNome = rhidEl("rhidRotalogNome").value.trim();
       try {
-        await chamarRhid("vinculo", {funcionario: funcionarioRhid, pessoa: Number(rhidEl("rhidPessoa").value)});
-        rhidEl("rhidAviso").textContent = "Vínculo salvo. A consulta diária já pode ser feita.";
+        const res = await chamarRhid("vinculo", {
+          funcionario: funcionarioRhid,
+          pessoa: pessoaId,
+          rhid_nome: pessoa?.nome || "",
+          rhid_cpf: pessoa?.cpf || "",
+          rotalog_registro: rotalogRegistro,
+          rotalog_nome: rotalogNome,
+        });
+        if (res.vinculo) rhidVinculosCache.set(funcionarioRhid, res.vinculo);
+        rhidEl("rhidAviso").textContent = "Vínculo RHiD ↔ ROTALOG salvo com sucesso.";
+        if (espelhoMensal.open && funcionarioEspelho === funcionarioRhid) {
+          carregarEspelhosMensais();
+        }
       } catch (erro) { rhidEl("rhidAviso").textContent = erro.message; }
     };
 
     const espelhoMensal = rhidEl("espelhoMensal");
     const mesEspelho = rhidEl("espelhoMensalMes");
     const statusEspelho = rhidEl("espelhoMensalStatus");
+    const DIAS_SEMANA_CURTO = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+    const TOLERANCIA_DIVERGENCIA_MIN = 15;
     let funcionarioEspelho = "";
     let consultaMensal = 0;
+    let espelhoMensalLinhas = [];
+    let espelhoMensalFiltro = "todos";
+    const espelhoMensalSelecao = new Map();
+
     rhidEl("abrirEspelhoMensal").onclick = () => {
       funcionarioEspelho = elements.selectFuncionario.value;
       if (!funcionarioEspelho) {
@@ -2112,6 +2824,299 @@
       evento.preventDefault();
       carregarEspelhosMensais();
     };
+    rhidEl("espelhoResetarPadrao").onclick = () => {
+      for (const linha of espelhoMensalLinhas) {
+        espelhoMensalSelecao.set(linha.iso, "rhid");
+      }
+      renderizarEspelhosMensais();
+    };
+    for (const botao of espelhoMensal.querySelectorAll("[data-espelho-filtro]")) {
+      botao.onclick = () => {
+        espelhoMensalFiltro = botao.dataset.espelhoFiltro;
+        for (const item of espelhoMensal.querySelectorAll("[data-espelho-filtro]")) {
+          item.classList.toggle("ativo", item === botao);
+        }
+        renderizarEspelhosMensais();
+      };
+    }
+
+    function formatarHoraIso(isoValor, dataRefIso) {
+      if (!isoValor) return null;
+      const hora = isoValor.slice(11, 16);
+      const dataIso = isoValor.slice(0, 10);
+      const diaSeguinte = dataRefIso && dataIso > dataRefIso;
+      return { hora, diaSeguinte };
+    }
+
+    function calcularDeltaMinutos(isoRotalog, isoRhid) {
+      if (!isoRotalog || !isoRhid) return null;
+      const msRotalog = Date.parse(isoRotalog + "Z");
+      const msRhid = Date.parse(isoRhid + "Z");
+      if (!Number.isFinite(msRotalog) || !Number.isFinite(msRhid)) return null;
+      return Math.round((msRotalog - msRhid) / 60000);
+    }
+
+    function renderHoraHtml(infoHora) {
+      if (!infoHora) return `<span class="espelho-hora-vazia">—</span>`;
+      const badgeDia = infoHora.diaSeguinte ? `<span class="espelho-dia-seguinte">+1d</span>` : "";
+      return `<span class="espelho-hora-destaque">${escapeHtml(infoHora.hora)}</span>${badgeDia}`;
+    }
+
+    function renderDeltaHtml(minutos, tipo) {
+      if (minutos == null) return "";
+      const absMin = Math.abs(minutos);
+      const classe = absMin <= TOLERANCIA_DIVERGENCIA_MIN
+        ? "espelho-delta-ok"
+        : absMin <= 45 ? "espelho-delta-warn" : "espelho-delta-alert";
+      const sinal = minutos > 0 ? "+" : minutos < 0 ? "−" : "";
+      const texto = minutos === 0 ? "0m" : `${sinal}${absMin}m`;
+      const direcao = minutos === 0
+        ? "no mesmo horário do RHiD"
+        : minutos < 0
+          ? `${absMin} min antes do RHiD`
+          : `${absMin} min depois do RHiD`;
+      const titulo = `ROTALOG ${tipo === "inicio" ? "iniciou" : "encerrou"} ${direcao}`;
+      return `<span class="espelho-delta ${classe}" title="${escapeHtml(titulo)}">${texto}</span>`;
+    }
+
+    function extrairHorariosRotalogDia(item) {
+      const turnos = item?.turnos || [];
+      const inicios = turnos.map(t => t.inicio).filter(Boolean).sort();
+      const fins = turnos.map(t => t.fim).filter(Boolean).sort();
+      const temTurnoIncompleto = turnos.some(t => !t.inicio || !t.fim);
+      let inicio = inicios[0] || null;
+      let fim = fins.length && !turnos.some(t => !t.fim) ? fins[fins.length - 1] : (fins[fins.length - 1] || null);
+      let origem = turnos.length ? "turno" : null;
+      if (!inicio && item?.primeira_atividade) {
+        inicio = item.primeira_atividade;
+        origem = "atividade";
+      }
+      if (!fim && item?.ultima_atividade) {
+        fim = item.ultima_atividade;
+        if (!origem) origem = "atividade";
+      }
+      return {
+        inicio,
+        fim,
+        origem,
+        turnos,
+        temTurnoIncompleto,
+        primeiraAtividade: item?.primeira_atividade || null,
+        ultimaAtividade: item?.ultima_atividade || null,
+      };
+    }
+
+    function atualizarResumoEspelhoMensal() {
+      let qtdRhid = 0;
+      let qtdRotalog = 0;
+      let qtdDiv = 0;
+      for (const linha of espelhoMensalLinhas) {
+        const escolha = espelhoMensalSelecao.get(linha.iso) || "rhid";
+        if (escolha === "rotalog") qtdRotalog++;
+        else qtdRhid++;
+        if (linha.temDivergencia) qtdDiv++;
+      }
+      rhidEl("espelhoResumoRhid").textContent = `Ponto (RHiD): ${qtdRhid} ${qtdRhid === 1 ? "dia" : "dias"}`;
+      rhidEl("espelhoResumoRotalog").textContent = `ROTALOG: ${qtdRotalog} ${qtdRotalog === 1 ? "dia" : "dias"}`;
+      rhidEl("espelhoResumoDiv").textContent = `Divergências (>${TOLERANCIA_DIVERGENCIA_MIN} min): ${qtdDiv} ${qtdDiv === 1 ? "dia" : "dias"}`;
+    }
+
+    function obterResumoSelecaoEspelhoMensal() {
+      return {
+        employee: funcionarioEspelho,
+        mes: mesEspelho.value,
+        dias: espelhoMensalLinhas.map(linha => {
+          const fonte = espelhoMensalSelecao.get(linha.iso) || "rhid";
+          return {
+            data: linha.iso,
+            fonte,
+            rhid: {
+              entrada: linha.rhidEntradaIso,
+              saida: linha.rhidSaidaIso,
+              batidas: linha.rhidBatidas || [],
+            },
+            rotalog: {
+              inicio: linha.rotalog.inicio,
+              fim: linha.rotalog.fim,
+              origem: linha.rotalog.origem,
+              turnos: linha.rotalog.turnos,
+            },
+          };
+        }),
+      };
+    }
+
+    function sincronizarAlturasEspelhoMensal() {
+      const corpoRhid = rhidEl("espelhoMensalRhid");
+      const corpoRotalog = rhidEl("espelhoMensalRotalog");
+      const linhasRhid = corpoRhid.querySelectorAll("tr[data-iso]");
+      const linhasRotalog = corpoRotalog.querySelectorAll("tr[data-iso]");
+      for (let i = 0; i < linhasRhid.length && i < linhasRotalog.length; i++) {
+        linhasRhid[i].style.height = "";
+        linhasRotalog[i].style.height = "";
+      }
+      for (let i = 0; i < linhasRhid.length && i < linhasRotalog.length; i++) {
+        const altura = Math.max(linhasRhid[i].offsetHeight, linhasRotalog[i].offsetHeight, 44);
+        linhasRhid[i].style.height = altura + "px";
+        linhasRotalog[i].style.height = altura + "px";
+      }
+    }
+
+    function definirHoverEspelho(iso, ativo) {
+      for (const tr of espelhoMensal.querySelectorAll(`tbody tr[data-iso="${iso}"]`)) {
+        tr.classList.toggle("espelho-hover", ativo);
+      }
+    }
+
+    function selecionarFonteDia(iso, fonte) {
+      const linha = espelhoMensalLinhas.find(item => item.iso === iso);
+      if (!linha) return;
+      if (fonte === "rotalog" && !linha.rotalogDisponivel) return;
+      espelhoMensalSelecao.set(iso, fonte);
+      atualizarResumoEspelhoMensal();
+      if (espelhoMensalFiltro === "rotalog") {
+        renderizarEspelhosMensais();
+        return;
+      }
+      const trRhid = rhidEl("espelhoMensalRhid").querySelector(`tr[data-iso="${iso}"]`);
+      const trRotalog = rhidEl("espelhoMensalRotalog").querySelector(`tr[data-iso="${iso}"]`);
+      if (trRhid) {
+        trRhid.classList.toggle("espelho-ativa", fonte === "rhid");
+        trRhid.classList.toggle("espelho-inativa", fonte !== "rhid");
+        const radio = trRhid.querySelector('input[type="radio"]');
+        if (radio) radio.checked = fonte === "rhid";
+      }
+      if (trRotalog) {
+        trRotalog.classList.toggle("espelho-ativa", fonte === "rotalog");
+        trRotalog.classList.toggle("espelho-inativa", fonte !== "rotalog");
+        const radio = trRotalog.querySelector('input[type="radio"]');
+        if (radio) radio.checked = fonte === "rotalog";
+      }
+    }
+
+    function renderizarEspelhosMensais() {
+      const corpoRhid = rhidEl("espelhoMensalRhid");
+      const corpoRotalog = rhidEl("espelhoMensalRotalog");
+      corpoRhid.replaceChildren();
+      corpoRotalog.replaceChildren();
+
+      const visiveis = espelhoMensalLinhas.filter(linha => {
+        const escolha = espelhoMensalSelecao.get(linha.iso) || "rhid";
+        if (espelhoMensalFiltro === "divergencias") return linha.temDivergencia;
+        if (espelhoMensalFiltro === "rotalog") return escolha === "rotalog";
+        return true;
+      });
+
+      if (!visiveis.length) {
+        const msg = espelhoMensalFiltro === "divergencias"
+          ? "Nenhuma divergência acima de 15 min neste mês."
+          : espelhoMensalFiltro === "rotalog"
+            ? "Nenhum dia selecionado para adotar o ROTALOG."
+            : "Nenhum dado carregado para o mês selecionado.";
+        for (const corpo of [corpoRhid, corpoRotalog]) {
+          const tr = corpo.insertRow();
+          const td = tr.insertCell();
+          td.colSpan = 5;
+          td.style.textAlign = "center";
+          td.style.color = "#64748b";
+          td.textContent = msg;
+        }
+        atualizarResumoEspelhoMensal();
+        return;
+      }
+
+      for (const linha of visiveis) {
+        const escolha = espelhoMensalSelecao.get(linha.iso) || "rhid";
+        const dataCurta = linha.data.slice(0, 5);
+        const classeFds = linha.ehFimDeSemana ? " espelho-fds" : "";
+
+        // --- Linha RHiD ---
+        const trRhid = corpoRhid.insertRow();
+        trRhid.dataset.iso = linha.iso;
+        trRhid.className = `${escolha === "rhid" ? "espelho-ativa" : "espelho-inativa"}${classeFds}`;
+        trRhid.onmouseenter = () => definirHoverEspelho(linha.iso, true);
+        trRhid.onmouseleave = () => definirHoverEspelho(linha.iso, false);
+        trRhid.onclick = () => selecionarFonteDia(linha.iso, "rhid");
+
+        let batidasHtml = `<span class="espelho-hora-vazia">—</span>`;
+        if (linha.rhidBatidas) {
+          if (linha.rhidBatidas.length) {
+            const chips = linha.rhidBatidas
+              .map(b => `<span class="espelho-chip">${escapeHtml(b)}</span>`)
+              .join("");
+            const avisoImpar = linha.rhidBatidas.length % 2 !== 0
+              ? `<span class="espelho-tag-aviso" title="Quantidade ímpar de marcações no RHiD">Ímpar</span>`
+              : "";
+            batidasHtml = `<span class="espelho-batidas-chips">${chips}${avisoImpar}</span>`;
+          } else {
+            batidasHtml = `<span class="espelho-hora-vazia">Sem batidas</span>`;
+          }
+        }
+
+        trRhid.innerHTML = `
+          <td class="espelho-col-sel">
+            <input type="radio" name="espelho-fonte-${linha.iso}" value="rhid" ${escolha === "rhid" ? "checked" : ""} aria-label="Manter RHiD em ${linha.data}">
+          </td>
+          <td class="espelho-data-cell">${escapeHtml(dataCurta)}<span class="espelho-dow">${linha.diaSemana}</span></td>
+          <td>${renderHoraHtml(linha.rhidEntrada)}</td>
+          <td>${renderHoraHtml(linha.rhidSaida)}</td>
+          <td>${batidasHtml}</td>
+        `;
+
+        // --- Linha ROTALOG ---
+        const trRotalog = corpoRotalog.insertRow();
+        trRotalog.dataset.iso = linha.iso;
+        trRotalog.className = `${escolha === "rotalog" ? "espelho-ativa" : "espelho-inativa"}${classeFds}${linha.rotalogDisponivel ? "" : " espelho-desabilitada"}`;
+        trRotalog.onmouseenter = () => definirHoverEspelho(linha.iso, true);
+        trRotalog.onmouseleave = () => definirHoverEspelho(linha.iso, false);
+        trRotalog.onclick = () => selecionarFonteDia(linha.iso, "rotalog");
+
+        let detalheHtml = `<span class="espelho-hora-vazia">${escapeHtml(linha.rotalogVazioTexto)}</span>`;
+        if (linha.rotalogDisponivel) {
+          const partes = [];
+          if (linha.rotalog.turnos.length > 1) {
+            partes.push(linha.rotalog.turnos.map(t => {
+              const ini = t.inicio ? t.inicio.slice(11, 16) : "—";
+              const fim = t.fim ? t.fim.slice(11, 16) : "—";
+              return `${ini}→${fim}`;
+            }).join(" · "));
+          }
+          const veiculos = [...new Set(linha.rotalog.turnos.map(t => t.veiculo).filter(Boolean))];
+          if (veiculos.length) {
+            partes.push(veiculos.join(", "));
+          }
+          if (linha.rotalog.temTurnoIncompleto) {
+            partes.push("Turno incompleto");
+          }
+          if (linha.rotalog.primeiraAtividade) {
+            const aIni = linha.rotalog.primeiraAtividade.slice(11, 16);
+            const aFim = linha.rotalog.ultimaAtividade ? linha.rotalog.ultimaAtividade.slice(11, 16) : "—";
+            partes.push(`Ativ. ${aIni}→${aFim}`);
+          }
+          detalheHtml = partes.length
+            ? `<span class="espelho-detalhe-sec">${escapeHtml(partes.join(" · "))}</span>`
+            : `<span class="espelho-detalhe-sec">Turno único</span>`;
+        }
+
+        const radioDisabled = linha.rotalogDisponivel ? "" : "disabled";
+        const radioTitle = linha.rotalogDisponivel
+          ? `Adotar ROTALOG em ${linha.data}`
+          : "Sem horários no ROTALOG neste dia";
+
+        trRotalog.innerHTML = `
+          <td class="espelho-col-sel">
+            <input type="radio" name="espelho-fonte-${linha.iso}" value="rotalog" ${escolha === "rotalog" ? "checked" : ""} ${radioDisabled} title="${escapeHtml(radioTitle)}" aria-label="${escapeHtml(radioTitle)}">
+          </td>
+          <td class="espelho-data-cell">${escapeHtml(dataCurta)}<span class="espelho-dow">${linha.diaSemana}</span></td>
+          <td>${renderHoraHtml(linha.rotalogInicio)}${renderDeltaHtml(linha.deltaInicio, "inicio")}</td>
+          <td>${renderHoraHtml(linha.rotalogFim)}${renderDeltaHtml(linha.deltaFim, "fim")}</td>
+          <td>${detalheHtml}</td>
+        `;
+      }
+
+      atualizarResumoEspelhoMensal();
+      requestAnimationFrame(sincronizarAlturasEspelhoMensal);
+    }
 
     async function carregarEspelhosMensais() {
       const consulta = ++consultaMensal;
@@ -2121,14 +3126,21 @@
       const [ano, numeroMes] = mes.split("-").map(Number);
       const dias = new Date(Date.UTC(ano, numeroMes, 0)).getUTCDate();
       const inicio = mes + "-01";
-      const fim = mes + "-" + dias;
+      const fim = mes + "-" + String(dias).padStart(2, "0");
       const corpoRhid = rhidEl("espelhoMensalRhid");
       const corpoRotalog = rhidEl("espelhoMensalRotalog");
       corpoRhid.replaceChildren();
       corpoRotalog.replaceChildren();
+      espelhoMensalLinhas = [];
+      espelhoMensalSelecao.clear();
+      atualizarResumoEspelhoMensal();
       statusEspelho.textContent = "Carregando espelhos…";
       const parametros = new URLSearchParams({employee, data_ini: inicio, data_fim: fim});
-      const consultaRotalog = fetch("/boletim-x-ponto/api/comparar?" + parametros).then(async resposta => {
+      const vinculoLocal = rhidVinculosCache.get(employee);
+      if (vinculoLocal?.rotalog_registro) parametros.set("rotalog_registro", vinculoLocal.rotalog_registro);
+      if (vinculoLocal?.rotalog_nome) parametros.set("rotalog_nome", vinculoLocal.rotalog_nome);
+      const headersComparar = rhidToken ? {"X-RHiD-Token": rhidToken} : {};
+      const consultaRotalog = fetch("/boletim-x-ponto/api/comparar?" + parametros, {headers: headersComparar}).then(async resposta => {
         const dados = await resposta.json();
         if (!resposta.ok || !dados.ok) throw new Error(dados.message || "Falha na consulta ao ROTALOG.");
         return dados;
@@ -2143,29 +3155,59 @@
       if (rhid.status === "rejected") mensagens.push(rhid.reason.message);
       statusEspelho.textContent = mensagens.join(" ");
       const presenca = new Map(rotalog.value?.grid_boletim?.map(linha => [linha[0], linha[1]]));
-      const hora = valor => valor ? valor.slice(8, 10) + "/" + valor.slice(5, 7) + " " + valor.slice(11, 16) : "—";
+
       for (let numero = 1; numero <= dias; numero++) {
         const iso = mes + "-" + String(numero).padStart(2, "0");
         const data = iso.split("-").reverse().join("/");
-        const batidas = rhid.value?.[iso]?.batidas;
-        const item = rotalog.value?.espelho_rotalog?.[data];
-        let horarios = "—";
-        if (item?.turnos.length) {
-          horarios = item.turnos.map(t => hora(t.inicio) + " → " + hora(t.fim)).join(" · ");
-        } else if (item?.primeira_atividade) {
-          horarios = "Atividade " + hora(item.primeira_atividade) + " → " + hora(item.ultima_atividade);
-        } else if (rotalog.status === "fulfilled") {
-          horarios = presenca.get(data) === "✕" ? "Sem atividade vinculada" : "Sem dados de horário";
+        const dowIdx = new Date(Date.UTC(ano, numeroMes - 1, numero)).getUTCDay();
+        const diaSemana = DIAS_SEMANA_CURTO[dowIdx];
+        const ehFimDeSemana = dowIdx === 0 || dowIdx === 6;
+
+        const rhidDia = rhid.status === "fulfilled" ? rhid.value?.[iso] : null;
+        const rhidBatidas = rhidDia ? rhidDia.batidas : null;
+        const rhidEntradaIso = rhidDia?.entrada || (rhidBatidas?.length ? `${iso}T${rhidBatidas[0]}:00` : null);
+        const rhidSaidaIso = rhidDia?.saida || (rhidBatidas?.length >= 2 && rhidBatidas.length % 2 === 0 ? `${iso}T${rhidBatidas[rhidBatidas.length - 1]}:00` : null);
+
+        const itemRotalog = rotalog.status === "fulfilled" ? rotalog.value?.espelho_rotalog?.[data] : null;
+        const rotalogDados = extrairHorariosRotalogDia(itemRotalog);
+        const rotalogDisponivel = Boolean(rotalogDados.inicio || rotalogDados.fim);
+        let rotalogVazioTexto = "—";
+        if (!rotalogDisponivel && rotalog.status === "fulfilled") {
+          rotalogVazioTexto = presenca.get(data) === "✕" ? "Sem atividade vinculada" : "Sem dados de horário";
         }
-        for (const [corpo, texto] of [
-          [corpoRhid, batidas ? batidas.join(" · ") || "Sem batidas" : "—"],
-          [corpoRotalog, horarios]
-        ]) {
-          const linha = corpo.insertRow();
-          linha.insertCell().textContent = data;
-          linha.insertCell().textContent = texto;
-        }
+
+        const deltaInicio = calcularDeltaMinutos(rotalogDados.inicio, rhidEntradaIso);
+        const deltaFim = calcularDeltaMinutos(rotalogDados.fim, rhidSaidaIso);
+        const temSoUmLado = (Boolean(rhidBatidas?.length) && !rotalogDisponivel && rotalog.status === "fulfilled")
+          || (!rhidBatidas?.length && rhid.status === "fulfilled" && rotalogDisponivel);
+        const temDivergencia = (deltaInicio != null && Math.abs(deltaInicio) > TOLERANCIA_DIVERGENCIA_MIN)
+          || (deltaFim != null && Math.abs(deltaFim) > TOLERANCIA_DIVERGENCIA_MIN)
+          || temSoUmLado
+          || Boolean(rhidBatidas && rhidBatidas.length % 2 !== 0);
+
+        espelhoMensalSelecao.set(iso, "rhid");
+        espelhoMensalLinhas.push({
+          iso,
+          data,
+          diaSemana,
+          ehFimDeSemana,
+          rhidBatidas,
+          rhidEntradaIso,
+          rhidSaidaIso,
+          rhidEntrada: formatarHoraIso(rhidEntradaIso, iso),
+          rhidSaida: formatarHoraIso(rhidSaidaIso, iso),
+          rotalog: rotalogDados,
+          rotalogDisponivel,
+          rotalogVazioTexto,
+          rotalogInicio: formatarHoraIso(rotalogDados.inicio, iso),
+          rotalogFim: formatarHoraIso(rotalogDados.fim, iso),
+          deltaInicio,
+          deltaFim,
+          temDivergencia,
+        });
       }
+
+      renderizarEspelhosMensais();
     }
 
     function renderEspelhoRotalog(item, presenca) {
@@ -2255,7 +3297,7 @@
         
         let rowHtml = `<tr>`;
         rowHtml += `<td class="td-date">${dateStr}</td>`;
-        rowHtml += `<td class="td-val">${renderEspelhoRotalog(data.espelho_rotalog?.[dateStr], rotalogStatus)}
+        rowHtml += `<td class="td-val td-espelho-rotalog">${renderEspelhoRotalog(data.espelho_rotalog?.[dateStr], rotalogStatus)}
           <button type="button" class="btn btnSecondary" data-rhid-dia="${escapeHtml(dateStr)}">Consultar RHiD</button>
           <div role="status"></div></td>`;
         rowHtml += `<td class="td-boletim-num">${boletimNum}</td>`;
@@ -2594,6 +3636,260 @@
         : '<tr><td colspan="7" style="text-align:center;">Nenhum serviço registrado para o dia.</td></tr>';
     }
 
+    // --- Confirmação Boletim ↔ RHiD dentro de Relação de Nomes ---
+    let mappingRhidLinhas = [];
+    let mappingRhidPessoas = [];
+    let mappingRhidRotalog = [];
+    let mappingRhidFiltro = "todos";
+
+    function sugerirPessoaRhid(nomeBoletim, cpfHint, pessoas) {
+      if (cpfHint) {
+        const porCpf = pessoas.filter(p => p.cpf && p.cpf === cpfHint);
+        if (porCpf.length === 1) return { pessoaId: porCpf[0].id, motivo: "CPF", exato: true };
+      }
+      const alvo = normalizarTextoComparacao(nomeBoletim);
+      if (!alvo) return { pessoaId: "", motivo: "", exato: false };
+      const exatos = pessoas.filter(p => normalizarTextoComparacao(p.nome) === alvo);
+      if (exatos.length === 1) return { pessoaId: exatos[0].id, motivo: "Nome completo", exato: true };
+      const prefixos = pessoas.filter(p => {
+        const cand = normalizarTextoComparacao(p.nome);
+        return cand && (cand.startsWith(alvo + " ") || alvo.startsWith(cand + " "));
+      });
+      if (prefixos.length === 1) return { pessoaId: prefixos[0].id, motivo: "Prefixo", exato: false };
+      return { pessoaId: "", motivo: "", exato: false };
+    }
+
+    function sugerirRotalogParaNome(nomeRef, rotalogLista) {
+      const alvo = normalizarTextoComparacao(nomeRef);
+      if (!alvo) return null;
+      const exato = rotalogLista.find(r => normalizarTextoComparacao(r.nome) === alvo);
+      if (exato) return exato;
+      return rotalogLista.find(r => {
+        const cand = normalizarTextoComparacao(r.nome);
+        return cand && (cand.startsWith(alvo + " ") || alvo.startsWith(cand + " "));
+      }) || null;
+    }
+
+    function atualizarResumoMappingRhid() {
+      let conf = 0, sug = 0, pend = 0;
+      for (const l of mappingRhidLinhas) {
+        if (l.confirmado) conf++;
+        else if (l.pessoaId) sug++;
+        else pend++;
+      }
+      rhidEl("mappingRhidResumoConf").textContent = `Confirmados: ${conf}`;
+      rhidEl("mappingRhidResumoSug").textContent = `Sugeridos: ${sug}`;
+      rhidEl("mappingRhidResumoPend").textContent = `Pendentes: ${pend}`;
+    }
+
+    function renderMappingRhidTable() {
+      const tbody = rhidEl("mappingRhidTableBody");
+      const busca = normalizarTextoComparacao(rhidEl("inputSearchMappingRhid").value);
+      tbody.replaceChildren();
+
+      const visiveis = mappingRhidLinhas.filter(l => {
+        if (mappingRhidFiltro === "pendentes" && l.confirmado) return false;
+        if (mappingRhidFiltro === "confirmados" && !l.confirmado) return false;
+        if (!busca) return true;
+        const pessoa = mappingRhidPessoas.find(p => p.id === Number(l.pessoaId));
+        const texto = [l.funcionario, pessoa?.nome, pessoa?.cpf, l.rotalogRegistro, l.rotalogNome].join(" ");
+        return normalizarTextoComparacao(texto).includes(busca);
+      });
+
+      if (!visiveis.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:18px; color:#64748b;">Nenhum funcionário encontrado neste filtro.</td></tr>`;
+        atualizarResumoMappingRhid();
+        return;
+      }
+
+      const opcoesRhidHtml = `<option value="">— Selecione no RHiD —</option>` + mappingRhidPessoas
+        .map(p => `<option value="${p.id}">${escapeHtml(p.nome)} · ${escapeHtml(p.cpf ? "CPF " + formatarCpf(p.cpf) : "ID " + p.id)}</option>`)
+        .join("");
+
+      const opcoesRotalogHtml = `<option value="">— Mesmo nome / não vinculado —</option>` + mappingRhidRotalog
+        .map((r, idx) => `<option value="${idx}">${escapeHtml(r.label)}</option>`)
+        .join("");
+
+      for (const linha of visiveis) {
+        const tr = document.createElement("tr");
+        tr.style.borderBottom = "1px solid #e2e8f0";
+        const badge = linha.confirmado
+          ? `<span class="mapping-status-badge mapping-status-ok">✓ Confirmado</span>`
+          : linha.pessoaId
+            ? `<span class="mapping-status-badge mapping-status-sug">Sugerido (${escapeHtml(linha.motivo || "auto")})</span>`
+            : `<span class="mapping-status-badge mapping-status-pend">Pendente</span>`;
+
+        tr.innerHTML = `
+          <td style="padding:8px;">
+            <div style="font-weight:600; color:#0f172a;">${escapeHtml(linha.funcionario)}</div>
+            ${badge}
+          </td>
+          <td style="padding:8px;">
+            <select data-map-rhid-select>${opcoesRhidHtml}</select>
+          </td>
+          <td style="padding:8px;">
+            <select data-map-rotalog-select>${opcoesRotalogHtml}</select>
+          </td>
+          <td style="padding:8px; text-align:center;">
+            <button type="button" class="btn ${linha.confirmado ? "btnSecondary" : "btnPrimary"}" style="padding:5px 10px; font-size:12px;" data-map-confirmar>
+              ${linha.confirmado ? "Atualizar" : "Confirmar"}
+            </button>
+          </td>
+        `;
+
+        const selRhid = tr.querySelector("[data-map-rhid-select]");
+        const selRotalog = tr.querySelector("[data-map-rotalog-select]");
+        const btnConf = tr.querySelector("[data-map-confirmar]");
+
+        selRhid.value = linha.pessoaId ? String(linha.pessoaId) : "";
+        if (linha.rotalogIdx !== "") selRotalog.value = String(linha.rotalogIdx);
+
+        selRhid.onchange = () => {
+          linha.pessoaId = selRhid.value ? Number(selRhid.value) : "";
+          const pessoa = mappingRhidPessoas.find(p => p.id === linha.pessoaId);
+          if (pessoa && selRotalog.value === "") {
+            const sugRot = sugerirRotalogParaNome(pessoa.nome, mappingRhidRotalog);
+            if (sugRot) {
+              const idx = mappingRhidRotalog.indexOf(sugRot);
+              linha.rotalogIdx = idx >= 0 ? String(idx) : "";
+              linha.rotalogRegistro = sugRot.registro;
+              linha.rotalogNome = sugRot.nome;
+              selRotalog.value = linha.rotalogIdx;
+            }
+          }
+          atualizarResumoMappingRhid();
+        };
+
+        selRotalog.onchange = () => {
+          linha.rotalogIdx = selRotalog.value;
+          const item = selRotalog.value !== "" ? mappingRhidRotalog[Number(selRotalog.value)] : null;
+          linha.rotalogRegistro = item?.registro || "";
+          linha.rotalogNome = item?.nome || "";
+        };
+
+        btnConf.onclick = async () => {
+          if (!linha.pessoaId) {
+            showToast("Selecione o funcionário correspondente no RHiD.", "error");
+            return;
+          }
+          btnConf.disabled = true;
+          try {
+            const res = await chamarRhid("vinculos/confirmar", {
+              itens: [{
+                funcionario: linha.funcionario,
+                pessoa: Number(linha.pessoaId),
+                rotalog_registro: linha.rotalogRegistro || "",
+                rotalog_nome: linha.rotalogNome || "",
+              }],
+            });
+            if (res.confirmados?.length) {
+              rhidVinculosCache.set(linha.funcionario, res.confirmados[0]);
+            }
+            linha.confirmado = true;
+            showToast(`Vínculo confirmado para ${linha.funcionario}.`, "success");
+            renderMappingRhidTable();
+            loadMappings();
+          } catch (erro) {
+            showToast(erro.message, "error");
+          } finally {
+            btnConf.disabled = false;
+          }
+        };
+
+        tbody.appendChild(tr);
+      }
+
+      atualizarResumoMappingRhid();
+    }
+
+    async function loadMappingRhid() {
+      const banner = rhidEl("mappingRhidLoginBanner");
+      const conteudo = rhidEl("mappingRhidConteudo");
+      if (!rhidToken) {
+        banner.hidden = false;
+        conteudo.hidden = true;
+        return;
+      }
+      banner.hidden = true;
+      conteudo.hidden = false;
+      const tbody = rhidEl("mappingRhidTableBody");
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:18px; color:#64748b;">Carregando funcionários do Boletim, RHiD e ROTALOG…</td></tr>`;
+      try {
+        const qs = new URLSearchParams();
+        if (elements.dataIni.value) qs.set("data_ini", elements.dataIni.value);
+        if (elements.dataFim.value) qs.set("data_fim", elements.dataFim.value);
+        if (elements.selectContrato.value) qs.set("contrato", elements.selectContrato.value);
+        const dados = await chamarRhid("vinculos?" + qs.toString());
+
+        mappingRhidPessoas = dados.pessoas || [];
+        mappingRhidRotalog = dados.rotalog_funcionarios || [];
+        const vinculos = dados.vinculos || {};
+        const cpfs = dados.cpfs_sugeridos || {};
+
+        for (const [k, v] of Object.entries(vinculos)) {
+          rhidVinculosCache.set(k, v);
+        }
+
+        mappingRhidLinhas = (dados.boletim_funcionarios || []).map(func => {
+          const salvo = vinculos[func];
+          let pessoaId = salvo?.pessoa || "";
+          let motivo = "";
+          let exato = false;
+          if (!salvo) {
+            const sug = sugerirPessoaRhid(func, cpfs[func] || "", mappingRhidPessoas);
+            pessoaId = sug.pessoaId;
+            motivo = sug.motivo;
+            exato = sug.exato;
+          }
+          let rotalogRegistro = salvo?.rotalog_registro || "";
+          let rotalogNome = salvo?.rotalog_nome || "";
+          let rotalogIdx = "";
+          if (rotalogRegistro || rotalogNome) {
+            const idx = mappingRhidRotalog.findIndex(r =>
+              (rotalogRegistro && r.registro === rotalogRegistro)
+              || (rotalogNome && normalizarTextoComparacao(r.nome) === normalizarTextoComparacao(rotalogNome))
+            );
+            if (idx >= 0) rotalogIdx = String(idx);
+          } else {
+            const pessoaObj = mappingRhidPessoas.find(p => p.id === Number(pessoaId));
+            const sugRot = sugerirRotalogParaNome(pessoaObj?.nome || func, mappingRhidRotalog);
+            if (sugRot) {
+              const idx = mappingRhidRotalog.indexOf(sugRot);
+              rotalogIdx = idx >= 0 ? String(idx) : "";
+              rotalogRegistro = sugRot.registro;
+              rotalogNome = sugRot.nome;
+            }
+          }
+          return {
+            funcionario: func,
+            pessoaId,
+            confirmado: Boolean(salvo?.pessoa),
+            motivo,
+            exato,
+            rotalogIdx,
+            rotalogRegistro,
+            rotalogNome,
+          };
+        });
+
+        renderMappingRhidTable();
+      } catch (erro) {
+        if (erro.status === 401) {
+          banner.hidden = false;
+          conteudo.hidden = true;
+        }
+        showToast(erro.message, "error");
+      }
+    }
+
+    function alternarAbaMapping(aba) {
+      rhidEl("mappingPaneRhid").hidden = aba !== "rhid";
+      rhidEl("mappingPaneManual").hidden = aba !== "manual";
+      for (const btn of document.querySelectorAll("[data-mapping-tab]")) {
+        btn.classList.toggle("ativo", btn.dataset.mappingTab === aba);
+      }
+    }
+
     // Carregar Relação de Nomes
     async function loadMappings() {
       try {
@@ -2801,6 +4097,51 @@
       });
 
       // Modal Mapping triggers
+      for (const btn of document.querySelectorAll("[data-mapping-tab]")) {
+        btn.addEventListener("click", () => alternarAbaMapping(btn.dataset.mappingTab));
+      }
+      for (const btn of document.querySelectorAll("[data-mapping-filtro]")) {
+        btn.addEventListener("click", () => {
+          mappingRhidFiltro = btn.dataset.mappingFiltro;
+          for (const item of document.querySelectorAll("[data-mapping-filtro]")) {
+            item.classList.toggle("ativo", item === btn);
+          }
+          renderMappingRhidTable();
+        });
+      }
+      rhidEl("inputSearchMappingRhid").addEventListener("input", renderMappingRhidTable);
+      rhidEl("btnMappingEntrarRhid").addEventListener("click", () => abrirRhid(elements.selectFuncionario.value));
+      rhidEl("btnConfirmarSugeridosRhid").addEventListener("click", async () => {
+        const lote = mappingRhidLinhas.filter(l => !l.confirmado && l.pessoaId && l.exato);
+        if (!lote.length) {
+          showToast("Não há sugestões exatas pendentes para confirmar em lote.", "info");
+          return;
+        }
+        const btn = rhidEl("btnConfirmarSugeridosRhid");
+        btn.disabled = true;
+        try {
+          const res = await chamarRhid("vinculos/confirmar", {
+            itens: lote.map(l => ({
+              funcionario: l.funcionario,
+              pessoa: Number(l.pessoaId),
+              rotalog_registro: l.rotalogRegistro || "",
+              rotalog_nome: l.rotalogNome || "",
+            })),
+          });
+          for (const v of (res.confirmados || [])) {
+            rhidVinculosCache.set(v.funcionario, v);
+          }
+          for (const l of lote) l.confirmado = true;
+          showToast(`${lote.length} vínculos confirmados com sucesso!`, "success");
+          renderMappingRhidTable();
+          loadMappings();
+        } catch (erro) {
+          showToast(erro.message, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
       elements.btnOpenMapping.addEventListener("click", async () => {
         // Limpa campos
         elements.mapNomeBoletim.value = "";
@@ -2808,9 +4149,11 @@
         elements.mapCPF.value = "";
         elements.mapPIS.value = "";
         elements.inputSearchMapping.value = "";
-        
-        await loadMappings();
+        rhidEl("inputSearchMappingRhid").value = "";
+
+        alternarAbaMapping("rhid");
         elements.mappingModal.classList.add("show");
+        await Promise.all([loadMappings(), loadMappingRhid()]);
       });
       
       elements.btnCloseMapping.addEventListener("click", () => {

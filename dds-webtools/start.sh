@@ -26,4 +26,8 @@ if [ -n "${TAILSCALE_OAUTH_SECRET:-}${TAILSCALE_AUTHKEY:-}" ]; then
 fi
 unset TAILSCALE_OAUTH_SECRET TAILSCALE_AUTHKEY
 
+if [ -r /secrets/frota/config.env ]; then
+    (cd /app/frota360 && exec env -i PATH="$PATH" HOME=/tmp node --env-file=/secrets/frota/config.env server.mjs) &
+fi
+
 exec uvicorn main:app --host 0.0.0.0 --port "${PORT:-8080}" --timeout-keep-alive 900

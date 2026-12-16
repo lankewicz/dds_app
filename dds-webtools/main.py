@@ -11,7 +11,7 @@ def _is_sensitive_env_name(name: str) -> bool:
     upper_name = name.upper()
     return any(
         marker in upper_name
-        for marker in ("PASSWORD", "SENHA", "SECRET", "KEY", "TOKEN", "CERTIFICATE")
+        for marker in ("PASSWORD", "SENHA", "SECRET", "KEY", "TOKEN", "CERTIFICATE", "DATABASE_URL", "DSN")
     )
 
 # Permitir imports locais dentro de monitor, admin e vexpenses
@@ -800,6 +800,50 @@ async def portal_session(request: Request):
         "areas": PORTAL_AREAS,
         "revision": os.environ.get("K_REVISION", "local"),
     }, headers={"Cache-Control": "no-store"})
+
+@app.get("/frota360/")
+@app.get("/frota360/precos.js")
+@app.get("/frota360/historico/{prefix}.js")
+@app.get("/frota360/api/catalogo/{month}/{code}")
+@app.get("/frota360/api/referencias/{month}")
+@app.get("/frota360/api/frota")
+@app.post("/frota360/api/frota")
+@app.post("/frota360/api/backup")
+async def frota360_proxy(request: Request, prefix: str = ""):
+    import httpx
+    from fastapi.responses import Response
+
+    if "/historico/" in request.url.path and not (
+        len(prefix) == 3 and prefix.isascii() and prefix.isdigit()
+    ):
+        return Response(status_code=404)
+    origin = "http://127.0.0.1:3600"
+    headers = {}
+    body = None
+    if request.method == "POST":
+        if request.headers.get("content-type") != "application/json":
+            return Response(status_code=415)
+        body = await request.body()
+        if len(body) > 5_000_000:
+            return Response(status_code=413)
+        headers = {"Origin": origin, "Content-Type": "application/json"}
+    try:
+        async with httpx.AsyncClient(timeout=60, trust_env=False) as client:
+            result = await client.request(
+                request.method, origin + request.url.path.removeprefix("/frota360"),
+                headers=headers, content=body,
+            )
+    except httpx.RequestError:
+        message = "Frota360 indisponível. Verifique se o serviço está em execução."
+        if "/api/" in request.url.path:
+            return JSONResponse({"message": message}, status_code=503)
+        return Response(message, status_code=503, media_type="text/plain")
+    return Response(result.content, status_code=result.status_code, headers={
+        "Content-Type": result.headers.get("content-type", "application/octet-stream"),
+        "Cache-Control": "private, no-store",
+        "X-Frame-Options": "DENY",
+    })
+
 
 @app.get("/api/torre/access")
 async def torre_access(request: Request):

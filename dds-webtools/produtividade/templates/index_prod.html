@@ -708,7 +708,7 @@
     {% set global_sa = namespace(value=0) %}
     
     {% for t in data.teams %}
-        {% if t.agency or t.members %}
+        {% if t.teamKey %}
             {% set visible_teams_count.value = visible_teams_count.value + 1 %}
             {% set global_us.value = global_us.value + t.total_sum %}
             {% set global_servicos.value = global_servicos.value + t.total_servicos %}
@@ -794,6 +794,18 @@
                     <option value="ESCADA" {% if selected_tipo == 'ESCADA' %}selected{% endif %}>STC ESCADA</option>
                 </select>
             </div>
+            {% if ordens_ativas %}
+            <a href="/produtividade/ordens?ano={{ selected_ano }}&amp;contrato={{ selected_contrato or '' }}" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600">Ordens gravadas</a>
+            {% endif %}
+            <div class="filter-group">
+                <label for="filter-equipe">Equipe</label>
+                <select id="filter-equipe" name="equipe" onchange="this.form.submit()">
+                    <option value="">Todas as Equipes</option>
+                    {% for key in team_keys %}
+                    <option value="{{ key }}" {% if selected_equipe == key %}selected{% endif %}>{{ key }}</option>
+                    {% endfor %}
+                </select>
+            </div>
             <div class="filter-group" style="display: flex; gap: 0.5rem; align-items: flex-end;">
                 <a href="/produtividade/" class="btn-clear" title="Limpar todos os filtros" style="height: 42px; display: flex; align-items: center; justify-content: center; width: 42px; border: 1px solid var(--border-color); border-radius: 8px;">✕</a>
             </div>
@@ -810,6 +822,44 @@
         </div>
 
         <div id="prodContent" class="hidden">
+            <div class="filter-group" style="margin: 0 0 12px">
+                <label for="visao">Visualização</label>
+                <select id="visao" name="visao" form="filterForm" onchange="this.form.submit()">
+                    <option value="">Resumo anual</option>
+                    {% for m in data.months|reverse %}
+                    <option value="{{ m }}" {% if visao == m %}selected{% endif %}>Mensal · {{ m.split('_')|reverse|join('/') }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% if visao %}
+            <style>
+                #detailsScoreboard, #prodContent .matrix-table {display:none!important}
+                .monthly-list {width:100%; min-width:800px; border-collapse:collapse; font-size: .85rem}
+                .monthly-list th,.monthly-list td {padding:10px 14px; border:1px solid #dbe4ee; text-align:right; background:white}
+                .monthly-list thead th {background:#075985; color:white; position:sticky; top:0}
+                .monthly-list .city th {text-align:left; background:#dcfce7; color:#166534}
+                .monthly-list tr > :nth-child(-n+2) {text-align:left}
+            </style>
+            <div style="overflow:auto;max-height:65vh;border-radius:10px">
+                <table class="monthly-list">
+                    <thead><tr><th>Equipe</th><th>Nome</th><th>Quantidade de US</th><th>Valor faturado</th><th>Dias trabalhados</th></tr></thead>
+                    <tbody>
+                    {% for row in monthly_rows %}
+                        {% if loop.changed(row.city) %}<tr class="city"><th colspan="5">{{ row.city }}</th></tr>{% endif %}
+                        {% for member in row.members or ['Sem integrante informado'] %}
+                        <tr><th scope="row"><button type="button" class="base-team" data-team="{{ row.key }}">{{ row.key }}</button></th><td>{{ member }}</td>
+                            <td>{{ row.val|format_number }}</td>
+                            <td>{% if row.totalValue is not none %}R$ {{ row.totalValue|format_number }}{% else %}—{% endif %}</td>
+                            <td>{{ '%g'|format(row.workDays) if row.workDays is not none else '—' }}</td></tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="5">Nenhuma equipe com produção registrada neste mês.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size:.8rem;color:var(--text-muted)">US, faturamento e dias são da equipe e se repetem por integrante.</p>
+            {% endif %}
             <div id="detailsScoreboard" class="details-scoreboard">
                 <div id="scoreboardEmpty" class="scoreboard-placeholder">
                     Passe o mouse sobre um valor na tabela para ver os detalhes da equipe aqui...
@@ -866,6 +916,7 @@
             </div>
 
             <main class="content">
+        {% if not visao %}
         <div class="matrix-container" style="background: white; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); border: 1px solid #e2e8f0;">
             <table class="matrix-table">
                 <thead>
@@ -873,9 +924,9 @@
                             <th style="padding: 1rem; text-align: left;">Mês/Ano</th>
                             <th style="padding: 1rem; text-align: center; color: #64748b; font-size: 0.75rem; font-weight: 800;">EQS</th>
                             {% for team in data.teams %}
-                            {# FILTRO: Só mostra equipes que tenham agência ou membros #}
-                            {% if team.agency or team.members %}
-                            {% set overall_rank = loop.index %}
+                            {# FILTRO: Equipes com produção também aparecem sem cadastro completo #}
+                            {% if team.teamKey %}
+                            {% set overall_rank = team.overall_rank | default(loop.index) %}
                             <th style="padding: 0.5rem; text-align: center; min-width: 100px; border-right: 1px solid #e2e8f0; background: white; position: relative; padding-top: 1.2rem;">
                                 {% set target_us = (team.goal.targetUs if team.goal and team.goal.targetUs else 859) %}
                                 {% set is_cesto = target_us == 811 or "(CESTO)" in (team.displayName or "")|upper or team.teamKey in ['E3K91', 'E3K81'] %}
@@ -901,11 +952,11 @@
                                                 {% if overall_rank == 1 %}🥇{% elif overall_rank == 2 %}🥈{% else %}🥉{% endif %}
                                             </span>
                                         {% endif %}
-                                        <div class="team-badge" style="font-size: 1.1rem; font-weight: 800; padding: 2px 10px;">{{ team.teamKey }}</div>
+                                        <button type="button" class="team-badge base-team" data-team="{{ team.teamKey }}">{{ team.teamKey }}</button>
                                     </div>
                                     
                                     <div style="font-size: 0.65rem; color: var(--text-muted); font-weight: 700; line-height: 1.2; max-width: 100px; word-break: break-word; text-align: center;" title="{{ team.displayName }}">
-                                        {{ team.cityBase }}
+                                        {{ team.cityBase or 'Sem localização' }}
                                     </div>
                                 </div>
                             </th>
@@ -927,7 +978,7 @@
                         {# PRE-CALCULO MENSAL COMPLETO #}
                         {% set m_stats = namespace(active=0, us=0, servicos=0, com=0, emerg=0, km=0, sa=0) %}
                         {% for t in data.teams %}
-                            {% if t.agency or t.members %}
+                            {% if t.teamKey %}
                                 {% set c = data.matrix[month][t.teamKey] %}
                                 {% set v = c.val if c and c is mapping else (c if c is number else 0) %}
                                 {% if v > 0 %}
@@ -969,7 +1020,7 @@
                             
                             {% for team in data.teams %}
                                 {# FILTRO: Deve bater com o cabeçalho #}
-                                {% if team.agency or team.members %}
+                                {% if team.teamKey %}
                                 {% set cell = data.matrix[month][team.teamKey] %}
                                 {% set val = cell.val if cell and cell is mapping else (cell if cell is number else 0) %}
                                 <td class="team-cell medal-cell" 
@@ -1015,7 +1066,7 @@
                             <td style="background: #f8fafc; border-right: 1px solid #e2e8f0;"></td>
                             {% set grand_total = namespace(value=0) %}
                             {% for team in data.teams %}
-                                {% if team.agency or team.members %}
+                                {% if team.teamKey %}
                                 {% set grand_total.value = grand_total.value + team.total_sum %}
                                 <td style="padding: 0.8rem 1rem; text-align: center; border-right: 1px solid #f1f5f9; color: var(--text-main); font-size: 0.9rem;">
                                     {{ team.total_sum | format_number }}
@@ -1036,7 +1087,7 @@
                             {% set grand_avg_sum = namespace(value=0) %}
                             {% set count_teams = namespace(value=0) %}
                             {% for team in data.teams %}
-                                {% if team.agency or team.members %}
+                                {% if team.teamKey %}
                                 {% set count_teams.value = count_teams.value + 1 %}
                                 {% set target = (team.goal.targetUs if team.goal and team.goal.targetUs else 859) %}
                                 {% set is_above = team.average >= target %}
@@ -1074,6 +1125,7 @@
             <span>💡 <b>Dica:</b> Use o scroll horizontal para ver todas as equipes.</span>
             <span>📍 <b>Legenda:</b> Valores representam o Total de US produzido no mês.</span>
         </div>
+        {% endif %}
             </main>
         </div> <!-- Fim do #prodContent -->
     </div> <!-- Fim do .container -->
@@ -1086,7 +1138,7 @@
                 <div class="modal-title-wrap">
                     <span style="font-size: 1.5rem;">📊</span>
                     <div>
-                        <div class="modal-title" id="importModalTitle">Importação de Produção BMG</div>
+                        <div class="modal-title" id="importModalTitle">Produção mensal e prévia de ordens</div>
                         <div class="modal-subtitle">Envie a planilha-base mensal para atualizar o histórico</div>
                     </div>
                 </div>
@@ -1099,7 +1151,7 @@
                     <div class="form-group">
                         <label>Arquivo Excel</label>
                         <input id="importFileInput" type="file" accept=".xlsx,.xlsm,.xltx,.xltm" class="file-input" />
-                        <small>O arquivo será analisado automaticamente ao ser selecionado.</small>
+                        <small>Selecione o fechamento mensal BMG ou o relatório de ordens para uma prévia por placa.</small>
                     </div>
 
                     <div class="detected-summary" id="importDetectedSummary">
@@ -1178,7 +1230,7 @@
 
         // Valores Globais (Iniciais)
         const globalStats = {
-            name: "Total Empresa",
+            name: {{ (selected_equipe or "Total Empresa")|tojson }},
             month: "Ano {{ selected_ano }}",
             plate: "-",
             agency: "Todas",
@@ -1234,5 +1286,6 @@
             updateScoreboard(globalStats);
         }
     </script>
+{% include 'base_transfer.html' %}
 </body>
 </html>

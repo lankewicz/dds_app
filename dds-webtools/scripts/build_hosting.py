@@ -14,7 +14,7 @@ REPOSITORY = WEBTOOLS.parent
 PUBLIC = REPOSITORY / 'public'
 AREAS = {'fiscal': 'Fiscal / Boletim Cidades', 'monitor': 'Monitor de Turnos', 'vexpenses': 'VExpenses',
          'produtividade': 'Monitor de Produtividade', 'bdo': 'Boletim x Ponto',
-         'controle_projetos': 'Controle de Projetos'}
+         'controle_projetos': 'Controle de Projetos', 'frota360': 'Frota360'}
 ASSET_EXTENSIONS = {'.js', '.css', '.csv', '.svg', '.png', '.webp', '.jpg', '.jpeg',
                     '.gif', '.ico', '.woff', '.woff2', '.ttf', '.avif'}
 
@@ -62,7 +62,9 @@ def build():
     mappings = []
     for route, template, name, permission, extra in pages:
         source = (WEBTOOLS / template).read_text(encoding='utf-8')
-        source = re.sub(r'{% if has_permission\("([a-z_]+)"\) %}<a', r'<a data-permission="\1" hidden', source)
+        if name == 'home':
+            source = re.sub(r'<!--({% .*? %})-->', r'\1', source)
+        source = re.sub(r'{% if has_permission\("([a-z0-9_]+)"\) %}<a', r'<a data-permission="\1" hidden', source)
         source = source.replace('</a>{% endif %}', '</a>')
         source = source.replace('{{ user_email }}', '<span data-portal-email></span>')
         source = source.replace('{{ user_email if user_email else "Escritório de Engenharia" }}', '<span data-portal-email></span>')

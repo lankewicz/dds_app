@@ -44,3 +44,16 @@ tmp/
 temp/
 tests/
 teste/
+
+# Frota360: apenas código, catálogo FIPE e dependências declaradas
+frota360/node_modules/
+frota360/.build/
+frota360/.cache/
+frota360/.openai/
+frota360/.neon
+frota360/.env*
+frota360/backups/
+frota360/uploads/
+frota360/frota.json
+**/node_modules/
+**/.env*

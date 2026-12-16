@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia de ordens · {{ month }}/{{ year }}</title>
+<style>
+body{font:14px system-ui;color:#172d49;margin:16px auto;max-width:1040px;padding:0 8px}
+h1{font-size:22px}h2{font-size:17px;margin-top:24px}p{line-height:1.5}
+section{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px;white-space:nowrap;border-bottom:1px solid #dae4ee}
+th{background:#174372;color:white}td:first-child,th:first-child{text-align:left}
+tr:nth-child(even){background:#f3f7fb}.notice{background:#fff3d6;padding:10px}strong{color:#075e50}
+@media print{body{font-size:10px}td,th{padding:5px}th{color:black}}
+</style>
+<h1>Prévia de ordens · {{ '%02d'|format(month) }}/{{ year }}</h1>
+<p>Contrato {{ contract }} · BMD {{ bmd }} · {{ orders|br(0) }} ordens · {{ vehicles }} placas</p>
+<p><strong>{{ totals.us|br }} US · R$ {{ totals.amount|br(2) }} · {{ totals.km|br(3) }} km</strong><br>
+Total conferido com o rodapé, incluindo as ordens sem placa e os ajustes abaixo.</p>
+<p class="notice">A equipe de {{ previous }} é uma referência pela placa. Confirme as trocas de veículo antes de atribuir a produção. Os valores deste arquivo são preliminares e não alteram o fechamento mensal.</p>
+<section><table><thead><tr><th>Placa</th><th>Equipe anterior</th><th>Ordens</th><th>Dias¹</th><th>US</th><th>Valor (R$)</th><th>Km</th></tr></thead>
+<tbody>{% for g in groups %}<tr><td>{{ g.plate or 'Sem placa' }}</td><td>{{ g.reference }}</td><td>{{ g.orders }}</td><td>{{ g.days or '—' }}</td><td>{{ g.us|br }}</td><td>{{ g.amount|br(2) }}</td><td>{{ g.km|br(3) }}</td></tr>{% endfor %}</tbody></table></section>
+<p>¹ Datas distintas de início por placa. O relatório inclui {{ external }} ordens iniciadas fora da competência. Os dias trabalhados oficiais dependem do fechamento.</p>
+<h2>Ajustes do contrato sem rateio</h2>
+<section><table><tr><th>Descrição</th><th>US</th><th>Valor (R$)</th></tr>
+{% for a in adjustments %}<tr><td>{{ a.label }}</td><td>{{ a.us|br }}</td><td>{{ a.amount|br(2) }}</td></tr>{% endfor %}
+</table></section></html>

@@ -57,11 +57,11 @@ def month_values(record: dict | None, month: str, fallback: dict) -> dict:
 
 def build_month_record(*, month: str, effective_from: str, current: dict,
                        changes: dict, previous: dict | None, actor: str,
-                       note: str, observation: dict) -> dict:
+                       note: str, observation: dict, pending: bool = False) -> dict:
     validate_effective_date(month, effective_from)
     first = month + '-01'
     values = {**deepcopy(current), **deepcopy(changes)}
-    if not values.get('city') or not values.get('contract'):
+    if not values.get('city') or (not pending and not values.get('contract')):
         raise ValueError('Confirme cidade/base e contrato antes de salvar o mês.')
     if effective_from != first and not note.strip():
         raise ValueError('Explique a atribuição da produção mensal quando a mudança ocorrer no meio do mês.')
@@ -75,7 +75,7 @@ def build_month_record(*, month: str, effective_from: str, current: dict,
     last_day = f'{month}-{monthrange(int(month[:4]), int(month[5:]))[1]:02d}'
     for i, period in enumerate(periods):
         period['untilExclusive'] = periods[i + 1]['from'] if i + 1 < len(periods) else None
-    return {'monthKey': month, 'status': 'confirmed', 'effectiveFrom': effective_from,
+    return {'monthKey': month, 'status': 'pending' if pending else 'confirmed', 'effectiveFrom': effective_from,
             'values': values, 'closingValues': deepcopy(periods[-1]['values']),
             'periods': periods, 'monthLastDay': last_day, 'actorEmail': actor,
             'note': note.strip(), 'observation': observation}

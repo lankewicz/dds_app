@@ -1,0 +1,138 @@
+<style>
+.base-team {border:0;background:transparent;color:#1d4ed8;font:inherit;font-weight:800;cursor:pointer;padding:4px}
+.base-team:hover {text-decoration:underline}
+#base-dialog {margin:auto;width:min(430px,92vw);padding:24px;border:0;border-radius:16px;color:#172554;box-shadow:0 20px 60px #0f172a33}
+#base-dialog::backdrop {background:#0f172a88}
+#base-dialog form {display:grid;gap:14px;font-size:14px}
+#base-dialog label {display:grid;gap:6px;font-weight:600}
+#base-dialog input,#base-dialog select,#base-dialog button {padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172554!important;-webkit-text-fill-color:currentColor;color-scheme:light;font:inherit;min-width:0}
+#base-dialog button {cursor:pointer}
+#base-dialog button[type=submit] {background:#1d4ed8;color:white!important}
+#base-dialog button:disabled {opacity:.5;cursor:wait}
+#base-dialog [hidden] {display:none}
+#base-info {line-height:1.55;background:#eff6ff;padding:12px;border-radius:8px;white-space:pre-line}
+</style>
+<dialog id="base-dialog" aria-labelledby="base-title">
+<form>
+    <h2 id="base-title"></h2>
+    <div id="base-info"></div>
+    <label>Data da transferência<input type="date" name="day" required></label>
+    <label>Nova cidade<input name="city" required maxlength="120" list="base-cities" placeholder="Município do Paraná"><datalist id="base-cities"></datalist></label>
+    <label id="base-choice">Atribuir toda a produção do mês a
+        <select name="allocation" required>
+            <option value="">Escolha a cidade</option>
+            <option value="old">Cidade anterior</option>
+            <option value="new">Nova cidade</option>
+        </select>
+    </label>
+    <small id="base-hint"></small>
+    <div role="alert" style="color:#b91c1c"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button">Cancelar</button><button type="submit">Salvar transferência</button>
+    </div>
+</form>
+</dialog>
+<script>
+(() => {
+    const modal = document.getElementById('base-dialog');
+    const form = modal.querySelector('form');
+    const {day, city, allocation} = form.elements;
+    const info = form.querySelector('#base-info');
+    const error = form.querySelector('[role=alert]');
+    const save = form.querySelector('[type=submit]');
+    const cancel = form.querySelector('[type=button]');
+    let url, state, seq = 0, saving = false;
+    const cities = {{ official_cities | tojson }};
+    const key = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const choices = document.getElementById('base-cities');
+    function suggest() {
+        const query = key(city.value);
+        choices.replaceChildren(...cities.filter(name => key(name).includes(query)).map(name => {
+            const option = document.createElement('option');
+            option.value = name;
+            return option;
+        }));
+        describe();
+    }
+    city.onchange = () => {
+        city.value = cities.find(name => key(name) === key(city.value)) || city.value;
+        describe();
+    };
+
+    function describe() {
+        const initial = state && !state.origin;
+        save.textContent = initial ? "Salvar localização" : "Salvar transferência";
+        const first = initial || day.value.endsWith('-01');
+        allocation.disabled = first;
+        form.querySelector('#base-choice').hidden = first;
+        allocation.options[1].textContent = 'Anterior · ' + (state?.origin || '');
+        allocation.options[2].textContent = 'Nova · ' + city.value.trim();
+        form.querySelector('#base-hint').textContent = initial
+            ? 'A cidade valerá a partir da data indicada e receberá toda a produção do mês.'
+            : first
+            ? 'A produção deste mês será atribuída à nova cidade.'
+            : 'A escolha vale só para o mês da mudança. Não há divisão dos totais.';
+    }
+    async function request(path, options) {
+        const response = await fetch(path, options);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || data.message || 'Não foi possível concluir a operação.');
+        return data;
+    }
+    async function load() {
+        const id = ++seq;
+        save.disabled = true;
+        state = null;
+        allocation.value = '';
+        error.textContent = '';
+        info.textContent = 'Consultando cadastro…';
+        try {
+            const data = await request(url + '?day=' + encodeURIComponent(day.value));
+            if (id !== seq) return;
+            state = data;
+            day.max = data.today;
+            if (!day.value) day.value = data.today;
+            info.textContent = 'Cadastro atual · ' + (data.city || 'Sem localização') + ' · ' + (data.plate || 'Sem placa')
+                + '\n' + data.members.join(', ') + '\nOrigem na data escolhida · ' + (data.origin || 'Sem localização');
+            describe();
+            save.disabled = false;
+        } catch (err) {
+            if (id !== seq) return;
+            info.textContent = '';
+            error.textContent = err.message;
+        }
+    }
+    document.querySelectorAll('.base-team').forEach(button => {
+        button.title = 'Ver cadastro e alterar cidade';
+        button.onclick = () => {
+            form.reset();
+            suggest();
+            url = '/produtividade/api/equipes/' + encodeURIComponent(button.dataset.team) + '/base';
+            form.querySelector('h2').textContent = 'Equipe ' + button.dataset.team;
+            modal.showModal();
+            load();
+        };
+    });
+    day.onchange = load;
+    city.oninput = suggest;
+    cancel.onclick = () => modal.close();
+    modal.oncancel = event => { if (saving) event.preventDefault(); };
+    form.onsubmit = async event => {
+        event.preventDefault();
+        if (!state || saving) return;
+        saving = save.disabled = cancel.disabled = day.disabled = city.disabled = true;
+        try {
+            const result = await request(url, {method:'POST', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({day:day.value, city:city.value.trim(), version:state.version,
+                    allocation:allocation.disabled ? 'new' : allocation.value})});
+            alert(result.message);
+            const next = new URL(location.href);
+            next.searchParams.delete('cidade');
+            location.replace(next.href);
+        } catch (err) {
+            error.textContent = err.message;
+            saving = save.disabled = cancel.disabled = day.disabled = city.disabled = false;
+        }
+    };
+})();
+</script>

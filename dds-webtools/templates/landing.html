@@ -13,7 +13,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding: 24px 0;
       background-color: #f3f4f6;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       margin: 0;
@@ -25,8 +27,9 @@
       padding: 40px;
       border-radius: 12px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-      max-width: 850px;
+      max-width: 930px;
       width: 90%;
+      box-sizing: border-box;
     }
 
     h1 {
@@ -55,6 +58,7 @@
     }
 
     @media (max-width: 520px) {
+      .container { padding: 20px; }
       .options {
         grid-template-columns: 1fr;
       }
@@ -109,11 +113,24 @@
       text-transform: uppercase;
     }
   </style>
+  <!--{# Prévia do arquivo local. O Jinja remove este bloco ao renderizar. -->
+  <style>
+    .session-bar, .app-version-footer { display: none !important; }
+    .container::before {
+      content: "Prévia local · Todos os módulos";
+      display: block;
+      margin-bottom: 16px;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+  <script>document.title = "Portal DDS · Prévia local";</script>
+  <!-- #}-->
 </head>
 
 <body>
   <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #f3f4f6; padding-bottom: 15px;">
+    <div class="session-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #f3f4f6; padding-bottom: 15px;">
       <div style="text-align: left;">
         <div style="font-size: 12px; color: #94a3b8; text-transform: uppercase; font-weight: 600;">Usuário Ativo</div>
         <div style="font-size: 14px; color: #1e293b; font-weight: 500;">{{ user_email }}</div>
@@ -125,48 +142,54 @@
     <p>Selecione qual ferramenta você deseja acessar:</p>
 
     <div class="options">
-      {% if has_permission("fiscal") %}<a href="/boletim-cidades" class="card"><div class="card-icon">📑</div><div class="card-title">Fiscal / Boletim Cidades</div><div class="card-desc">Importação de PDF e Excel, conferência e NFS-e</div></a>{% endif %}
-      {% if has_permission("admin") %}<a href="/admin" class="card">
+      <!--{% if has_permission("fiscal") %}--><a href="/boletim-cidades" class="card"><div class="card-icon">📑</div><div class="card-title">Fiscal / Boletim Cidades</div><div class="card-desc">Importação de PDF e Excel, conferência e NFS-e</div></a><!--{% endif %}-->
+      <!--{% if has_permission("admin") %}--><a href="/admin" class="card">
         <div class="card-icon">🛠️</div>
         <div class="card-title">Painel Administrativo</div>
         <div class="card-desc">Gerenciamento de DDS, Treinamentos e Relatórios</div>
-      </a>{% endif %}
+      </a><!--{% endif %}-->
 
-      {% if has_permission("monitor") %}<a href="/monitor" class="card">
+      <!--{% if has_permission("monitor") %}--><a href="/monitor" class="card">
         <div class="card-icon">📊</div>
         <div class="card-title">Monitor de Turnos</div>
         <div class="card-desc">Acompanhamento de equipes e importação de produção</div>
-      </a>{% endif %}
+      </a><!--{% endif %}-->
 
-      {% if has_permission("vexpenses") %}<a href="/vexpenses" class="card">
+      <!--{% if has_permission("vexpenses") %}--><a href="/vexpenses" class="card">
         <div class="card-icon">💵</div>
         <div class="card-title">VExpenses</div>
         <div class="card-desc">Gestão de saldos, importação e relatórios SQL</div>
-      </a>{% endif %}
+      </a><!--{% endif %}-->
 
-      {% if has_permission("produtividade") %}<a href="/produtividade/" class="card">
+      <!--{% if has_permission("produtividade") %}--><a href="/produtividade/" class="card">
         <div class="card-icon">📈</div>
         <div class="card-title">Monitor de Produtividade</div>
         <div class="card-desc">Análise de performance e métricas de produção</div>
-      </a>{% endif %}
+      </a><!--{% endif %}-->
 
-      {% if has_permission("bdo") %}<a href="/boletim-x-ponto" class="card">
+      <!--{% if has_permission("bdo") %}--><a href="/boletim-x-ponto" class="card">
         <div class="card-icon">📅</div>
         <div class="card-title">Boletim x Ponto</div>
         <div class="card-desc">Comparação de horas de boletins de medição com cartões ponto</div>
-      </a>{% endif %}
+      </a><!--{% endif %}-->
 
-      {% if has_permission("controle_projetos") %}<a href="/controle-projetos" class="card">
+      <!--{% if has_permission("controle_projetos") %}--><a href="/controle-projetos" class="card">
         <div class="card-icon">📋</div>
         <div class="card-title">Controle de Projetos</div>
         <div class="card-desc">Planejamento e checklist de estruturas e equipes (Copel US)</div>
-      </a>{% endif %}
+      </a><!--{% endif %}-->
 
-      {% if has_permission("admin") %}<a href="/access-control" class="card">
+      <!--{% if has_permission("frota360") %}--><a href="/frota360/" class="card">
+        <div class="card-icon">🚗</div>
+        <div class="card-title">Frota360</div>
+        <div class="card-desc">Gestão da frota e histórico de preços da Tabela FIPE</div>
+      </a><!--{% endif %}-->
+
+      <!--{% if has_permission("admin") %}--><a href="/access-control" class="card">
         <div class="card-icon">🔐</div>
         <div class="card-title">Controle de Acesso</div>
         <div class="card-desc">Papéis, usuários e permissões por área</div>
-      </a>{% endif %}
+      </a><!--{% endif %}-->
     </div>
   </div>
   <div class="app-version-footer">

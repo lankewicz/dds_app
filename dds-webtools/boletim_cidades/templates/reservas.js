@@ -31,13 +31,17 @@ function updateReservationControls() {
 
 async function reserveRow(row, renew = false) {
     const version = reservationState.version;
+    const previousKey = reservationState.key;
     const response = await fetch('/boletim-cidades/api/reservas', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({...reservationPayload(row), previous_key: reservationState.key, renew})
+        body: JSON.stringify({...reservationPayload(row), previous_key: previousKey, renew})
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.detail || 'Não foi possível reservar esta linha.');
     if (renew && version !== reservationState.version) return;
+    if (previousKey && previousKey !== row.row_key) {
+        delete reservationState.locks[previousKey];
+    }
     reservationState.key = row.row_key;
     // Margem evita continuar operando até o último segundo da reserva.
     reservationState.expires = Date.parse(data.expires_at) - 5000;
@@ -50,8 +54,12 @@ function loseReservation(message) {
     reservationState.expires = 0;
     reservationState.version++;
     currentId = null;
-    const preview = document.getElementById('det-preview');
-    if (preview) preview.textContent = '';
+    if (typeof clearDetailFields === 'function') {
+        clearDetailFields();
+    } else {
+        const preview = document.getElementById('det-preview');
+        if (preview) preview.textContent = '';
+    }
     closeNfseModal();
     renderTable();
     updateReservationControls();

@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentFile = null;
     let analysis = null, previewGeneration = 0, executing = false;
     const ignoredTeamKeys = new Set();
+    const orderPanel = document.createElement('div');
+    document.getElementById('importDetectedSummary').after(orderPanel);
     const vehicleOptions = document.createElement('div');
     vehicleOptions.hidden = true;
     document.getElementById('importIssuesList').after(vehicleOptions);
@@ -50,6 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // File Selection -> Auto Preview
     fileInput.addEventListener('change', async (e) => {
+        orderPanel.replaceChildren();
+        executeBtn.textContent = 'Importar Produção';
         const file = e.target.files[0];
         ignoredTeamKeys.clear();
         vehicleOptions.replaceChildren();
@@ -150,6 +154,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error('O servidor não aplicou a exclusão. Publique a versão atual do backend ou use Reincluir para continuar.');
             }
 
+            if (data.kind === 'orders') {
+                monthSelect.value = data.month;
+                yearInput.value = data.year;
+                document.getElementById('importDetectedSummary').textContent =
+                    data.orders + ' ordens · ' + data.vehicles + ' placas · ' + data.missing + ' ordens sem placa';
+                analysis = data;
+                const check = document.createElement('p');
+                check.textContent = data.notice;
+                check.style.cssText = 'padding:10px;overflow-wrap:anywhere;background:#eef4ff;color:#172554';
+                executeBtn.textContent = 'Gravar preliminar';
+                executeBtn.disabled = !data.canImport;
+                if (modalMeta) modalMeta.textContent = 'Ordens · fechamento mensal preservado';
+                const frame = document.createElement('iframe');
+                frame.title = 'Produção preliminar por placa';
+                frame.setAttribute('sandbox', '');
+                frame.style.cssText = 'width:100%;height:45vh;border:1px solid #dbe5f0;background:white';
+                frame.srcdoc = data.report;
+                const download = document.createElement('button');
+                download.type = 'button';
+                download.className = 'btn-secondary';
+                download.textContent = 'Baixar prévia por placa';
+                download.onclick = () => {
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(new Blob([data.report], {type:'text/html;charset=utf-8'}));
+                    link.download = 'ordens-' + data.year + '-' + data.month + '.html';
+                    link.click();
+                    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+                };
+                orderPanel.replaceChildren(check, download, frame);
+                hideNotice();
+                return;
+            }
             renderAnalysis(data);
             renderVehicleOptions(data);
             analysis = data;
@@ -204,7 +240,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     executeBtn.addEventListener('click', async () => {
         if (executing || !analysis?.canImport) return;
-        if (!confirm('Deseja confirmar a importação dos dados para o Firestore?')) return;
+        const orders = analysis.kind === 'orders';
+        if (!confirm(orders
+            ? analysis.notice + ' Gravar a produção preliminar no Neon? O fechamento oficial será preservado.'
+            : 'Deseja confirmar a importação dos dados para o Firestore?')) return;
 
         const formData = importFormData();
 
@@ -224,6 +263,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!res.ok) throw new Error(data.detail || 'Erro na importação');
 
+            if (orders) {
+                executing = false;
+                fileInput.disabled = false;
+                await runPreview();
+                showNotice('Gravação concluída. ' + data.notice, 'success');
+                return;
+            }
             showNotice('Importação concluída com sucesso!', 'success');
             if (modalMeta) modalMeta.textContent = 'Concluído!';
             setTimeout(() => {
@@ -234,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showNotice(e.message, 'error');
             if (modalMeta) modalMeta.textContent = 'Erro na importação';
             executeBtn.disabled = false;
-            reviewBtn.disabled = false;
+            reviewBtn.disabled = orders || !analysis?.reviewTeams?.length;
             executing = false;
             fileInput.disabled = false;
             yearInput.disabled = false;
