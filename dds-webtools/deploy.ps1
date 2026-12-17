@@ -54,6 +54,14 @@ function Deploy-Admin {
     } else {
         Write-Host "Secret DDS_FISCAL_DATABASE_URL ausente: o Fiscal rodará sem Neon SQL." -ForegroundColor Yellow
     }
+    gcloud secrets describe DDS_NFSE_CERT_PFX --project=$Project *> $null
+    if ($LASTEXITCODE -eq 0) {
+        $AdminSecrets += ",/secrets/nfse/certificado.pfx=DDS_NFSE_CERT_PFX:latest"
+    }
+    gcloud secrets describe DDS_NFSE_CERT_PASSWORD --project=$Project *> $null
+    if ($LASTEXITCODE -eq 0) {
+        $AdminSecrets += ",CERTIFICADO_PFX_PASSWORD=DDS_NFSE_CERT_PASSWORD:latest"
+    }
     $AdminSecrets += ",DDS_PRODUCAO_DATABASE_URL=DDS_PRODUCAO_DATABASE_URL:1"
     gcloud run deploy $AdminService `
         --image=$Image `

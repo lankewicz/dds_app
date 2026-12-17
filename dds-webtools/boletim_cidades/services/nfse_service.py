@@ -108,6 +108,8 @@ def emitir_nfse(payload_dados: dict[str, Any]) -> dict[str, Any]:
     if provider_name != "mock":
         im = _digits(os.getenv("EMISSOR_IM") or empresa.get("inscricao_municipal") or nfse_settings.EMISSOR_IM)
         pfx_path = (os.getenv("CERTIFICADO_PFX_PATH") or nfse_settings.CERTIFICADO_PFX_PATH or "").strip()
+        if not pfx_path and Path("/secrets/nfse/certificado.pfx").is_file():
+            pfx_path = "/secrets/nfse/certificado.pfx"
         pfx_password = os.getenv("CERTIFICADO_PFX_PASSWORD") or nfse_settings.CERTIFICADO_PFX_PASSWORD or ""
 
         if not im:
@@ -169,9 +171,10 @@ def emitir_nfse(payload_dados: dict[str, Any]) -> dict[str, Any]:
             tomador_razao=tomador_razao,
             codigo_tributacao_nacional=_item_lc116_para_ctrib_nac(item_lc116),
             codigo_tributacao_municipal=str(payload_dados.get("codigo_tributacao_municipal") or "001"),
-            codigo_interno_contribuinte=str(payload_dados.get("codigo_interno_contribuinte") or "4221903"),
+            codigo_interno_contribuinte=str(payload_dados.get("codigo_interno_contribuinte") or "10705"),
             descricao_servico=discriminacao,
             valor_servico=Decimal(str(calc["valor_bruto"])),
+            aliquota_iss=Decimal(str(calc["aliquota_iss"])),
             ambiente=tp_amb,
         )
 

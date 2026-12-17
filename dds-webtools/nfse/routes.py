@@ -383,6 +383,21 @@ async def api_status_homologacao(request: Request):
         "transmissao_real": False,
     })
 
+@router.get("/api/nfse/danfse/{chave_acesso}")
+async def api_baixar_danfse_oficial(chave_acesso: str):
+    """Baixa o PDF oficial (DANFSe) na Prefeitura/Cidade360 usando o certificado A1 do servidor."""
+    from nfse.providers.patobranco_provider import PatoBrancoCidade360Provider
+    provider = PatoBrancoCidade360Provider()
+    ok, pdf_bytes, err = provider.baixar_pdf(chave_acesso)
+    if not ok:
+        raise HTTPException(status_code=502, detail=f"Nao foi possivel baixar DANFSe: {err}")
+    return StreamingResponse(
+        io.BytesIO(pdf_bytes),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="danfse-{chave_acesso}.pdf"'},
+    )
+
+
 @router.get("/api/nfse/pdf-simulado/{numero_nfse}")
 async def api_baixar_pdf_simulado(numero_nfse: str, request: Request):
     _require_test_auth(request)

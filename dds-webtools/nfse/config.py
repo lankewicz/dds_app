@@ -15,7 +15,10 @@ class NfseSettings(BaseSettings):
     EMISSOR_CNPJ: str = "85482594000177"
     EMISSOR_RAZAO: str = "PUTON & DAL MOLIN LTDA"
     EMISSOR_IM: str = os.getenv("EMISSOR_IM", "")
-    CERTIFICADO_PFX_PATH: str = os.getenv("CERTIFICADO_PFX_PATH", "")
+    CERTIFICADO_PFX_PATH: str = os.getenv(
+        "CERTIFICADO_PFX_PATH",
+        "/secrets/nfse/certificado.pfx" if os.path.exists("/secrets/nfse/certificado.pfx") else "",
+    )
     CERTIFICADO_PFX_PASSWORD: str = os.getenv("CERTIFICADO_PFX_PASSWORD", "")
     EMISSOR_UF: str = "PR"
     EMISSOR_MUNICIPIO_IBGE: str = "4118501"  # Pato Branco/PR IBGE
@@ -23,7 +26,10 @@ class NfseSettings(BaseSettings):
     
     # Active Provider (mock | pato_branco | sefin_nacional)
     DEFAULT_PROVIDER: str = os.getenv("DEFAULT_PROVIDER", "mock")
-    PATO_BRANCO_TEST_API_BASE: str = os.getenv("PATO_BRANCO_TEST_API_BASE", "")
+    PATO_BRANCO_TEST_API_BASE: str = os.getenv(
+        "PATO_BRANCO_TEST_API_BASE",
+        "https://reformatributaria.cidade360.cloud/nfse.api.teste/NotaNacional",
+    )
     
     # Pato Branco / Cidade360 API Base URL
     PATO_BRANCO_API_BASE: str = os.getenv(
